@@ -1,0 +1,18 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local temporary & test files
+*.log
+*.tmp
+*.zip
+test.html
+mk_test.ps1
+serve.ps1
