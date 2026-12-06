@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8"><title>华峰问道录</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A01_Pingchuan_Grass_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A02_Pingchuan_DenseGrass_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A03_Pingchuan_Dirt_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A04_Pingchuan_Gravel_Tile.png">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"KaiTi","STKaiti","Noto Serif SC","SimSun",serif;color:#eee;user-select:none}
@@ -785,6 +789,7 @@ let actx=null,muted=false;const sfxCd={};
 const BGM_MENU=new Audio('assets/audio/Huafeng_MainTheme.wav');
 const BGM_BATTLE=new Audio('assets/audio/Huafeng_BattleTheme.wav');
 const BGM_SM=new Audio('assets/audio/SoulMessenger_BossTheme.wav');
+BGM_MENU.preload='none';BGM_BATTLE.preload='none';BGM_SM.preload='none';
 BGM_MENU.loop=true;BGM_MENU.volume=0.45;
 BGM_BATTLE.loop=true;BGM_BATTLE.volume=0.42;
 BGM_SM.loop=true;BGM_SM.volume=0.52;
