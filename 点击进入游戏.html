@@ -2098,11 +2098,29 @@ function createWeaponInstance(w){
    const L=this.data.lv,sp0=1+.1*mlv(selChar,'sp'),mul=sp0*(1+.2*(P.tech.shaqi||0));
    if(P.domain>0)return;
    {
-    const R0=(85+7*L)*P.area,t=nearest(P.x,P.y,1,R0+40)[0];if(!t)return;
-    const a=Math.atan2(t.y-P.y,t.x-P.x),half=L>=4?1.6:1.1;let hits=0;
+    const R0=(85+7*L)*P.area,t=nearest(P.x,P.y,1,R0+40)[0];
+    let aim=t;
+    if(!aim&&G.ep.length){
+     let bd=R0+36;
+     for(const ep of G.ep){const dd=Math.hypot(ep.x-P.x,ep.y-P.y);if(dd<bd){bd=dd;aim=ep}}
+    }
+    if(!aim)return;
+    const a=Math.atan2(aim.y-P.y,aim.x-P.x),half=L>=4?1.6:1.1;let hits=0,cut=0;
     for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);
      if(d>R0+e.r)continue;let df=Math.abs(Math.atan2(dy,dx)-a);if(df>Math.PI)df=PI2-df;
      if(df<=half){hurtE(e,(24+10*L)*mul,false,'#ff3048',Math.atan2(dy,dx),115);hits++}}
+    // 血刃近战挥砍可劈碎攻击范围内的敌方弹幕
+    for(let i=G.ep.length-1;i>=0;i--){
+     const ep=G.ep[i],dx=ep.x-P.x,dy=ep.y-P.y,d=Math.hypot(dx,dy);
+     if(d>R0+(ep.r||6)+12)continue;
+     let df=Math.abs(Math.atan2(dy,dx)-a);if(df>Math.PI)df=PI2-df;
+     if(df<=half+0.15){
+      addFx({k:'spark',x:ep.x,y:ep.y,r:13,col:'#ffd0d8',t:.18,max:.18});
+      burst(ep.x,ep.y,'#ff4860',5,135);
+      G.ep.splice(i,1);cut++;
+     }
+    }
+    if(cut)sfx('shield',1.35);
     if(hits){P.hp=Math.min(P.maxHp,P.hp+Math.min(6,.6*hits));if(hits>=3)G.hitstop=Math.max(G.hitstop,.02)}
     P.swing=.22;addFx({k:'slash',x:P.x,y:P.y-4,a,r:R0,w:half,t:.26,max:.26});
     // 普通攻击同时向前释放一道穿透【血月牙波】，强化中距离清怪与输出
