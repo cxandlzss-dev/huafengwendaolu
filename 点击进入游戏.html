@@ -370,7 +370,7 @@ const SCENES={
 const CHARS={
  hf:{name:'华峰',title:'平衡型',weapon:'sword',col:'#2f6b4f',hp:120,spd:190,ult:'小绿瓶·催熟灵药',ex:'jianyi',spName:'剑气纵横：飞剑伤害',
   desc:'初始法宝：青竹蜂云剑，自动发射飞剑。大招：催熟灵药，全屏重创并回血。',unlock:0},
- ngw:{name:'南宫婉',title:'法术型',weapon:'frost',col:'#5a95c0',hp:100,spd:185,ult:'冰凤领域',ex:'hanti',spName:'寒气凝神：冰魄伤害',
+ ngw:{name:'楚困仙子',title:'法术型',weapon:'frost',col:'#5a95c0',hp:100,spd:185,ult:'冰凤领域',ex:'hanti',spName:'寒气凝神：冰魄伤害',
   desc:'专属法宝：冰魄神柱，初始周身环绕5颗寒冰柱自动索敌发射并随时间补充。大招：冰凤领域，召唤冰凤凰并持续5秒高频齐射寒冰柱。',unlock:300},
  lzp:{name:'李志鹏',title:'近战型',weapon:'blade',col:'#e05a6a',hp:170,spd:190,ult:'杀神领域',ex:'shaqi',spName:'血煞：血刃伤害',
   desc:'初始法宝：血刃，近战挥砍可劈碎敌方弹幕并释放血月波（Lv2/4/5 增至 2/3/5 道），生命更高。大招：杀神领域——释放 5 倍全屏巨型血月牙波，身后浮现杀神残影。',unlock:480},
@@ -417,7 +417,7 @@ const WEAPONS={
  eye:{name:'破灭法目',rar:3,d:'悬浮于头顶的纯粹金光竖瞳，周身燃烧金色灵焰，每隔数秒发射穿透敌群的金色死瞳激光；Lv4~5 齐射双束'},
  chain:{name:'尸傀链',rar:3,dropOnly:1,d:'尸傀首领专属掉落紫阶控场法宝：玄铁锁链破空贯穿并拖拽敌群砸地爆发；依次解锁双链、地锁、四方锁狱与万魂锁狱'},
  puppet:{name:'傀儡符',rar:2,d:'召唤骷髅小兵随行并射箭；等级提升：伤害↑、穿透、多重箭、鬼火箭(减速)，Lv5 两名骷髅'},
- cloak:{name:'血影遁',rar:3,d:'紫色至宝：将闪避升级为【血影遁】（3倍位移、3s冷却可储存），路径留下 3s 宽幅血焰火造成百分比持续灼烧（Lv1: 5%/s持续5s，Lv2存2次，Lv3: 10%/s持续5s，Lv4存3次，Lv5存4次）'},
+ cloak:{name:'血影遁',rar:3,d:'紫色至宝：将闪避升级为【血影遁】（3倍位移、3s冷却可储存），路径留下 4.5s 宽幅血焰火造成百分比持续灼烧（Lv1: 5%/s持续5s，Lv2存2次，Lv3: 10%/s持续5s，Lv4存3次，Lv5存4次）'},
  thunder:{name:'辟邪神雷',rar:2,d:'召唤天雷劈击随机妖物，范围伤害'},
  flame:{name:'地火环',rar:1,d:'环绕身周的灼热火球，每升一级增加 1 颗，半径由 100px 起逐步扩大'},
  frost:{name:'冰魄神柱',rar:1,ex:'ngw',d:'周身环绕冰柱自动齐射（每级+1柱），附带寒冰拖尾与减速；Lv6 紫色进化【极寒冰塔】'},
@@ -597,7 +597,7 @@ const CODEX_ENTRIES=[
   poem:'「饮煞凝锋芒，挥斩裂苍黄。杀神临世日，万里尽血光。」',src:'——《煞道残篇》',
   atk:'近战大范围扇形劈砍；开启【杀神领域】后化为高速连射穿透弯月血色剑气。',
   growth:['Lv1：近身重斩扇形敌群，附带血煞冲击','Lv2~3：斩击范围与基础伤害大幅提高','Lv4：攻速加快，刀气外放距离延伸','Lv5：血煞圆满，杀神领域内剑气如瀑']},
- {id:'frost',name:'冰魄神柱',rar:1,tag:'南宫婉专属',icon:'assets/icons/frost.webp',
+ {id:'frost',name:'冰魄神柱',rar:1,tag:'楚困仙子专属',icon:'assets/icons/frost.webp',
   poem:'「寒魄凝玄冰，孤峰镇八荒。霜雾所及处，万灵皆滞行。」',src:'——《掩月寒经》',
   atk:'周身悬浮环绕寒冰柱，自动索敌齐射并附带冰晶拖尾与减速效果。',
   growth:['Lv1~5：每升一级额外增加 1 根环绕冰柱（4→8 柱），伤害与充能提速','Lv6 紫阶进化【极寒冰塔】：冰柱命中后在敌人周围炸开寒冰浓雾，造成 80% 强力减速']},
@@ -679,7 +679,7 @@ const CODEX_ENTRIES=[
   growth:['Lv1 锁魂：单条玄铁锁链穿透拖拽并砸地范围爆发','Lv2 双链：同时向双角度甩出两条铁链，扩大覆盖','Lv3 地锁：砸地处钻出多条地面锁链定身敌群，结束时煞气爆破','Lv4 四方锁狱：四向交叉锁网将周围敌群拉向中心绞杀','Lv5 万魂锁狱：脚下浮现巨大暗红锁魂法阵，八条巨链贯穿交汇成牢笼收紧爆破']},
  {id:'cloak',name:'血影遁',rar:3,tag:'保命至宝',icon:'assets/icons/cloak.webp',
   poem:'「血衣化流影，瞬息越重围。身轻如鬼魅，所过尽崩摧。」',src:'——《血影遁天诀》',
-  atk:'将全英雄通用闪避升级为【血影遁】：保持 3 倍长距无敌血影位移，每 3s 恢复 1 次充能，并在路径上留下 3 秒宽幅血焰火持续百分比灼烧敌人。',
+  atk:'将全英雄通用闪避升级为【血影遁】：保持 3 倍长距无敌血影位移，每 3s 恢复 1 次充能，并在路径上留下 4.5 秒宽幅血焰火持续百分比灼烧敌人。',
   growth:['Lv1：路径血焰扩大，每秒灼烧敌人 5% 最大生命，持续 5 秒','Lv2：最多可储存 2 次血影遁连续施展','Lv3：血焰灼烧强化至每秒 10% 最大生命，持续 5 秒','Lv4：最多可储存 3 次血影遁','Lv5：最多可储存 4 次血影遁，血焰连天']},
  {id:'tidepearl',name:'碧海潮音珠',rar:3,tag:'水系至宝',icon:'assets/artifacts/tide_pearl/TidePearl_Lv3.webp',
   poem:'「沧海凝明珠，潮音动四极。浪涌千重雪，余波荡妖氛。」',src:'——《四海灵珠谱》',
@@ -2970,7 +2970,7 @@ function ult(){
   addFx({k:'ring',x:P.x,y:P.y,r:420,t:.7,max:.7,col:'#d01830'});banner('杀神领域','持续 '+P.dmax.toFixed(1)+' 秒 · 血色剑气连发');return}
  if(selChar==='ngw'){if(P.phoenix>0)return;P.spirit=0;P.phMax=5;P.phoenix=5;P.phCd=0;G.flash=.9;G.flashCol='#9be8ff';G.shake=.42;
   const fw=P.weapons.find(w=>w.id==='frost');if(fw){fw.pillars=4+fw.lv;fw.rech=0}
-  const volleys=6+Math.floor(P.lv*1.2);
+  const volleys=10;
   addFx({k:'ring',x:P.x,y:P.y,r:460,t:.7,max:.7,col:'#88e0ff',lw:6,prio:1});
   banner('冰凤领域','持续 5.0 秒 · 冰凤降临 · 齐射 '+volleys+' 波寒冰神柱');return}
  if(selChar==='yy'){
@@ -3274,12 +3274,12 @@ function update(dt){
   }
   if(u.t>=u.dur)P.hrUlt=null;
  }
- // 南宫婉大招【冰凤领域】：持续 5 秒，冰凤凰虚影降临，周围瞬间凝结寒冰柱并向外笔直齐射（随等级增加发射次数）
+ // 楚困仙子大招【冰凤领域】：持续 5 秒，冰凤凰虚影降临，固定齐射 10 波寒冰神柱
  if(P.phoenix>0){
   P.phoenix-=dt;P.phCd=(P.phCd||0)-dt;
   const fw=P.weapons.find(w=>w.id==='frost');if(fw)fw.pillars=4+fw.lv;
   if(P.phCd<=0){
-   const volleys=6+Math.floor(P.lv*1.2);
+   const volleys=10;
    P.phCd=Math.max(.18,5/volleys);
    const L=fw?fw.lv:1,mul=(1+.1*mlv(selChar,'sp'))*(1+.15*(P.tech.hanti||0));
    const baseA=(G.t*2.4)%PI2,nP=4+(P.lv>=6?2:0),tgs=nearest(P.x,P.y,nP,650);
@@ -6769,7 +6769,7 @@ function stepDash(dt){
   if(d.fireT<=0){
    d.fireT=0.032;
    const br=(54+10*L)*P.area, pct=L>=3?0.10:0.05;
-   G.bloodFires.push({x:P.x,y:P.y,r:br,t:3.0,max:3.0,pct,seed:rnd(0,PI2)});
+   G.bloodFires.push({x:P.x,y:P.y,r:br,t:4.5,max:4.5,pct,seed:rnd(0,PI2)});
   }
   for(const e of G.E){if(d.hit.has(e.id))continue;const dx=e.x-P.x,dy=e.y-P.y,rr=e.r+28;
    if(dx*dx+dy*dy<rr*rr){d.hit.add(e.id);hurtE(e,(30+14*L)*sp,false,'#ff3048',Math.atan2(d.dy,d.dx),95);burst(e.x,e.y,'#a01020',8,140);P.hp=Math.min(P.maxHp,P.hp+.5*L)}}
