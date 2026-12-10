@@ -471,10 +471,9 @@ for(let i=1;i<=5;i++){
  const f={main:'IceCoffin_Main.webp',idle:'IceCoffin_Idle.webp',charge:'IceCoffin_Charge.webp',rise:'IceCoffin_Rise.webp',freeze:'IceCoffin_Freeze.webp',shatter:'IceCoffin_Shatter.webp'};
  for(const k in f){ICECOFFIN_ART[k]=regImg(b+f[k],null,'法宝美术')}
 }
-['sword','blade','crystal','blackflag','bell','eye','chain','puppet','cloak','thunder','flame','frost','wolf'].forEach(id=>{
+['sword','blade','crystal','blackflag','bell','eye','chain','puppet','cloak','thunder','flame','frost','wolf','sleeves'].forEach(id=>{
  WEAPON_ICONS[id]=regImg('assets/icons/'+id+'.webp',null,'法宝图标');
 });
-WEAPON_ICONS.sleeves=regImg('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffe484"/><stop offset="60%" stop-color="%23d92b42"/><stop offset="100%" stop-color="%235c0a18" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(%23g)" opacity=".35"/><path d="M12 42 C14 18, 36 10, 50 22 C40 22, 26 30, 22 46 Z" fill="%23e02840" stroke="%23f6d068" stroke-width="2"/><path d="M52 22 C50 46, 28 54, 14 42 C24 42, 38 34, 42 18 Z" fill="%23ff5a6e" opacity=".88" stroke="%23ffe492" stroke-width="1.8"/><circle cx="32" cy="32" r="6" fill="%23ffd868" stroke="%23fff5d0" stroke-width="1.5"/></svg>',null,'法宝图标');
 const EVOS=[
  {a:'sword',b:'thunder',tech:'qingyuan',name:'神雷剑阵',d:'青竹蜂云剑 → 飞剑+4、穿透3、伤害×1.8、攻速大增，命中引发雷链'},
  {a:'frost',b:'flame',tech:'changchun',name:'玄冰凤域',d:'冰魄神柱 → 充能大减、穿透与冰爆范围大增，并冻结敌人'},
@@ -634,7 +633,7 @@ const CODEX_ENTRIES=[
   poem:'「幽火照黄泉，古灯镇孤魂。一盏青冥焰，焚尽世间尘。」',src:'——《幽冥残卷》',
   atk:'击败隐藏 Boss【游魂使者】获得；古铜魂灯环绕身旁，持续释放幽蓝冥火灼烧周围敌人。',
   growth:['Lv1~5：魂灯灼烧范围、冥火伤害与旋转速度随等级稳步提升']},
- {id:'sleeves',name:'回雪飞袖',rar:1,tag:'黄茹专属',icon:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffe484"/><stop offset="60%" stop-color="%23d92b42"/><stop offset="100%" stop-color="%235c0a18" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(%23g)" opacity=".35"/><path d="M12 42 C14 18, 36 10, 50 22 C40 22, 26 30, 22 46 Z" fill="%23e02840" stroke="%23f6d068" stroke-width="2"/><path d="M52 22 C50 46, 28 54, 14 42 C24 42, 38 34, 42 18 Z" fill="%23ff5a6e" opacity=".88" stroke="%23ffe492" stroke-width="1.8"/><circle cx="32" cy="32" r="6" fill="%23ffd868" stroke="%23fff5d0" stroke-width="1.5"/></svg>',
+ {id:'sleeves',name:'回雪飞袖',rar:1,tag:'黄茹专属',icon:'assets/icons/sleeves.webp',
   poem:'「回雪飘飘袖舞风，惊鸿一瞥落金莲。红绸万里生莲意，一曲霓裳动九天。」',src:'——《霓裳羽衣谱》',
   atk:'以自身为中心持续旋转挥动两条极长红纱水袖横扫四周敌人，无需手动瞄准；命中积累【舞意】，满值触发【惊鸿】强化状态。',
   growth:['Lv1~5：水袖旋转半径、转速与基础伤害逐级提升','被动【舞意】：命中积攒舞意，满值触发 6 秒【惊鸿】状态（攻速↑、范围↑、额外红绸幻影与金色花瓣伤害）']},
@@ -3128,7 +3127,7 @@ function showLevelUp(){
   else{const p=PILLS[o.id];nm=p.name;tag='丹药';desc=p.d;lvt='灵丹妙药';imgId=o.id}
   const rc=RARC[o.rar];
   d.style.borderColor=rc;d.style.boxShadow=`0 0 18px ${rc}66`;
-  const customArt={qingyun:'assets/artifacts/qingyun_boots/QingyunBoots.webp',qiankun:'assets/artifacts/qiankun_bag/QiankunBag.webp',moonrabbit:'assets/artifacts/moon_rabbit/MoonRabbit.webp',icecoffin:'assets/artifacts/ice_coffin/IceCoffin_Main.webp',kunkun:'assets/characters/likunqi/Icon_LiKunqi_Peck.webp',tidepearl:'assets/artifacts/tide_pearl/TidePearl.webp',wolf:'assets/characters/lirui/Baicai_SpiritDog.webp',judgebrush:'assets/artifacts/judge_brush/JudgeBrush_Main.webp',sumeruseal:'assets/artifacts/sumeru_seal/SumeruSeal_Main.webp',tiangongbox:'assets/artifacts/tiangong_box/TiangongBox_Main.webp'};
+  const customArt={qingyun:'assets/artifacts/qingyun_boots/QingyunBoots.webp',qiankun:'assets/artifacts/qiankun_bag/QiankunBag.webp',moonrabbit:'assets/artifacts/moon_rabbit/MoonRabbit.webp',icecoffin:'assets/artifacts/ice_coffin/IceCoffin_Main.webp',kunkun:'assets/characters/likunqi/Icon_LiKunqi_Peck.webp',tidepearl:'assets/artifacts/tide_pearl/TidePearl.webp',wolf:'assets/characters/lirui/Baicai_SpiritDog.webp',judgebrush:'assets/artifacts/judge_brush/JudgeBrush_Main.webp',sumeruseal:'assets/artifacts/sumeru_seal/SumeruSeal_Main.webp',tiangongbox:'assets/artifacts/tiangong_box/TiangongBox_Main.webp',sleeves:'assets/icons/sleeves.webp'};
   const artSrc=customArt[imgId]||(WEAPON_ICONS[imgId]?`assets/icons/${imgId}.webp`:`assets/icons/${imgId}.jpg`);
   const artHtml=imgId?`<div class="art-wrap" style="border-color:${rc}88;box-shadow:0 0 16px ${rc}44,inset 0 0 18px rgba(0,0,0,.65)"><img class="art" src="${artSrc}" alt="${nm}"></div>`:'';
   d.innerHTML=`<div class="tag" style="color:${rc}">[${RARN[o.rar]}] ${tag}</div>${artHtml}<div class="nm" style="color:${rc}">${i+1}. ${nm}</div><div class="lvt">${lvt}</div><div class="desc">${desc}</div><div class="karma">${karma}</div>`;
