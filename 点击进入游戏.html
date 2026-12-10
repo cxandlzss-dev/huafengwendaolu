@@ -2609,8 +2609,8 @@ function createWeaponInstance(w){
    for(let i=G.tgTurrets.length-1;i>=0;i--){
     const tu=G.tgTurrets[i];tu.t-=dt;tu.scd-=dt;
     if(tu.scd<=0){
-     // 极快连弩攻速（Lv1: ~4.6发/秒 -> Lv5: ~9发/秒）
-     tu.scd=Math.max(0.11,0.24-tu.L*0.025);
+     // 攻速降低为原来的 50%（射击间隔翻倍：Lv1 ~2.3发/秒 -> Lv5 ~4.3发/秒）
+     tu.scd=Math.max(0.11,0.24-tu.L*0.025)*2;
      const tgs=nearest(tu.x,tu.y,1,560);
      if(tgs.length){
       const tg=tgs[0], a=Math.atan2(tg.y-tu.y,tg.x-tu.x);
