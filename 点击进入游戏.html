@@ -164,8 +164,14 @@ const CHARS={
  yy:{name:'理睿',title:'灵兽召唤',weapon:'wolf',col:'#58c8a8',hp:115,spd:195,ult:'百犬围猎',ex:'shouhun',spName:'白菜灵威：灵犬伤害',
   desc:'专属法宝：灵犬·白菜（雪白萨摩耶灵犬）。Lv2 幻影+1，Lv3 击杀瞬移追击，Lv4 伤害×1.5且体型×2，Lv5 幻影再+1。大招：百犬围猎！',unlock:0},
  lkq:{name:'李坤祺',title:'喜剧仙侠',weapon:'kunkun',col:'#e8a832',hp:135,spd:195,ult:'天降神鸡爪',ex:'jianyi',spName:'鸡鸣天下：本命鸡伤害',
-  desc:'专属法宝：坤坤本命鸡，三段连击（凶猛啄击→双翅羽毛气浪→母鸡旋风）。大招：天降神鸡爪，从天而降多个巨型金色鸡脚，对范围敌人造成百分比伤害！',unlock:0}
+  desc:'专属法宝：坤坤本命鸡，三段连击（凶猛啄击→双翅羽毛气浪→母鸡旋风）。大招：天降神鸡爪，从天而降多个巨型金色鸡脚，对范围敌人造成百分比伤害！',unlock:0},
+ hr:{name:'黄茹',title:'霓裳舞姬',weapon:'sleeve',col:'#e23856',hp:110,spd:200,ult:'霓裳天舞',ex:'jianyi',spName:'舞意惊鸿：飞袖伤害',
+  desc:'专属本命法宝：回雪飞袖，以自身为中心持续旋转挥动超长红纱水袖自动清怪，命中积累【舞意】进入【惊鸿】强化状态（攻速↑、范围↑、红绸幻影+金瓣追伤）。大招：霓裳天舞，腾空展开金色莲花法阵与漫天红绸风暴，最终爆发巨型金光冲击波！',unlock:0}
 };
+const HR_ART={portrait:new Image(),sprite:new Image(),icon:new Image()};
+HR_ART.portrait.src='assets/characters/huangru/HuangRu_Portrait.png';
+HR_ART.sprite.src='assets/characters/huangru/HuangRu_Sprite.png';
+HR_ART.icon.src='assets/characters/huangru/Icon_HuangRu_Sleeve.png';
 // 李坤祺 13 张独立透明 RGBA PNG 美术资产全量加载
 const LKQ_ART={};
 {
@@ -208,6 +214,7 @@ const WEAPONS={
  frost:{name:'冰魄神柱',rar:1,ex:'ngw',d:'周身环绕冰柱自动齐射（每级+1柱），附带寒冰拖尾与减速；Lv6 紫色进化【极寒冰塔】'},
  wolf:{name:'灵犬：白菜',rar:1,ex:'yy',d:'理睿专属绿色本命法宝：初始召唤 2 只雪白灵犬【白菜】分散撕咬并自带骨头回旋镖（每级伤害+10、数量+1）；Lv2 幻影+1，Lv3 击杀瞬移，Lv4 伤害×1.5且体型×2，Lv5 幻影再+1'},
  kunkun:{name:'坤坤本命鸡',rar:2,ex:'lkq',d:'李坤祺专属本命法器：三段连击循环——①凶猛啄击 ②双翅羽毛冲击波 ③高速母鸡旋风范围清怪'},
+ sleeve:{name:'回雪飞袖',rar:1,ex:'hr',d:'黄茹专属本命法宝：以自身为中心翩翩旋转挥动两条超长红纱水袖持续范围清怪，命中积累舞意触发【惊鸿】强化状态（攻速与范围大增、红绸幻影与金瓣追伤）'},
  qingyun:{name:'青云履',rar:1,d:'绿色品质身法法宝：提升移动速度（Lv1~5：+20%/+40%/+60%/+80%/+90%），行走时脚下生出淡青色祥云气流与灵气拖尾'},
  qiankun:{name:'乾坤袋',rar:1,d:'绿色品质聚怪法宝：释放青绿灵气旋风将周围敌人吸向中心，随后爆发圆形灵气冲击波'},
  moonrabbit:{name:'追月玉兔',rar:1,d:'绿色品质召唤法宝：召唤可爱白玉兔跟随蹦跳，自动发射追踪月牙灵气弹；Lv4 双月牙，Lv5 召唤一大一小两只玉兔'},
@@ -358,7 +365,7 @@ function buildMenu(){
  $('stones').textContent='灵石：'+SAVE.stones;
  $('chars').innerHTML='';
  for(const k in CHARS){const c=CHARS[k],u=chUnlocked(k),d=document.createElement('div');d.className='card'+(k===selChar?' sel':'')+(u?'':' lock');
-  const av=k==='lkq'?'<img src="assets/characters/likunqi/LiKunqi_Character_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='yy'?'<img src="assets/characters/lirui/LiRui_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':'';
+  const av=k==='lkq'?'<img src="assets/characters/likunqi/LiKunqi_Character_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='yy'?'<img src="assets/characters/lirui/LiRui_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='hr'?'<img src="assets/characters/huangru/HuangRu_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':'';
   d.innerHTML=`${av}<b style="color:${c.col==='#2f6b4f'?'#7fd0a0':c.col}">${c.name}</b> <small>${c.title}</small><br>${c.desc}${u?'':'<br>🔒 未解锁'}`;
   d.onclick=()=>{if(u){selChar=k;buildMenu()}};$('chars').appendChild(d)}
  $('meta').innerHTML='';
@@ -391,6 +398,10 @@ const CODEX_ENTRIES=[
   poem:'「白雪衔玉佩，灵犬护仙途。骨影回旋处，百兽啸苍梧。」',src:'——《御灵异志》',
   atk:'初始召唤 2 只雪白灵犬【白菜】分散扑咬不同敌人，同时理睿掷出骨头回旋镖沿白虚线往返切割。',
   growth:['Lv1：2 只白菜分散扑咬 + 骨头回旋镖（基础 10 伤）','Lv2：增加 1 只灵犬幻影，回旋镖 +1、伤害 +10','Lv3：白菜击杀敌人后可瞬移至新目标继续撕咬','Lv4：灵犬伤害提升至 150%，体型增大至 200%','Lv5：再增 1 只灵犬幻影，解锁大招【百犬围猎】']},
+ {id:'sleeve',name:'回雪飞袖',rar:1,tag:'黄茹专属',icon:'assets/characters/huangru/Icon_HuangRu_Sleeve.png',
+  poem:'「翩若惊鸿影，婉若游龙翔。红袖翻回雪，金莲绽霓裳。」',src:'——《霓裳羽衣谱》',
+  atk:'黄茹以自身为中心持续旋转挥动两条超长红纱水袖，自动对周围圆形区域造成高频范围伤害；命中敌人积累【舞意】，满 20 层进入 5 秒【惊鸿】状态（攻速+45%、范围+32%、额外红绸幻影与金色花瓣追伤）。',
+  growth:['Lv1~5：每级提升水袖伤害、旋转半径与舞意积攒速度；配合大招【霓裳天舞】形成大范围清怪爆发']},
  {id:'crystal',name:'水晶球',rar:1,tag:'通用灵器',icon:'assets/icons/crystal.png',
   poem:'「玲珑映星河，流光转千折。一击穿百阵，清音震妖魔。」',src:'——《星澜器谱》',
   atk:'发射多面体旋转灵晶球，在敌群之间连续弹射并伴随递增清脆晶鸣。',
@@ -2372,7 +2383,71 @@ function createWeaponInstance(w){
   }
   Attack(){}
  }
- const MAP={sword:SwordWpn,thunder:ThunderWpn,flame:FlameWpn,frost:FrostWpn,wolf:WolfWpn,blade:BladeWpn,crystal:CrystalWpn,puppet:PuppetWpn,bell:BellWpn,eye:EyeWpn,chain:ChainWpn,kunkun:KunkunWpn,qingyun:QingyunWpn,qiankun:QiankunWpn,moonrabbit:MoonRabbitWpn,icecoffin:IceCoffinWpn,netherlantern:NetherLanternWpn,tidepearl:TidePearlWpn,judgebrush:JudgeBrushWpn,sumeruseal:SumeruSealWpn,tiangongbox:TiangongBoxWpn};
+ class SleeveWpn extends WeaponBase{
+  PassiveUpdate(dt){
+   const L=this.data.lv;
+   if(P.jinghong>0)P.jinghong=Math.max(0,P.jinghong-dt);
+   const jh=P.jinghong>0;
+   const spinSpd=(jh?8.2:5.6)+L*0.35;
+   P.sleeveAng=(P.sleeveAng||0)+dt*spinSpd;
+   P.sleeveR=(108+16*L)*(jh?1.32:1.0)*P.area;
+   // 霓裳天舞大招更新
+   if(P.hrUlt){
+    P.hrUlt.t+=dt;P.hrUlt.tick-=dt;
+    if(P.hrUlt.tick<=0&&P.hrUlt.t<P.hrUlt.dur){
+     P.hrUlt.tick=0.28;
+     const uDmg=(24+6*P.lv)*P.dmg;
+     for(const e of G.E){
+      if(!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<320+e.r){
+       hurtE(e,uDmg,false,'#ffcf68');
+      }
+     }
+     for(let k=0;k<6;k++){const a=rnd(0,PI2),rr=rnd(60,310);addFx({k:'part',x:P.x+Math.cos(a)*rr,y:P.y+Math.sin(a)*rr-16,vx:Math.cos(a)*85,vy:-40,t:.45,col:k&1?'#ffd868':'#ff3858',s:rnd(3.5,6)})}
+    }
+    if(P.hrUlt.t>=P.hrUlt.dur&&!P.hrUlt.burst){
+     P.hrUlt.burst=true;G.shake=Math.max(G.shake,.52);G.flash=.65;G.flashCol='#ffd868';sfx('elite');
+     addFx({k:'ring',x:P.x,y:P.y,r:430,t:.55,max:.55,col:'#ffd868',lw:10,prio:1});
+     addFx({k:'ring',x:P.x,y:P.y,r:340,t:.42,max:.42,col:'#ff3858',lw:7,prio:1});
+     burst(P.x,P.y,'#ffd868',28,280);burst(P.x,P.y,'#ff3858',20,240);
+     const fDmg=(95+24*P.lv)*P.dmg;
+     for(const e of G.E){
+      if(e.dead)continue;
+      const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;
+      if(d<420+e.r)hurtE(e,fDmg,true,'#ffe078',Math.atan2(dy,dx),360);
+     }
+     P.hrUlt=null;
+    }
+   }
+   // 回雪飞袖周期性旋转范围命中
+   this.data.slCd=(this.data.slCd||0)-dt;
+   if(this.data.slCd<=0){
+    this.data.slCd=jh?0.24:0.36;
+    const dmg=(14+7*L)*P.dmg*(jh?1.25:1.0);
+    let hits=0;
+    for(const e of G.E){
+     if(e.dead)continue;
+     if(Math.hypot(e.x-P.x,e.y-P.y)<P.sleeveR+e.r){
+      hits++;
+      hurtE(e,dmg,false,jh?'#ffd268':'#ff4c6a');
+      if(jh){
+       hurtE(e,dmg*0.35,false,'#ffe078');
+       addFx({k:'part',x:e.x,y:e.y-10,vx:rnd(-55,55),vy:-45,t:.35,col:'#ffd868',s:4});
+      }
+     }
+    }
+    if(hits>0&&!jh){
+     P.danceIntent=(P.danceIntent||0)+Math.min(4,hits);
+     if(P.danceIntent>=20){
+      P.danceIntent=0;P.jinghong=5.0;sfx('elite',1.15);
+      addTxt(P.x,P.y-36,'舞意满盈 · 惊鸿!','#ffd868',{sz:18,pop:1,prio:1});
+      addFx({k:'ring',x:P.x,y:P.y,r:P.sleeveR*1.2,t:.4,max:.4,col:'#ffd868',lw:6,prio:1});
+     }
+    }
+   }
+  }
+  Attack(){}
+ }
+ const MAP={sword:SwordWpn,thunder:ThunderWpn,flame:FlameWpn,frost:FrostWpn,wolf:WolfWpn,blade:BladeWpn,crystal:CrystalWpn,puppet:PuppetWpn,bell:BellWpn,eye:EyeWpn,chain:ChainWpn,kunkun:KunkunWpn,sleeve:SleeveWpn,qingyun:QingyunWpn,qiankun:QiankunWpn,moonrabbit:MoonRabbitWpn,icecoffin:IceCoffinWpn,netherlantern:NetherLanternWpn,tidepearl:TidePearlWpn,judgebrush:JudgeBrushWpn,sumeruseal:SumeruSealWpn,tiangongbox:TiangongBoxWpn};
  const Cls=MAP[w.id]||WeaponBase;
  return new Cls(w);
 }
@@ -2518,6 +2593,13 @@ function ult(){
    for(const e of G.E){if(!e.dead&&Math.hypot(e.x-ux,e.y-uy)<=rad+e.r)rawDmg(e,(e.boss?e.mhp*.06:e.mhp*.45)+160+L*18)}
    G.ep.length=0;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.15);
   }});
+  return;
+ }
+ if(selChar==='hr'){
+  if(P.hrUlt)return;
+  P.spirit=0;P.hrUlt={t:0,dur:2.8,tick:0,burst:false};
+  G.flash=.85;G.flashCol='#ffd868';G.shake=.42;sfx('elite',1.1);
+  banner('霓裳天舞','金莲法阵展开 · 红绸风暴席卷八方！');
   return;
  }
  if(selChar==='lkq'){
@@ -4172,7 +4254,7 @@ function drawHUD(){
  const sz=54,gap=8,nw=Math.max(5,P.weapons.length),nt=5,tw=(nw+nt)*(sz+gap)+30,bx=W/2-tw/2,by=H-sz-16;
  ctx.fillStyle='rgba(15,15,20,.55)';ctx.fillRect(bx-10,by-8,tw+10,sz+16);
  for(let i=0;i<nw;i++){const x=bx+i*(sz+gap),w=P.weapons[i];
-  const ic=(w&&w.id==='kunkun'&&LKQ_ART.icPeck&&LKQ_ART.icPeck.complete)?LKQ_ART.icPeck:(w&&w.id==='wolf'&&BAICAI_IMG.complete)?BAICAI_IMG:(w&&w.id==='qingyun'&&QINGYUN_ICONS[w.lv]&&QINGYUN_ICONS[w.lv].complete)?QINGYUN_ICONS[w.lv]:(w&&w.id==='qiankun'&&QIANKUN_ICONS[w.lv]&&QIANKUN_ICONS[w.lv].complete)?QIANKUN_ICONS[w.lv]:(w&&w.id==='moonrabbit'&&RABBIT_ICONS[w.lv]&&RABBIT_ICONS[w.lv].complete)?RABBIT_ICONS[w.lv]:(w&&w.id==='icecoffin'&&ICECOFFIN_ICONS[w.lv]&&ICECOFFIN_ICONS[w.lv].complete)?ICECOFFIN_ICONS[w.lv]:(w&&w.id==='netherlantern'&&NETHER_ART.lantern&&NETHER_ART.lantern.complete)?NETHER_ART.lantern:(w&&w.id==='tidepearl'&&TIDE_ICONS[w.lv]&&TIDE_ICONS[w.lv].complete)?TIDE_ICONS[w.lv]:(w&&w.id==='judgebrush'&&NEW_ART.brushMain.complete)?NEW_ART.brushMain:(w&&w.id==='sumeruseal'&&NEW_ART.sealMain.complete)?NEW_ART.sealMain:(w&&w.id==='tiangongbox'&&NEW_ART.tgMain.complete)?NEW_ART.tgMain:(w&&WEAPON_ICONS[w.id]&&WEAPON_ICONS[w.id].complete)?WEAPON_ICONS[w.id]:null;
+  const ic=(w&&w.id==='kunkun'&&LKQ_ART.icPeck&&LKQ_ART.icPeck.complete)?LKQ_ART.icPeck:(w&&w.id==='sleeve'&&HR_ART.icon.complete)?HR_ART.icon:(w&&w.id==='wolf'&&BAICAI_IMG.complete)?BAICAI_IMG:(w&&w.id==='qingyun'&&QINGYUN_ICONS[w.lv]&&QINGYUN_ICONS[w.lv].complete)?QINGYUN_ICONS[w.lv]:(w&&w.id==='qiankun'&&QIANKUN_ICONS[w.lv]&&QIANKUN_ICONS[w.lv].complete)?QIANKUN_ICONS[w.lv]:(w&&w.id==='moonrabbit'&&RABBIT_ICONS[w.lv]&&RABBIT_ICONS[w.lv].complete)?RABBIT_ICONS[w.lv]:(w&&w.id==='icecoffin'&&ICECOFFIN_ICONS[w.lv]&&ICECOFFIN_ICONS[w.lv].complete)?ICECOFFIN_ICONS[w.lv]:(w&&w.id==='netherlantern'&&NETHER_ART.lantern&&NETHER_ART.lantern.complete)?NETHER_ART.lantern:(w&&w.id==='tidepearl'&&TIDE_ICONS[w.lv]&&TIDE_ICONS[w.lv].complete)?TIDE_ICONS[w.lv]:(w&&w.id==='judgebrush'&&NEW_ART.brushMain.complete)?NEW_ART.brushMain:(w&&w.id==='sumeruseal'&&NEW_ART.sealMain.complete)?NEW_ART.sealMain:(w&&w.id==='tiangongbox'&&NEW_ART.tgMain.complete)?NEW_ART.tgMain:(w&&WEAPON_ICONS[w.id]&&WEAPON_ICONS[w.id].complete)?WEAPON_ICONS[w.id]:null;
   slot(x,by,sz,w?WEAPONS[w.id].name:'',w?w.lv:0,w?RARC[WEAPONS[w.id].rar]:'#555',w&&w.evo,w&&w.cd>0&&w.cd<9?w.cd:0,false,ic)}
  // 隐藏支线任务进度显示（幽冥残卷）
  if(G.netherQ&&G.netherQ.started&&!G.netherQ.bossDead){
@@ -4182,6 +4264,13 @@ function drawHUD(){
   const qTxt=q.bossAlive?'【支线】击败游魂使者！':q.token?'【支线】持冥火令往西寻祭坛':`【幽冥残卷】收集游魂灵火 ${q.kills}/50`;
   txt(qTxt,22,qy+4,13,'#88f0ff');
   txt(q.token?'祭坛方位：西方 (-920, -180)':'幽火不灭，魂使不归',22,qy+22,11,'#b8d8e8');
+ }
+ if(selChar==='hr'){
+  if(P.hrUlt)return;
+  P.spirit=0;P.hrUlt={t:0,dur:2.8,tick:0,burst:false};
+  G.flash=.85;G.flashCol='#ffd868';G.shake=.42;sfx('elite',1.1);
+  banner('霓裳天舞','金莲法阵展开 · 红绸风暴席卷八方！');
+  return;
  }
  if(selChar==='lkq'){
   const lkqIcons=[LKQ_ART.icPeck,LKQ_ART.icSpin,LKQ_ART.icEgg,LKQ_ART.icHen];
@@ -6174,6 +6263,47 @@ function drawPlayer(){
  if(P.phoenix>0)drawIcePhoenix(G.t);
  if(hq>0){const hs=Math.sin(hq*Math.PI);ctx.rotate(-P.face*hs*.18);ctx.scale(1+hs*.12,1-hs*.1)}
  // 脚底精准踩在世界地面锚点 (P.x, P.y*TILT)
+ if(selChar==='hr'&&HR_ART.sprite&&HR_ART.sprite.complete&&HR_ART.sprite.naturalWidth>0){
+  const lift=P.hrUlt?(32+Math.sin(t*14)*6):(Math.sin(t*7)*3);
+  const a0=P.sleeveAng||0, rS=P.sleeveR||120, jh=P.jinghong>0;
+  // 1) 霓裳天舞大招：地面巨型金色莲花法阵 + 漫天红绸风暴
+  if(P.hrUlt){
+   ctx.save();ctx.translate(P.x,P.y*TILT);
+   ctx.strokeStyle='rgba(255,214,96,0.88)';ctx.lineWidth=5;
+   ctx.beginPath();ctx.ellipse(0,0,320,320*TILT,0,0,PI2);ctx.stroke();
+   ctx.fillStyle='rgba(255,204,88,0.14)';ctx.beginPath();ctx.ellipse(0,0,320,320*TILT,0,0,PI2);ctx.fill();
+   for(let k=0;k<8;k++){
+    const la=k/8*PI2+t*2.4;
+    ctx.strokeStyle=k&1?'rgba(255,62,92,0.82)':'rgba(255,216,104,0.85)';ctx.lineWidth=k&1?10:5;
+    ctx.beginPath();ctx.moveTo(0,-lift);ctx.quadraticCurveTo(Math.cos(la+0.4)*180,Math.sin(la+0.4)*180*TILT-lift,Math.cos(la)*310,Math.sin(la)*310*TILT);ctx.stroke();
+   }
+   ctx.restore();
+  }
+  // 2) 回雪飞袖：两条超长飘逸红纱水袖（惊鸿状态额外红绸幻影）
+  ctx.save();ctx.translate(P.x,P.y*TILT-14-lift);
+  const ribbons=jh?3:2;
+  for(let k=0;k<ribbons;k++){
+   const ba=a0+k*(PI2/ribbons);
+   ctx.strokeStyle=k===2?'rgba(255,196,92,0.72)':'rgba(226,38,68,0.78)';
+   ctx.lineWidth=jh?15:12;ctx.lineCap='round';
+   ctx.beginPath();
+   for(let s=0;s<=14;s++){
+    const f=s/14, aa=ba-f*1.45, rr=18+f*(rS-18);
+    const rx=Math.cos(aa)*rr, ry=Math.sin(aa)*rr*TILT;
+    if(s===0)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+   }
+   ctx.stroke();
+   ctx.strokeStyle='rgba(255,178,192,0.65)';ctx.lineWidth=4;ctx.stroke();
+  }
+  ctx.restore();
+  // 3) 黄茹角色精灵本体
+  ctx.save();ctx.translate(P.x,P.y*TILT-lift);
+  if(jh||P.hrUlt)glow(0,-18,46,'rgba(255,210,104,.55)');
+  if(P.face<0)ctx.scale(-1,1);
+  ctx.drawImage(HR_ART.sprite,-42,-64,84,84);
+  ctx.restore();
+  return;
+ }
  if(selChar==='lkq'&&LKQ_ART.portrait&&LKQ_ART.portrait.complete&&LKQ_ART.portrait.naturalWidth>0){
   // 李坤祺实机使用全套高清透明 PNG（150% 放大）
   let im=LKQ_ART.portrait, dw=111, dh=147, ox=0, oy=-108;
