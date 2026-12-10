@@ -19,6 +19,27 @@ h2{margin:8px 0;color:#e0c98a;font-size:20px;letter-spacing:4px}
 .card.sel{border-color:#e0c98a;box-shadow:0 0 14px #e0c98a88}
 .card.lock{opacity:.45;cursor:not-allowed}
 .card b{font-size:20px}
+.card.char-card{position:relative;width:168px;height:236px;padding:0;overflow:hidden;border:2px solid rgba(212,190,128,.36);border-radius:12px;background:#11151c;box-shadow:0 8px 22px rgba(0,0,0,.55);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card.char-card:hover{transform:translateY(-6px) scale(1.025);border-color:#f0cf78;box-shadow:0 12px 28px rgba(0,0,0,.7),0 0 18px rgba(240,207,120,.38)}
+.card.char-card.sel{border-color:#f5d57a;box-shadow:0 0 22px rgba(245,213,122,.62),0 10px 26px rgba(0,0,0,.72);transform:translateY(-5px)}
+.card.char-card .char-img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .28s ease}
+.card.char-card:hover .char-img{transform:scale(1.07)}
+.card.char-card .char-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,0) 46%,rgba(8,10,16,.72) 76%,rgba(8,10,16,.96) 100%);pointer-events:none}
+.card.char-card .char-info{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 9px;text-align:center;pointer-events:none}
+.card.char-card .char-name{display:block;font-size:20px;font-weight:bold;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.card.char-card .char-title{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;font-size:11.5px;color:#e8dfc6;background:rgba(255,255,255,.1);border:1px solid rgba(224,201,138,.32);letter-spacing:1px}
+.card.char-card .char-sel-tag{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:bold;color:#1b1404;background:linear-gradient(90deg,#f5d87e,#d8a840);box-shadow:0 2px 8px rgba(0,0,0,.55);letter-spacing:1px}
+#charTip{position:fixed;z-index:60;width:328px;max-width:90vw;padding:14px 16px;border:1.5px solid #d8b86a;border-radius:12px;background:linear-gradient(180deg,rgba(16,21,28,.96),rgba(9,12,18,.97));box-shadow:0 16px 42px rgba(0,0,0,.82),inset 0 0 24px rgba(216,184,106,.10);color:#eee6d2;pointer-events:none;transition:opacity .12s ease}
+#charTip .ct-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid rgba(216,184,106,.32)}
+#charTip .ct-hd b{font-size:21px;letter-spacing:2px}
+#charTip .ct-hd span{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(216,184,106,.16);border:1px solid rgba(216,184,106,.38);color:#f3dca0}
+#charTip .ct-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12.5px}
+#charTip .ct-stats div{display:flex;justify-content:space-between;gap:6px}
+#charTip .ct-stats em{font-style:normal;color:#9eb0a8}
+#charTip .ct-stats strong{color:#fff0c4}
+#charTip .ct-sec{margin-top:7px;font-size:12.8px;line-height:1.65;color:#dcd5c2}
+#charTip .ct-sec b{font-size:13px;color:#f2d282;display:inline;margin-right:4px}
+#charTip .ct-foot{margin-top:9px;padding-top:7px;border-top:1px dashed rgba(216,184,106,.24);font-size:11.5px;color:#96b8aa}
 .btn{padding:10px 34px;font-size:22px;font-family:inherit;background:#2f6b4f;color:#fff;border:2px solid #9fd0b4;border-radius:8px;cursor:pointer;letter-spacing:6px}
 .btn:hover{background:#3d8a66}
 .small{font-size:13px;color:#aaa;max-width:760px;text-align:center;line-height:1.6}
@@ -127,6 +148,7 @@ h2{margin:8px 0;color:#e0c98a;font-size:20px;letter-spacing:4px}
   <div class="sp-hd"><span>修士属性面板</span><small>[Tab] 隐藏</small></div>
   <div id="statsPanelBody"></div>
 </div>
+<div id="charTip" class="hidden"></div>
 
 <div id="codexModal" class="ov hidden">
   <div class="cx-wrap">
@@ -568,13 +590,78 @@ const keys={};
 const chUnlocked=c=>true;
 
 /* ============ 菜单 ============ */
+const CHAR_PORTRAITS={
+ hf:'assets/characters/portraits/hf.webp',
+ ngw:'assets/characters/portraits/ngw.webp',
+ lzp:'assets/characters/portraits/lzp.webp',
+ yy:'assets/characters/portraits/yy.webp',
+ lkq:'assets/characters/portraits/lkq.webp',
+ hr:'assets/characters/portraits/hr.webp'
+};
+const CHAR_ULT_DESC={
+ hf:'催熟灵药：全屏高额爆发重创妖群，清空敌方弹幕并回复 20% 最大生命。',
+ ngw:'冰凤领域：持续 5 秒召唤冰凤降临，固定齐射 10 波穿透寒冰神柱并冻结妖物。',
+ lzp:'杀神领域：持续 10s（每级 +0.5s），挥出 5 倍巨型全屏穿透血月牙波（2.5× 伤害）。',
+ yy:'百犬围猎：召唤 10 只灵犬幻影围剿敌群，随后引发大范围高额金光爆发并回血。',
+ lkq:'天降神鸡爪：从天而降多道金色巨爪，对落点范围敌人造成高额百分比伤害。',
+ hr:'霓裳天舞：腾空展开巨大金色莲花法阵与绸带风暴多段伤害，终结爆发金色冲击波击退敌群。'
+};
+function posCharTip(ev){
+ const tip=$('charTip');if(!tip||tip.classList.contains('hidden'))return;
+ const pad=16, tw=tip.offsetWidth||328, th=tip.offsetHeight||280;
+ let x=ev.clientX+18, y=ev.clientY-th*0.35;
+ if(x+tw+pad>innerWidth) x=ev.clientX-tw-18;
+ if(x<pad) x=pad;
+ if(y+th+pad>innerHeight) y=innerHeight-th-pad;
+ if(y<pad) y=pad;
+ tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+function showCharTip(k,ev){
+ const tip=$('charTip'), c=CHARS[k];if(!tip||!c)return;
+ const wp=WEAPONS[c.weapon], ex=TECH[c.ex];
+ const hpBonus=mlv(k,'hp')*15, dmgBonus=mlv(k,'dmg')*6, spBonus=mlv(k,'sp')*10;
+ const nameCol=c.col==='#2f6b4f'?'#7fd0a0':c.col;
+ tip.innerHTML=`
+  <div class="ct-hd"><b style="color:${nameCol}">${c.name}</b><span>${c.title}</span></div>
+  <div class="ct-stats">
+   <div><em>基础生命</em><strong>${c.hp}${hpBonus?` (+${hpBonus})`:''}</strong></div>
+   <div><em>移动速度</em><strong>${c.spd}</strong></div>
+   <div><em>本命法宝</em><strong>${wp?wp.name:'—'}</strong></div>
+   <div><em>专属功法</em><strong>${ex?ex.name:'—'}</strong></div>
+   <div><em>神通增伤</em><strong>+${dmgBonus}%</strong></div>
+   <div><em>专属加成</em><strong>+${spBonus}%</strong></div>
+  </div>
+  <div class="ct-sec"><b>【本命法宝 · ${wp?wp.name:''}】</b>${wp?wp.d:''}</div>
+  <div class="ct-sec"><b>【终极大招 · ${c.ult}】</b>${CHAR_ULT_DESC[k]||c.desc}</div>
+  <div class="ct-sec"><b>【定位详解】</b>${c.desc}</div>
+  <div class="ct-foot">通用身法：按 Shift / E 闪避（3s 冷却） · 点击卡片即可选中该修士</div>
+ `;
+ tip.classList.remove('hidden');
+ posCharTip(ev);
+}
+function hideCharTip(){const tip=$('charTip');if(tip)tip.classList.add('hidden')}
+
 function buildMenu(){
  $('stones').textContent='灵石：'+SAVE.stones;
  $('chars').innerHTML='';
- for(const k in CHARS){const c=CHARS[k],u=chUnlocked(k),d=document.createElement('div');d.className='card'+(k===selChar?' sel':'')+(u?'':' lock');
-  const av=k==='lkq'?'<img src="assets/characters/likunqi/LiKunqi_Character_Portrait.webp" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='yy'?'<img src="assets/characters/lirui/LiRui_Portrait.webp" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':'';
-  d.innerHTML=`${av}<b style="color:${c.col==='#2f6b4f'?'#7fd0a0':c.col}">${c.name}</b> <small>${c.title}</small><br>${c.desc}${u?'':'<br>🔒 未解锁'}`;
-  d.onclick=()=>{if(u){selChar=k;buildMenu()}};$('chars').appendChild(d)}
+ hideCharTip();
+ for(const k in CHARS){const c=CHARS[k],u=chUnlocked(k),d=document.createElement('div');
+  d.className='card char-card'+(k===selChar?' sel':'')+(u?'':' lock');
+  const nameCol=c.col==='#2f6b4f'?'#7fd0a0':c.col;
+  d.innerHTML=`
+   <img class="char-img" src="${CHAR_PORTRAITS[k]}" alt="${c.name}">
+   <div class="char-grad"></div>
+   ${k===selChar?'<div class="char-sel-tag">已选</div>':''}
+   <div class="char-info">
+    <span class="char-name" style="color:${nameCol}">${c.name}</span>
+    <span class="char-title">${c.title}</span>
+   </div>
+  `;
+  d.onmouseenter=ev=>showCharTip(k,ev);
+  d.onmousemove=ev=>posCharTip(ev);
+  d.onmouseleave=hideCharTip;
+  d.onclick=()=>{if(u){selChar=k;buildMenu()}};
+  $('chars').appendChild(d)}
  $('meta').innerHTML='';
  const c=CHARS[selChar];
  for(const m of META){const lv=mlv(selChar,m.id),cost=m.base*(lv+1),b=document.createElement('button');
@@ -583,7 +670,7 @@ function buildMenu(){
   b.onclick=()=>{if(lv<m.max&&SAVE.stones>=cost){SAVE.stones-=cost;SAVE.meta[selChar+m.id]=lv+1;save();buildMenu()}};
   $('meta').appendChild(b)}
 }
-$('start').onclick=()=>{$('menu').classList.add('hidden');setBgmMode('battle');newGame()};
+$('start').onclick=()=>{hideCharTip();$('menu').classList.add('hidden');setBgmMode('battle');newGame()};
 $('again').onclick=()=>{$('over').classList.add('hidden');if(statsUI)statsUI.Hide();G=null;setBgmMode('menu');buildMenu();$('menu').classList.remove('hidden')};
 
 /* ============ 首页 · 万宝图鉴（按品级分类、成长属性、攻击方式与古文题跋） ============ */
@@ -8196,6 +8283,7 @@ $('acceptNetherBook').onclick=()=>{
  if(G){G.netherBookOpen=false;banner('已收下 · 幽冥残卷','任务目标：收集游魂灵火 × 50')}
 };
 // 补充预加载角色立绘与万宝图鉴图标（自动去重）
+for(const k in CHAR_PORTRAITS) regImg(CHAR_PORTRAITS[k],null,'角色二次元修仙立绘');
 regImg('assets/characters/lirui/LiRui_Portrait.webp',null,'角色立绘');
 regImg('assets/quests/nether_messenger/NetherScroll_Open.webp',null,'奇遇与首领美术');
 for(const it of CODEX_ENTRIES){if(it.icon) regImg(it.icon,null,'法宝图鉴图标')}
