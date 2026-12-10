@@ -377,7 +377,9 @@ const CHARS={
  yy:{name:'理睿',title:'灵兽召唤',weapon:'wolf',col:'#58c8a8',hp:115,spd:195,ult:'百犬围猎',ex:'shouhun',spName:'白菜灵威：灵犬伤害',
   desc:'专属法宝：灵犬·白菜（雪白萨摩耶灵犬）。Lv2 幻影+1，Lv3 击杀瞬移追击，Lv4 伤害×1.5且体型×2，Lv5 幻影再+1。大招：百犬围猎！',unlock:0},
  lkq:{name:'李坤祺',title:'喜剧仙侠',weapon:'kunkun',col:'#e8a832',hp:135,spd:195,ult:'天降神鸡爪',ex:'jianyi',spName:'鸡鸣天下：本命鸡伤害',
-  desc:'专属法宝：坤坤本命鸡，三段连击（凶猛啄击→双翅羽毛气浪→母鸡旋风）。大招：天降神鸡爪，从天而降多个巨型金色鸡脚，对范围敌人造成百分比伤害！',unlock:0}
+  desc:'专属法宝：坤坤本命鸡，三段连击（凶猛啄击→双翅羽毛气浪→母鸡旋风）。大招：天降神鸡爪，从天而降多个巨型金色鸡脚，对范围敌人造成百分比伤害！',unlock:0},
+ hr:{name:'黄茹',title:'霓裳舞姬',weapon:'sleeves',col:'#e84a5f',hp:115,spd:195,ult:'霓裳天舞',ex:'wuyun',spName:'舞韵流芳：水袖伤害',
+  desc:'专属法宝：回雪飞袖，持续旋转挥动超长红纱水袖横扫四周，命中积累【舞意】进入【惊鸿】强化状态。大招：霓裳天舞，腾空展开金色莲花法阵与绸带风暴，终结爆发金色冲击波！',unlock:0}
 };
 // 李坤祺 13 张独立透明 RGBA PNG 美术资产全量加载
 const LKQ_ART={};
@@ -429,7 +431,8 @@ const WEAPONS={
  tidepearl:{name:'碧海潮音珠',rar:3,d:'紫色品质水系控场法宝：释放 360° 翻涌海浪强力击退周围敌人并造成高额水系伤害；Lv4 连潮二连浪，Lv5 碧海狂澜三连浪'},
  judgebrush:{name:'判官墨笔',rar:2,d:'蓝色品质灵墨追魂法宝：落墨标记敌人并凝聚水墨灵鸟高速追魂爆破；Lv3 墨鸟成形，Lv4 双判双鸟，Lv5 万墨追魂三鸟齐飞'},
  sumeruseal:{name:'须弥山印',rar:3,d:'紫色品质上古镇压法宝：召唤巍峨仙山虚影从天而降轰然镇压敌群；Lv3 双重震荡压制，Lv4 三峰连落，Lv5 须弥镇世群峰齐镇'},
- tiangongbox:{name:'天工机关匣',rar:2,d:'蓝色品质自动机关法宝：展开青铜机关弩台自动索敌连射灵力弩箭；Lv2 穿透，Lv3 双弩，Lv4 三台阵列，Lv5 天工万机五台环绕'}
+ tiangongbox:{name:'天工机关匣',rar:2,d:'蓝色品质自动机关法宝：展开青铜机关弩台自动索敌连射灵力弩箭；Lv2 穿透，Lv3 双弩，Lv4 三台阵列，Lv5 天工万机五台环绕'},
+ sleeves:{name:'回雪飞袖',rar:1,ex:'hr',d:'黄茹专属本命法宝：以自身为中心持续旋转挥动两条极长红纱水袖横扫范围敌人；命中积累【舞意】，满值进入【惊鸿】状态（攻速↑、范围↑、额外红绸幻影与金色花瓣伤害）'}
 };
 const NEW_ART={
  brushMain:regImg('assets/artifacts/judge_brush/JudgeBrush_Main.webp',null,'法宝美术'),
@@ -471,6 +474,7 @@ for(let i=1;i<=5;i++){
 ['sword','blade','crystal','blackflag','bell','eye','chain','puppet','cloak','thunder','flame','frost','wolf'].forEach(id=>{
  WEAPON_ICONS[id]=regImg('assets/icons/'+id+'.webp',null,'法宝图标');
 });
+WEAPON_ICONS.sleeves=regImg('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffe484"/><stop offset="60%" stop-color="%23d92b42"/><stop offset="100%" stop-color="%235c0a18" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(%23g)" opacity=".35"/><path d="M12 42 C14 18, 36 10, 50 22 C40 22, 26 30, 22 46 Z" fill="%23e02840" stroke="%23f6d068" stroke-width="2"/><path d="M52 22 C50 46, 28 54, 14 42 C24 42, 38 34, 42 18 Z" fill="%23ff5a6e" opacity=".88" stroke="%23ffe492" stroke-width="1.8"/><circle cx="32" cy="32" r="6" fill="%23ffd868" stroke="%23fff5d0" stroke-width="1.5"/></svg>',null,'法宝图标');
 const EVOS=[
  {a:'sword',b:'thunder',tech:'qingyuan',name:'神雷剑阵',d:'青竹蜂云剑 → 飞剑+4、穿透3、伤害×1.8、攻速大增，命中引发雷链'},
  {a:'frost',b:'flame',tech:'changchun',name:'玄冰凤域',d:'冰魄神柱 → 充能大减、穿透与冰爆范围大增，并冻结敌人'},
@@ -492,7 +496,8 @@ const TECH={
  shaqi:{name:'煞气淬体',rar:2,max:5,ex:'lzp',d:'每级 血刃伤害 +20%，生命上限 +6%'},
  jianyi:{name:'剑心通明',rar:2,max:5,ex:'hf',d:'每级 暴击率 +5%，飞剑伤害 +20%'},
  hanti:{name:'玄阴寒体',rar:2,max:5,ex:'ngw',d:'每级 防御 +2，冰魄伤害 +15%'},
- shouhun:{name:'御兽秘术',rar:2,max:5,ex:'yy',d:'每级 狼妖伤害 +20%，每2级狼妖 +1'}
+ shouhun:{name:'御兽秘术',rar:2,max:5,ex:'yy',d:'每级 狼妖伤害 +20%，每2级狼妖 +1'},
+ wuyun:{name:'霓裳舞韵',rar:2,max:5,ex:'hr',d:'每级 回雪飞袖伤害 +20%，水袖范围 +8%'}
 };
 const PILLS={
  peiyuan:{name:'培元丹',rar:0,d:'永久：生命上限 +20，并回复等量生命'},
@@ -629,6 +634,10 @@ const CODEX_ENTRIES=[
   poem:'「幽火照黄泉，古灯镇孤魂。一盏青冥焰，焚尽世间尘。」',src:'——《幽冥残卷》',
   atk:'击败隐藏 Boss【游魂使者】获得；古铜魂灯环绕身旁，持续释放幽蓝冥火灼烧周围敌人。',
   growth:['Lv1~5：魂灯灼烧范围、冥火伤害与旋转速度随等级稳步提升']},
+ {id:'sleeves',name:'回雪飞袖',rar:1,tag:'黄茹专属',icon:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffe484"/><stop offset="60%" stop-color="%23d92b42"/><stop offset="100%" stop-color="%235c0a18" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(%23g)" opacity=".35"/><path d="M12 42 C14 18, 36 10, 50 22 C40 22, 26 30, 22 46 Z" fill="%23e02840" stroke="%23f6d068" stroke-width="2"/><path d="M52 22 C50 46, 28 54, 14 42 C24 42, 38 34, 42 18 Z" fill="%23ff5a6e" opacity=".88" stroke="%23ffe492" stroke-width="1.8"/><circle cx="32" cy="32" r="6" fill="%23ffd868" stroke="%23fff5d0" stroke-width="1.5"/></svg>',
+  poem:'「回雪飘飘袖舞风，惊鸿一瞥落金莲。红绸万里生莲意，一曲霓裳动九天。」',src:'——《霓裳羽衣谱》',
+  atk:'以自身为中心持续旋转挥动两条极长红纱水袖横扫四周敌人，无需手动瞄准；命中积累【舞意】，满值触发【惊鸿】强化状态。',
+  growth:['Lv1~5：水袖旋转半径、转速与基础伤害逐级提升','被动【舞意】：命中积攒舞意，满值触发 6 秒【惊鸿】状态（攻速↑、范围↑、额外红绸幻影与金色花瓣伤害）']},
 
  // ===== 蓝阶 · 中品法宝 =====
  {id:'kunkun',name:'坤坤本命鸡',rar:2,tag:'李坤祺专属',icon:'assets/characters/likunqi/Kunkun_NatalHen.webp',
@@ -2711,7 +2720,61 @@ function createWeaponInstance(w){
   }
   Attack(){}
  }
- const MAP={sword:SwordWpn,thunder:ThunderWpn,flame:FlameWpn,frost:FrostWpn,wolf:WolfWpn,blade:BladeWpn,crystal:CrystalWpn,puppet:PuppetWpn,bell:BellWpn,eye:EyeWpn,chain:ChainWpn,kunkun:KunkunWpn,qingyun:QingyunWpn,qiankun:QiankunWpn,moonrabbit:MoonRabbitWpn,icecoffin:IceCoffinWpn,netherlantern:NetherLanternWpn,tidepearl:TidePearlWpn,judgebrush:JudgeBrushWpn,sumeruseal:SumeruSealWpn,tiangongbox:TiangongBoxWpn};
+ class SleevesWpn extends WeaponBase{
+  PassiveUpdate(dt){
+   const L=this.data.lv, jh=P.jinghong>0;
+   const effSpd=P.stats?P.stats.GetEffectiveAttackSpeed():1;
+   const wuyunLv=P.tech.wuyun||0;
+   const spMul=(1+.1*mlv(selChar,'sp'))*(1+.2*wuyunLv);
+   const r=(114+13*L)*P.area*(1+0.08*wuyunLv)*(jh?1.32:1);
+   const rotSpd=(4.2+L*0.36)*effSpd*(jh?1.45:1);
+   this.data.ang=((this.data.ang||0)+rotSpd*dt)%PI2;
+   this.data.rev=(this.data.rev||0)+rotSpd*dt;
+   P.sleeveState={ang:this.data.ang,r,jh,lv:L,rotSpd};
+   // 持续旋转挥舞水袖：每完成一次旋转横扫（2π）对范围内所有敌人造成一次范围伤害
+   if(this.data.rev>=PI2){
+    this.data.rev-=PI2;
+    const dmg=(20+8*L)*spMul;
+    let hits=0;
+    for(const e of G.E){
+     if(e.dead)continue;
+     const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);
+     if(d<=r+e.r){
+      hurtE(e,dmg,false,'#ff4a68',Math.atan2(dy,dx),55);
+      hits++;
+      if(jh){
+       // 惊鸿状态：额外金色花瓣伤害
+       hurtE(e,dmg*0.38,false,'#ffd866',Math.atan2(dy,dx),25);
+       addFx({k:'part',x:e.x+rnd(-12,12),y:e.y-12+rnd(-10,10),vx:rnd(-85,85),vy:rnd(-95,-20),grav:120,t:.45,col:'#ffe078',s:rnd(3.2,5.5)});
+      }
+     }
+    }
+    // 水袖旋风环与丝绸微粒
+    addFx({k:'ring',x:P.x,y:P.y,r:r*0.98,t:.26,max:.26,col:jh?'rgba(255,216,102,.72)':'rgba(232,62,88,.48)',lw:jh?5:3.5});
+    if(hits>0){
+     sfx('sword',jh?1.32:1.12);
+     if(!jh){
+      // 被动【舞意】：普攻命中积累舞意，满 100 进入 6 秒【惊鸿】状态
+      P.wuyi=Math.min(100,(P.wuyi||0)+Math.min(26,hits*6));
+      if(P.wuyi>=100){
+       P.wuyi=0;P.jinghong=6.0;P.jhMax=6.0;
+       sfx('elite',1.25);G.shake=Math.max(G.shake,.22);
+       addFx({k:'ring',x:P.x,y:P.y,r:r*1.35,t:.55,max:.55,col:'#ffd866',lw:7,prio:1});
+       burst(P.x,P.y-16,'#ffd866',18,210);burst(P.x,P.y-16,'#ff4260',14,185);
+       addTxt(P.x,P.y-46,'✦ 惊鸿一舞 ✦','#ffe47a',{sz:19,pop:1,prio:1,vy:-65,stroke:'#5a1018'});
+      }
+     }
+    }
+   }
+   // 惊鸿状态持续飘散金色花瓣
+   if(jh&&R()<.42){
+    const pa=rnd(0,PI2), pr=rnd(r*.25,r*.95);
+    addFx({k:'part',x:P.x+Math.cos(pa)*pr,y:P.y-12+Math.sin(pa)*pr,vx:Math.cos(pa+1.3)*90,vy:Math.sin(pa+1.3)*65-28,grav:55,t:rnd(.35,.62),col:R()<.65?'#ffe27a':'#ff667e',s:rnd(2.8,4.8)});
+   }
+  }
+  Attack(){}
+ }
+ const MAP={sword:SwordWpn,thunder:ThunderWpn,flame:FlameWpn,frost:FrostWpn,wolf:WolfWpn,blade:BladeWpn,crystal:CrystalWpn,puppet:PuppetWpn,bell:BellWpn,eye:EyeWpn,chain:ChainWpn,kunkun:KunkunWpn,qingyun:QingyunWpn,qiankun:QiankunWpn,moonrabbit:MoonRabbitWpn,icecoffin:IceCoffinWpn,netherlantern:NetherLanternWpn,tidepearl:TidePearlWpn,judgebrush:JudgeBrushWpn,sumeruseal:SumeruSealWpn,tiangongbox:TiangongBoxWpn,sleeves:SleevesWpn};
  const Cls=MAP[w.id]||WeaponBase;
  return new Cls(w);
 }
@@ -2877,6 +2940,16 @@ function ult(){
    P.lkqClaws.push({x:tx,y:ty,delay:0.25+i*0.18,t:0,fall:0.24,hold:0.55,hit:false});
   }
   banner('天降神鸡爪','召唤 '+cnt+' 道金色巨爪 · 落点范围百分比重创！');return;
+ }
+ if(selChar==='hr'){
+  if(P.hrUlt&&P.hrUlt.t<P.hrUlt.dur)return;
+  P.spirit=0;G.flash=.85;G.flashCol='#ffd870';G.shake=.42;sfx('elite',1.15);
+  const rad=340*P.area;
+  P.hrUlt={t:0,dur:4.0,tick:0,rad,finDone:false,petals:[]};
+  for(let i=0;i<36;i++)P.hrUlt.petals.push({a:rnd(0,PI2),r:rnd(20,rad*0.95),sp:rnd(2.2,4.5),out:rnd(30,90),sz:rnd(4,8),gold:i%3!==0});
+  addFx({k:'ring',x:P.x,y:P.y,r:rad,t:.65,max:.65,col:'#ffd866',lw:8,prio:1});
+  burst(P.x,P.y-20,'#ffd866',22,220);burst(P.x,P.y-20,'#ff3c58',18,195);
+  banner('霓裳天舞','金莲法阵展开 · 绸带风暴席卷八方！');return;
  }
  P.spirit=0;G.flash=1;G.flashCol=selChar==='ngw'?'#9df':selChar==='yy'?'#ccf':'#6f6';G.shake=.5;
  const L=P.lv;
@@ -3086,7 +3159,47 @@ function update(dt){
  else if(P.hpLag>P.hp){if(P.lagWait>0)P.lagWait-=dt;else P.hpLag=Math.max(P.hp,P.hpLag-Math.max(25,(P.hpLag-P.hp)*5.5)*dt)}
  if(G.hitstop>0){G.hitstop-=dt;updFxTxt(dt);if(G.shake>0)G.shake-=dt;return}
  G.t+=dt;const t=G.t;
- if(P.inv>0)P.inv-=dt;if(P.burst>0)P.burst-=dt;if(P.arrBuff>0)P.arrBuff-=dt;if(P.auraSlow>0){P.auraSlow-=dt;if(P.auraSlow<=0)P.auraStr=0}if(P.chainSlow>0)P.chainSlow-=dt;if(P.armorBreak>0)P.armorBreak-=dt;if(P.domain>0)P.domain-=dt;if(P.swing>0)P.swing-=dt;if(P.inMist>0)P.inMist-=dt;if(G.lsTxtCd>0)G.lsTxtCd-=dt;statsUI.Tick(dt);
+ if(P.inv>0)P.inv-=dt;if(P.burst>0)P.burst-=dt;if(P.arrBuff>0)P.arrBuff-=dt;if(P.auraSlow>0){P.auraSlow-=dt;if(P.auraSlow<=0)P.auraStr=0}if(P.chainSlow>0)P.chainSlow-=dt;if(P.armorBreak>0)P.armorBreak-=dt;if(P.domain>0)P.domain-=dt;if(P.swing>0)P.swing-=dt;if(P.inMist>0)P.inMist-=dt;if(P.jinghong>0)P.jinghong=Math.max(0,P.jinghong-dt);if(G.lsTxtCd>0)G.lsTxtCd-=dt;statsUI.Tick(dt);
+ // 黄茹终极大招【霓裳天舞】：腾空展开金色莲花法阵 + 高速绸带风暴多段伤害 + 终结金色冲击波爆发击退
+ if(P.hrUlt){
+  const u=P.hrUlt;u.t+=dt;u.tick-=dt;
+  P.inv=Math.max(P.inv,.15);
+  const sw=P.weapons.find(w=>w.id==='sleeves'), L=sw?sw.lv:1;
+  const mul=(1+.1*mlv(selChar,'sp'))*(1+.2*(P.tech.wuyun||0));
+  if(u.t<3.35&&u.tick<=0){
+   u.tick=0.28;
+   const dmg=(24+10*L+P.lv*2.5)*mul;
+   sfx('sword',1.35);
+   for(const e of G.E){
+    if(!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<=u.rad+e.r){
+     hurtE(e,dmg,false,R()<.55?'#ffd866':'#ff4a68',Math.atan2(e.y-P.y,e.x-P.x),38);
+    }
+   }
+   for(let k=0;k<8;k++){
+    const aa=rnd(0,PI2), rr=rnd(35,u.rad*.88);
+    addFx({k:'part',x:P.x+Math.cos(aa)*rr,y:P.y-18+Math.sin(aa)*rr,vx:Math.cos(aa+1.2)*140,vy:Math.sin(aa+1.2)*110-35,grav:70,t:.5,col:k%3?'#ffe278':'#ff3856',s:rnd(3.5,6.2),prio:1});
+   }
+  }
+  if(u.t>=3.45&&!u.finDone){
+   u.finDone=true;
+   const finR=460*P.area, finDmg=(125+36*L+P.lv*10)*mul;
+   G.shake=.62;G.flash=.85;G.flashCol='#ffe484';sfx('bell',1.05);sfx('thunder',1.15);
+   addFx({k:'ring',x:P.x,y:P.y,r:finR,t:.7,max:.7,col:'#ffe274',lw:12,prio:1});
+   addFx({k:'ring',x:P.x,y:P.y,r:finR*0.72,t:.52,max:.52,col:'#ff4260',lw:7,prio:1});
+   burst(P.x,P.y-20,'#ffe484',32,320);burst(P.x,P.y-20,'#ff3856',24,270);
+   for(const e of G.E){
+    if(e.dead)continue;
+    const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);
+    if(d<=finR+e.r){
+     const ka=Math.atan2(dy,dx);
+     hurtE(e,finDmg,false,'#ffe274',ka,280);
+     if(!e.boss&&d>.01){e.x+=Math.cos(ka)*95;e.y+=Math.sin(ka)*95}
+    }
+   }
+   G.ep.length=0;
+  }
+  if(u.t>=u.dur)P.hrUlt=null;
+ }
  // 南宫婉大招【冰凤领域】：持续 5 秒，冰凤凰虚影降临，周围瞬间凝结寒冰柱并向外笔直齐射（随等级增加发射次数）
  if(P.phoenix>0){
   P.phoenix-=dt;P.phCd=(P.phCd||0)-dt;
@@ -4589,6 +4702,18 @@ function drawHUD(){
   const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.85);vg.addColorStop(0,'rgba(160,0,20,0)');vg.addColorStop(1,'rgba(160,0,20,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
  if(P.phoenix>0){bar(16,168,bw*.6,10,P.phoenix/(P.phMax||5),'#68d4ff');txt('冰凤领域 '+P.phoenix.toFixed(1)+'s',16,192,15,'#9beeff');
   const vg=ctx.createRadialGradient(W/2,H/2,H*.38,W/2,H/2,H*.88);vg.addColorStop(0,'rgba(90,210,255,0)');vg.addColorStop(1,'rgba(90,210,255,.26)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
+ if(selChar==='hr'){
+  if(P.jinghong>0){
+   bar(16,168,bw*.6,10,P.jinghong/(P.jhMax||6),'#ffd458');
+   txt('✦ 惊鸿状态 '+P.jinghong.toFixed(1)+'s',16,192,15,'#ffe480');
+  }else{
+   bar(16,168,bw*.6,8,(P.wuyi||0)/100,'#e84862');
+   txt('舞意 '+Math.floor(P.wuyi||0)+' / 100',16,190,13,'#ff9aa8');
+  }
+  if(P.hrUlt){
+   const vg=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,H*.88);vg.addColorStop(0,'rgba(255,204,84,0)');vg.addColorStop(1,'rgba(210,36,68,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  }
+ }
  if(P.bleed)txt('因果·噬血',16,P.burst>0?126:106,13,'#e07070');
  // 计时
  txt(fmt(G.t),W/2,34,30,'#fff','center');
@@ -6513,7 +6638,8 @@ const LOOK={
  ngw:{robe:'#eef2f8',trim:'#78aad4',inner:'#cfe4f4',belt:'#8fc0e0',hair:'#101018',style:'long',scarf:'#a8d4f0'},
  lzp:{robe:'#2a2a32',trim:'#c01830',inner:'#7a1018',belt:'#8a1018',hair:'#101014',style:'bun'},
  yy:{robe:'#eef8f6',trim:'#3cc48c',inner:'#d4f2ec',belt:'#2fa878',hair:'#1e242c',style:'bun'},
- lkq:{robe:'#f4f0e2',trim:'#e0322e',inner:'#f6e4a8',belt:'#d62e2c',hair:'#1e1e26',style:'bun'}
+ lkq:{robe:'#f4f0e2',trim:'#e0322e',inner:'#f6e4a8',belt:'#d62e2c',hair:'#1e1e26',style:'bun'},
+ hr:{robe:'#d6243c',trim:'#f0c858',inner:'#fff6ee',belt:'#e6b842',hair:'#121018',style:'long',scarf:'#ff4a62'}
 };
 function glow(x,y,r,c0){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,PI2);ctx.fill()}
 function drawSword(x,y,a,len,col,edge,gl){
@@ -6705,10 +6831,189 @@ function drawAuras(phase){
  }
 }
 const HURTLOOK={robe:'#ff2236',trim:'#ffe6e8',inner:'#ff6878',belt:'#9e0014',hair:'#ff3c4e',skin:'#ff9aa2',eyes:'#ffffff'};
+// 盛唐宫廷舞姬 · 黄茹（与常规角色同等尺寸：朱红齐胸襦裙 + 鎏金刺绣莲花 + 半透明白纱 + 乌黑半挽发髻 + 金步摇/花钿/发簪 + 腰间金铃流苏）
+function drawHuangRu(t,mv,alpha){
+ ctx.save();if(alpha!=null)ctx.globalAlpha*=alpha;
+ const spin=P.sleeveState?Math.sin(P.sleeveState.ang)*1.8:Math.sin(t*5)*1.4;
+ const bob=Math.abs(Math.sin(t*10))*mv*1.5+Math.sin(t*3.2)*0.8;
+ ctx.translate(0,-bob);ctx.lineJoin='round';ctx.lineCap='round';
+ // 1) 后披乌黑长发（自然垂落随舞轻扬）
+ ctx.fillStyle='#14101c';ctx.strokeStyle='#08060c';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(-6,-17);ctx.quadraticCurveTo(-13,-4,-11+spin*1.2,11);ctx.quadraticCurveTo(0,14,10+spin*0.9,10);ctx.quadraticCurveTo(12,-5,6,-17);ctx.closePath();ctx.fill();ctx.stroke();
+ // 2) 身后半透明白纱披帛（轻盈飘逸）
+ ctx.strokeStyle='rgba(255,248,242,.72)';ctx.lineWidth=3.4;
+ ctx.beginPath();ctx.moveTo(-8,-6);ctx.bezierCurveTo(-18,-2+spin*2,-20,8-spin,-14,15);ctx.moveTo(8,-6);ctx.bezierCurveTo(17,-3-spin*2,20,7+spin,15,14);ctx.stroke();
+ // 3) 唐风齐胸襦裙下摆（朱红渐变 + 轻盈褶皱 + 鎏金底边刺绣）
+ const skG=ctx.createLinearGradient(-12,-4,12,18);
+ skG.addColorStop(0,'#e8324c');skG.addColorStop(.55,'#c81c36');skG.addColorStop(1,'#8f1024');
+ ctx.fillStyle=skG;ctx.strokeStyle='#5a0a16';ctx.lineWidth=1.05;
+ ctx.beginPath();ctx.moveTo(-7,-5);ctx.lineTo(7,-5);ctx.quadraticCurveTo(13,6,13.5+spin*.6,17);ctx.quadraticCurveTo(0,20,-13.5+spin*.6,17);ctx.quadraticCurveTo(-13,6,-7,-5);ctx.closePath();ctx.fill();ctx.stroke();
+ // 襦裙鎏金刺绣裙边与竖褶
+ ctx.strokeStyle='#f5cf68';ctx.lineWidth=1.35;
+ ctx.beginPath();ctx.moveTo(-12.5+spin*.55,15.5);ctx.quadraticCurveTo(0,18.2,12.5+spin*.55,15.5);ctx.stroke();
+ ctx.strokeStyle='rgba(255,216,120,.38)';ctx.lineWidth=.8;
+ ctx.beginPath();ctx.moveTo(-4,-3);ctx.lineTo(-7+spin*.3,15);ctx.moveTo(0,-3);ctx.lineTo(spin*.3,16);ctx.moveTo(4,-3);ctx.lineTo(7+spin*.3,15);ctx.stroke();
+ // 4) 上身半透明白纱短襦（齐胸以上露出温润白纱）
+ ctx.fillStyle='rgba(255,248,242,.92)';ctx.strokeStyle='#d6bfa8';ctx.lineWidth=.9;
+ ctx.beginPath();ctx.moveTo(-6.5,-10.5);ctx.lineTo(6.5,-10.5);ctx.lineTo(7,-4.5);ctx.lineTo(-7,-4.5);ctx.closePath();ctx.fill();ctx.stroke();
+ // 齐胸红金刺绣束带 + 中央金色莲花纹饰
+ ctx.fillStyle='#f0c44e';ctx.fillRect(-7.2,-6,14.4,2.8);
+ ctx.fillStyle='#ffe896';ctx.beginPath();ctx.moveTo(0,-7.2);ctx.lineTo(2.4,-4.6);ctx.lineTo(0,-2.6);ctx.lineTo(-2.4,-4.6);ctx.closePath();ctx.fill();
+ // 腰间金铃与朱红鎏金流苏
+ const ts=Math.sin(t*7.5)*1.8;
+ ctx.strokeStyle='#e8344e';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.moveTo(-4.5,-3.2);ctx.quadraticCurveTo(-6+ts,3,-5+ts*1.3,10);ctx.moveTo(4.5,-3.2);ctx.quadraticCurveTo(6-ts,3,5-ts*1.3,10);ctx.stroke();
+ ctx.fillStyle='#ffe066';ctx.beginPath();ctx.arc(-4.5,-2.8,1.7,0,PI2);ctx.arc(4.5,-2.8,1.7,0,PI2);ctx.fill();
+ // 5) 双臂舞姿 + 超长红色薄纱水袖根部
+ ctx.strokeStyle='rgba(255,246,240,.92)';ctx.lineWidth=2.6;
+ ctx.beginPath();ctx.moveTo(-6,-9);ctx.quadraticCurveTo(-11,-12+spin,-14,-7+spin);ctx.moveTo(6,-9);ctx.quadraticCurveTo(11,-11-spin,14,-6-spin);ctx.stroke();
+ ctx.strokeStyle='rgba(232,42,68,.85)';ctx.lineWidth=3.2;
+ ctx.beginPath();ctx.moveTo(-13,-7+spin);ctx.quadraticCurveTo(-19,-2+spin*1.6,-16,6+spin);ctx.moveTo(13,-6-spin);ctx.quadraticCurveTo(19,-1-spin*1.6,17,7-spin);ctx.stroke();
+ // 6) 温婉面庞 + 眉心红色花钿
+ ctx.fillStyle='#fbe2d2';ctx.strokeStyle='#9a6e5a';ctx.lineWidth=.85;
+ ctx.beginPath();ctx.arc(0,-16.5,6.1,0,PI2);ctx.fill();ctx.stroke();
+ // 温婉双眸与红唇
+ ctx.fillStyle='#241822';ctx.beginPath();ctx.ellipse(-2.1,-16.2,1.05,1.25,0,0,PI2);ctx.ellipse(2.1,-16.2,1.05,1.25,0,0,PI2);ctx.fill();
+ ctx.fillStyle='#e23a52';ctx.beginPath();ctx.arc(0,-13.4,1.05,0,PI2);ctx.fill();
+ // 眉心红色花钿（三瓣红莲）
+ ctx.fillStyle='#e8223c';ctx.beginPath();ctx.moveTo(0,-19.4);ctx.lineTo(1.2,-17.8);ctx.lineTo(0,-17.2);ctx.lineTo(-1.2,-17.8);ctx.closePath();ctx.fill();
+ // 7) 乌黑半挽发髻 + 金色发簪 + 垂坠金步摇
+ ctx.fillStyle='#14101c';
+ ctx.beginPath();ctx.arc(0,-19,6.4,Math.PI,PI2);ctx.fill();
+ ctx.beginPath();ctx.ellipse(0,-24.2,4.6,3.4,0,0,PI2);ctx.fill();
+ // 金色发簪
+ ctx.strokeStyle='#ffd858';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(-7.5,-24.5);ctx.lineTo(7.5,-23.5);ctx.stroke();
+ ctx.fillStyle='#ffe888';ctx.beginPath();ctx.arc(0,-25.6,1.8,0,PI2);ctx.fill();
+ // 两侧轻晃金步摇
+ const by=Math.sin(t*8)*1.5;
+ ctx.strokeStyle='#f5cf64';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(-6.2,-22);ctx.lineTo(-7.8+by,-15.5);ctx.moveTo(6.2,-22);ctx.lineTo(7.8-by,-15.5);ctx.stroke();
+ ctx.fillStyle='#ff4c64';ctx.beginPath();ctx.arc(-7.8+by,-15,1.3,0,PI2);ctx.arc(7.8-by,-15,1.3,0,PI2);ctx.fill();
+ ctx.restore();
+}
+
+// 回雪飞袖：两条极长红色薄纱水袖（惊鸿状态额外显现红绸幻影与金色花瓣）
+function drawSleeves(t){
+ const st=P.sleeveState;if(!st)return;
+ const r=st.r, a0=st.ang, jh=st.jh;
+ ctx.save();ctx.translate(P.x,P.y*TILT-18);
+ // 旋转攻击范围微光环
+ ctx.save();ctx.scale(1,TILT);
+ ctx.strokeStyle=jh?'rgba(255,216,102,.46)':'rgba(232,56,82,.26)';
+ ctx.lineWidth=jh?3:2;ctx.setLineDash([12,10]);
+ ctx.beginPath();ctx.arc(0,0,r,a0,a0+PI2);ctx.stroke();ctx.setLineDash([]);
+ ctx.restore();
+ // 绘制两条主红纱水袖 + 惊鸿状态额外一条红绸幻影
+ const count=jh?3:2;
+ for(let i=0;i<count;i++){
+  const isPhantom=i===2;
+  const baseA=isPhantom?(a0+Math.PI*0.5):(a0+i*Math.PI);
+  const segs=18;
+  ctx.save();
+  ctx.globalAlpha=isPhantom?0.62:0.92;
+  // 宽幅薄纱绸带轨迹（由内向外蜿蜒展开至半径 r）
+  ctx.beginPath();
+  for(let s=0;s<=segs;s++){
+   const f=s/segs, ang=baseA-f*1.45+Math.sin(t*8+f*5+i)*0.12;
+   const rad=12+f*(r-12), w=(1-f*0.35)*(isPhantom?10:15);
+   const px=Math.cos(ang)*rad, py=Math.sin(ang)*rad*TILT;
+   const nx=-Math.sin(ang)*w, ny=Math.cos(ang)*w*TILT;
+   if(s===0)ctx.moveTo(px+nx,py+ny);else ctx.lineTo(px+nx,py+ny);
+  }
+  for(let s=segs;s>=0;s--){
+   const f=s/segs, ang=baseA-f*1.45+Math.sin(t*8+f*5+i)*0.12;
+   const rad=12+f*(r-12), w=(1-f*0.35)*(isPhantom?10:15);
+   const px=Math.cos(ang)*rad, py=Math.sin(ang)*rad*TILT;
+   const nx=-Math.sin(ang)*w, ny=Math.cos(ang)*w*TILT;
+   ctx.lineTo(px-nx,py-ny);
+  }
+  ctx.closePath();
+  const rg=ctx.createRadialGradient(0,0,10,0,0,r);
+  if(isPhantom){
+   rg.addColorStop(0,'rgba(255,216,102,.78)');rg.addColorStop(.5,'rgba(255,68,98,.62)');rg.addColorStop(1,'rgba(255,140,160,.08)');
+  }else{
+   rg.addColorStop(0,'rgba(255,235,210,.72)');rg.addColorStop(.3,'rgba(232,34,62,.86)');rg.addColorStop(.82,'rgba(196,18,44,.68)');rg.addColorStop(1,'rgba(255,204,96,.18)');
+  }
+  ctx.fillStyle=rg;ctx.fill();
+  ctx.strokeStyle=jh?'rgba(255,228,128,.85)':'rgba(255,204,112,.6)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.restore();
+ }
+ // 惊鸿状态环绕金色花瓣
+ if(jh){
+  for(let k=0;k<8;k++){
+   const pa=a0*1.4+k*(PI2/8), pr=r*(0.45+0.45*((k%3)/2));
+   const px=Math.cos(pa)*pr, py=Math.sin(pa)*pr*TILT;
+   ctx.save();ctx.translate(px,py);ctx.rotate(pa+t*4);
+   ctx.fillStyle='#ffe278';ctx.beginPath();ctx.ellipse(0,0,6,2.8,0,0,PI2);ctx.fill();
+   ctx.restore();
+  }
+ }
+ ctx.restore();
+}
+
+// 霓裳天舞终极大招：地面巨大金色莲花法阵 + 漫天红绸风暴 + 金色花瓣扩散 + 终结收拢爆发
+function drawHrUlt(t){
+ const u=P.hrUlt;if(!u)return;
+ const p=cl(u.t/u.dur,0,1), r=u.rad;
+ const fade=u.t>3.55?cl((u.dur-u.t)/0.45,0,1):cl(u.t/0.35,0,1);
+ ctx.save();ctx.translate(P.x,P.y*TILT);ctx.globalAlpha=fade;
+ // 1) 地面巨大金色莲花法阵（双层反向旋转金莲花瓣）
+ ctx.save();ctx.scale(1,TILT);
+ const ag=ctx.createRadialGradient(0,0,20,0,0,r);
+ ag.addColorStop(0,'rgba(255,224,112,.38)');ag.addColorStop(.6,'rgba(224,52,78,.22)');ag.addColorStop(1,'rgba(255,196,68,0)');
+ ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,r,0,PI2);ctx.fill();
+ ctx.strokeStyle='rgba(255,216,96,.9)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,r,0,PI2);ctx.stroke();
+ ctx.strokeStyle='rgba(255,104,124,.75)';ctx.lineWidth=2.5;ctx.setLineDash([18,12]);ctx.beginPath();ctx.arc(0,0,r*0.82,t*1.2,t*1.2+PI2);ctx.stroke();ctx.setLineDash([]);
+ // 外层 12 瓣金莲
+ ctx.save();ctx.rotate(t*0.65);
+ for(let i=0;i<12;i++){
+  ctx.rotate(PI2/12);
+  ctx.fillStyle='rgba(255,216,98,.28)';ctx.strokeStyle='rgba(255,232,140,.88)';ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.moveTo(0,-r*0.32);ctx.quadraticCurveTo(r*0.18,-r*0.66,0,-r*0.96);ctx.quadraticCurveTo(-r*0.18,-r*0.66,0,-r*0.32);ctx.fill();ctx.stroke();
+ }
+ ctx.restore();
+ // 内层 8 瓣红金莲
+ ctx.save();ctx.rotate(-t*1.1);
+ for(let i=0;i<8;i++){
+  ctx.rotate(PI2/8);
+  ctx.fillStyle='rgba(232,52,78,.34)';ctx.strokeStyle='#ffe282';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,-r*0.1);ctx.quadraticCurveTo(r*0.14,-r*0.36,0,-r*0.56);ctx.quadraticCurveTo(-r*0.14,-r*0.36,0,-r*0.1);ctx.fill();ctx.stroke();
+ }
+ ctx.restore();
+ ctx.restore();
+ // 2) 漫天红色绸带风暴（3.1s~3.45s 猛然收拢蓄力，3.45s 猛然向外炸开）
+ const contract=u.t>3.1&&u.t<3.45?1-(u.t-3.1)/0.35*0.72:u.t>=3.45?1.35:1;
+ for(let i=0;i<6;i++){
+  const ba=t*6.5+i*(PI2/6);
+  ctx.strokeStyle=i&1?'rgba(255,218,104,.82)':'rgba(236,36,68,.88)';
+  ctx.lineWidth=i&1?6:11;ctx.lineCap='round';
+  ctx.beginPath();
+  for(let s=0;s<=14;s++){
+   const f=s/14, aa=ba-f*1.8, rr=(24+f*(r*0.92-24))*contract;
+   const px=Math.cos(aa)*rr, py=Math.sin(aa)*rr*TILT-26-f*45;
+   if(s===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+ }
+ // 3) 漫天扩散的金色花瓣
+ for(const pt of u.petals){
+  const pa=pt.a+u.t*pt.sp, pr=((pt.r+u.t*pt.out)%r)*contract;
+  const px=Math.cos(pa)*pr, py=Math.sin(pa)*pr*TILT-20-Math.sin(u.t*5+pt.a)*18;
+  ctx.save();ctx.translate(px,py);ctx.rotate(pa+u.t*5);
+  ctx.fillStyle=pt.gold?'#ffe278':'#ff546e';
+  ctx.beginPath();ctx.ellipse(0,0,pt.sz,pt.sz*0.48,0,0,PI2);ctx.fill();
+  ctx.restore();
+ }
+ ctx.restore();
+}
+
 function drawPlayer(){
  // 后半圈环绕法宝（从角色背后穿过，瞬间立出 2.5D 景深）
+ if(selChar==='hr'&&P.hrUlt)drawHrUlt(G.t);
+ if(selChar==='hr'&&P.sleeveState&&!P.hrUlt)drawSleeves(G.t);
  drawAuras(-1);drawAuras2(-1);
- ctx.save();ctx.translate(P.x,P.y*TILT);
+ ctx.save();ctx.translate(P.x,P.y*TILT-(P.hrUlt?26+Math.sin(G.t*8)*5:0));
  const hq=P.hurtT>0?cl(P.hurtT/.42,0,1):0;
  if(hq>0)glow(0,-20,22+26*hq,'rgba(255,24,40,'+(.72*hq)+')');
  if(P.inv>0&&hq<=.05&&((G.t*20)|0)%2)ctx.globalAlpha=.55;
@@ -6739,9 +7044,14 @@ function drawPlayer(){
  }else{
   ctx.scale(1.24*P.face,1.24);ctx.translate(0,-18);
   if(P.weapons.some(w=>w.id==='cloak'))drawCape(G.t,P.mv);
-  drawHuman(LOOK[selChar],G.t,P.mv,null);
-  if(hq>0)drawHuman(Object.assign({},HURTLOOK,{style:LOOK[selChar].style}),G.t,P.mv,Math.min(.9,hq*1.15));
-  if(selChar==='lzp')drawBlade();
+  if(selChar==='hr'){
+   drawHuangRu(G.t,P.mv,null);
+   if(hq>0)drawHuangRu(G.t,P.mv,Math.min(.65,hq));
+  }else{
+   drawHuman(LOOK[selChar],G.t,P.mv,null);
+   if(hq>0)drawHuman(Object.assign({},HURTLOOK,{style:LOOK[selChar].style}),G.t,P.mv,Math.min(.9,hq*1.15));
+   if(selChar==='lzp')drawBlade();
+  }
  }
  ctx.restore();
  // 李坤祺终极技能：从天而降的多个金色鸡脚（使用 LiKunqi_Ult4_GoldenClawStomp.webp）
