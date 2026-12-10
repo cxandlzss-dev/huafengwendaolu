@@ -410,7 +410,7 @@ const META=[
 ];
 const WEAPONS={
  sword:{name:'青竹蜂云剑',rar:1,d:'自动索敌发射飞剑；飞剑数量随法宝等级与境界等级增加，最多 10 把；Lv4 穿透'},
- blade:{name:'血刃',rar:1,ex:'lzp',d:'近战挥砍扇形范围；杀神领域中改为连射穿透弯月剑气'},
+ blade:{name:'血刃',rar:1,ex:'lzp',d:'近战挥砍扇形范围并劈碎敌弹，同时释放穿透血月波（Lv2/Lv4/Lv5 增至 2/3/5 道）；杀神领域中释放巨型全屏血月牙波'},
  crystal:{name:'水晶球',rar:1,d:'发射水晶球，在不同敌人之间弹射；弹射次数随等级增加，Lv5 双球'},
  blackflag:{name:'黑雾旗',rar:2,d:'击杀概率生黑雾持续伤害(Lv1~5: 10%/20%/30%/35%/40%)；Lv3/4/5 释放 1/2/5 根鬼手跟踪缠绕敌人，每秒扣血 5（不致死）'},
  bell:{name:'遮天钟',rar:2,d:'古金钟环绕身旁，每隔数秒天降大钟罩住随机敌群，聚拢定身并持续音波伤害；升级增加同时落钟数，Lv5 碎裂引发大范围金光爆炸'},
@@ -2141,8 +2141,12 @@ function createWeaponInstance(w){
     if(cut)sfx('shield',1.35);
     if(hits){P.hp=Math.min(P.maxHp,P.hp+Math.min(6,.6*hits));if(hits>=3)G.hitstop=Math.max(G.hitstop,.02)}
     P.swing=.22;addFx({k:'slash',x:P.x,y:P.y-4,a,r:R0,w:half,t:.26,max:.26});
-    // 普通攻击同时向前释放一道穿透【血月牙波】，强化中距离清怪与输出
-    G.pj.push({x:P.x+Math.cos(a)*16,y:P.y-4+Math.sin(a)*16,vx:Math.cos(a)*480,vy:Math.sin(a)*480,dmg:(18+8*L)*mul,pierce:2+L,life:.72,r:18,hit:[],a,moon:1});
+    // 普通攻击同时向前释放穿透【血月牙波】（Lv1:1道，Lv2~3:2道，Lv4:3道，Lv5:5道）
+    const wn=L>=5?5:L>=4?3:L>=2?2:1, wSp=wn>=5?.20:.24;
+    for(let k=0;k<wn;k++){
+     const wa=a+(k-(wn-1)/2)*wSp;
+     G.pj.push({x:P.x+Math.cos(wa)*16,y:P.y-4+Math.sin(wa)*16,vx:Math.cos(wa)*480,vy:Math.sin(wa)*480,dmg:(18+8*L)*mul,pierce:2+L,life:.72,r:18,hit:[],a:wa,moon:1});
+    }
     // 血刃普攻血液飞溅与血色拖尾微粒
     for(let k=0;k<12;k++){
      const sa=a+(k/11-.5)*half*1.8, sr=R0*(.68+R()*.28);
