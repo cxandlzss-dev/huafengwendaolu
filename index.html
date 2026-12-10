@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8"><title>华峰问道录</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="assets/environment/pingchuan/A01_Pingchuan_Grass_Tile.webp">
-<link rel="preload" as="image" href="assets/environment/pingchuan/A02_Pingchuan_DenseGrass_Tile.webp">
-<link rel="preload" as="image" href="assets/environment/pingchuan/A03_Pingchuan_Dirt_Tile.webp">
-<link rel="preload" as="image" href="assets/environment/pingchuan/A04_Pingchuan_Gravel_Tile.webp">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A01_Pingchuan_Grass_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A02_Pingchuan_DenseGrass_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A03_Pingchuan_Dirt_Tile.png">
+<link rel="preload" as="image" href="assets/environment/pingchuan/A04_Pingchuan_Gravel_Tile.png">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"KaiTi","STKaiti","Noto Serif SC","SimSun",serif;color:#eee;user-select:none}
@@ -71,40 +71,10 @@ h2{margin:8px 0;color:#e0c98a;font-size:20px;letter-spacing:4px}
 .cx-sec h4{margin:0 0 6px;color:#d8be7c;font-size:14px;letter-spacing:2px}
 .cx-sec p,.cx-sec li{margin:0;color:#d6d0be;font-size:13.5px;line-height:1.75}
 .cx-sec ul{margin:0;padding-left:18px}
-#loadingScreen{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 38%,#182622 0%,#0b1015 58%,#06080b 100%);transition:opacity .45s ease,visibility .45s ease}
-#loadingScreen.fade-out{opacity:0;visibility:hidden;pointer-events:none}
-.ld-box{width:min(540px,92vw);padding:34px 32px 28px;border:1.5px solid rgba(224,201,138,.42);border-radius:16px;background:linear-gradient(180deg,rgba(20,27,32,.92),rgba(10,14,19,.95));box-shadow:0 20px 60px rgba(0,0,0,.78),inset 0 0 32px rgba(111,168,140,.12);text-align:center}
-.ld-seal{display:inline-block;padding:3px 14px;margin-bottom:10px;border:1px solid rgba(159,208,180,.42);border-radius:999px;font-size:12px;letter-spacing:4px;color:#9fd0b4;background:rgba(47,107,79,.18)}
-.ld-title{font-size:clamp(34px,6vw,50px);letter-spacing:12px;margin:4px 0 8px;color:#f3e6c4;text-shadow:0 0 22px rgba(111,168,140,.6),2px 2px 0 #000}
-.ld-sub{font-size:14px;color:#b8c7be;letter-spacing:2px;margin-bottom:24px}
-.ld-bar-wrap{position:relative;width:100%;height:18px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(224,201,138,.38);box-shadow:inset 0 2px 8px rgba(0,0,0,.7);overflow:hidden}
-.ld-bar-fill{position:relative;width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f6b4f 0%,#63b48b 52%,#e5c879 100%);box-shadow:0 0 16px rgba(130,214,172,.55);transition:width .12s ease-out;overflow:hidden}
-.ld-bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 50%,transparent 80%);transform:translateX(-100%);animation:ldSheen 1.6s linear infinite}
-@keyframes ldSheen{to{transform:translateX(100%)}}
-.ld-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:12px}
-.ld-stage{font-size:14px;color:#e0c98a;letter-spacing:1.5px;text-align:left}
-.ld-pct{font-size:22px;font-weight:bold;color:#f6e7b8;text-shadow:0 0 10px rgba(224,201,138,.35);font-variant-numeric:tabular-nums}
-.ld-count{margin-top:6px;font-size:12.5px;color:#8ea29a;letter-spacing:1px}
-.ld-tip{margin-top:18px;padding-top:12px;border-top:1px dashed rgba(224,201,138,.2);font-size:12.5px;color:#8e98a4;line-height:1.6}
 </style></head><body>
 <canvas id="c"></canvas>
 
-<div id="loadingScreen">
-  <div class="ld-box">
-    <div class="ld-seal">凡人修仙 · 灵气汇聚</div>
-    <h1 class="ld-title">华峰问道录</h1>
-    <div class="ld-sub">正在预加载全量美术与仙乐资源，请稍候…</div>
-    <div class="ld-bar-wrap"><div class="ld-bar-fill" id="ldFill"></div></div>
-    <div class="ld-meta">
-      <div class="ld-stage" id="ldStage">正在初始化灵阵…</div>
-      <div class="ld-pct" id="ldPct">0%</div>
-    </div>
-    <div class="ld-count" id="ldCount">已加载 0 / 0 项资源</div>
-    <div class="ld-tip">全部资源加载完成后将自动进入修士选择界面，以确保局内画面与配乐流畅无卡顿。</div>
-  </div>
-</div>
-
-<div id="menu" class="ov hidden">
+<div id="menu" class="ov">
   <h1>华峰问道录</h1>
   <div class="small">凡人修仙，逆天而行。操控修士在无尽妖潮中存活，自动攻击 + 手动走位，构筑功法 / 法宝 / 丹药，突破境界，直面 Boss。</div>
   <div class="small" style="color:#9fd0b4">2.5D 角色与妖物视觉模式：已清空地形场景并切换为纯黑舞台背景，便于聚焦检视 2.5D 角色、妖兽、Boss 的立体光影、Y 轴遮挡与阴影表现。</div>
@@ -149,7 +119,7 @@ h2{margin:8px 0;color:#e0c98a;font-size:20px;letter-spacing:4px}
 
 <div id="netherBookModal" class="ov hidden" style="z-index:20;background:rgba(8,12,20,.82)">
   <div style="max-width:460px;padding:24px 28px;border:2px solid #58d8ff;border-radius:14px;background:linear-gradient(180deg,#131b26,#0c1018);box-shadow:0 0 36px rgba(72,216,255,.32);text-align:center">
-    <img src="assets/quests/nether_messenger/NetherScroll_Open.webp" alt="幽冥残卷" style="width:148px;height:148px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(88,224,255,.65))">
+    <img src="assets/quests/nether_messenger/NetherScroll_Open.png" alt="幽冥残卷" style="width:148px;height:148px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(88,224,255,.65))">
     <h2 style="margin:6px 0 12px;color:#88f0ff;font-size:26px;letter-spacing:4px">幽冥残卷</h2>
     <div style="color:#e6dec4;font-size:15.5px;line-height:1.95;text-align:left;padding:12px 16px;background:rgba(255,255,255,.04);border-radius:8px;border:1px solid rgba(88,216,255,.22)">
       “幽火不灭，魂使不归。”<br>
@@ -171,189 +141,6 @@ let W=0,H=0;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();add
 const R=Math.random,rnd=(a,b)=>a+R()*(b-a),PI2=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FONT='KaiTi,STKaiti,"Noto Serif SC",SimSun,serif';
 
-/* ============ 统一资源预加载器（去重 + 并发控制 + 真实进度） ============ */
-const ASSET_LOADER=(()=>{
- const imgCache=new Map();
- const tasks=[];
- let started=false, doneCount=0, totalWeight=0;
-
- function regImg(src,onReady,label){
-  const existing=imgCache.get(src);
-  if(existing){
-   if(onReady){
-    if(existing.settled){try{if(existing.ok)onReady(existing.im)}catch(e){}}
-    else existing.callbacks.push(onReady);
-   }
-   return existing.im;
-  }
-  const im=new Image();
-  im.decoding='async';
-  const entry={type:'img',src,im,label:label||'美术资源',callbacks:onReady?[onReady]:[],weight:1,progress:0,settled:false,ok:false};
-  imgCache.set(src,entry);
-  tasks.push(entry);
-  totalWeight+=entry.weight;
-  return im;
- }
-
- function regAudio(audioEl,src,label){
-  audioEl.preload='none';
-  const entry={type:'audio',src,audio:audioEl,label:label||'仙侠配乐',weight:12,progress:0,settled:false,ok:false};
-  tasks.push(entry);
-  totalWeight+=entry.weight;
-  return audioEl;
- }
-
- function updateUI(activeLabel){
-  let loadedW=0;
-  for(let i=0;i<tasks.length;i++) loadedW+=tasks[i].weight*tasks[i].progress;
-  const ratio=totalWeight>0?cl(loadedW/totalWeight,0,1):1;
-  const pct=Math.min(100,Math.round(ratio*100));
-  const fill=$('ldFill'), pctEl=$('ldPct'), cntEl=$('ldCount'), stgEl=$('ldStage');
-  if(fill) fill.style.width=(ratio*100).toFixed(1)+'%';
-  if(pctEl) pctEl.textContent=pct+'%';
-  if(cntEl) cntEl.textContent=`已加载 ${doneCount} / ${tasks.length} 项资源`;
-  if(stgEl&&activeLabel) stgEl.textContent=doneCount>=tasks.length?'全部资源加载完成 · 正在步入仙途…':`正在加载${activeLabel}…`;
- }
-
- function loadImgTask(task){
-  return new Promise(resolve=>{
-   let finished=false;
-   const finish=ok=>{
-    if(finished)return;
-    finished=true;
-    clearTimeout(timer);
-    task.settled=true;
-    task.ok=ok;
-    task.progress=1;
-    doneCount++;
-    if(ok){
-     for(const cb of task.callbacks){try{cb(task.im)}catch(e){}}
-    }
-    task.callbacks.length=0;
-    updateUI(task.label);
-    resolve();
-   };
-   const timer=setTimeout(()=>finish(task.im.complete&&task.im.naturalWidth>0),20000);
-   task.im.onload=()=>{
-    if(task.im.decode) task.im.decode().then(()=>finish(true),()=>finish(true));
-    else finish(true);
-   };
-   task.im.onerror=()=>finish(false);
-   task.im.src=task.src;
-  });
- }
-
- function loadAudioViaElement(task){
-  return new Promise(resolve=>{
-   let finished=false;
-   const a=task.audio;
-   const finish=ok=>{
-    if(finished)return;
-    finished=true;
-    clearTimeout(timer);
-    a.removeEventListener('canplaythrough',onOk);
-    a.removeEventListener('loadeddata',onOk);
-    a.removeEventListener('error',onErr);
-    task.settled=true;
-    task.ok=ok;
-    task.progress=1;
-    doneCount++;
-    updateUI(task.label);
-    resolve();
-   };
-   const onOk=()=>finish(true);
-   const onErr=()=>finish(false);
-   const timer=setTimeout(()=>finish(true),12000);
-   a.addEventListener('canplaythrough',onOk,{once:true});
-   a.addEventListener('loadeddata',onOk,{once:true});
-   a.addEventListener('error',onErr,{once:true});
-   a.preload='auto';
-   a.src=task.src;
-   try{a.load()}catch(e){finish(false)}
-  });
- }
-
- async function loadAudioTask(task){
-  const isHttp=location.protocol==='http:'||location.protocol==='https:';
-  if(isHttp&&typeof fetch==='function'){
-   try{
-    const ctrl=typeof AbortController==='function'?new AbortController():null;
-    const tId=ctrl?setTimeout(()=>ctrl.abort(),25000):0;
-    const res=await fetch(task.src,ctrl?{signal:ctrl.signal}:undefined);
-    if(tId)clearTimeout(tId);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const total=Number(res.headers.get('content-length'))||0;
-    let blob;
-    if(res.body&&typeof res.body.getReader==='function'&&total>0){
-     const reader=res.body.getReader();
-     const chunks=[];
-     let received=0;
-     while(true){
-      const {done,value}=await reader.read();
-      if(done)break;
-      chunks.push(value);
-      received+=value.byteLength;
-      task.progress=cl(received/total,0,0.98);
-      updateUI(task.label);
-     }
-     blob=new Blob(chunks,{type:res.headers.get('content-type')||'audio/mpeg'});
-    }else{
-     blob=await res.blob();
-    }
-    const blobUrl=URL.createObjectURL(blob);
-    task.audio.preload='auto';
-    task.audio.src=blobUrl;
-    try{task.audio.load()}catch(e){}
-    task.settled=true;
-    task.ok=true;
-    task.progress=1;
-    doneCount++;
-    updateUI(task.label);
-    return;
-   }catch(e){
-    // 回退到原生 Audio 预加载
-   }
-  }
-  await loadAudioViaElement(task);
- }
-
- async function start(onComplete){
-  if(started)return;
-  started=true;
-  updateUI(tasks[0]?.label||'资源');
-  const CONCURRENCY=14;
-  let idx=0;
-  async function worker(){
-   while(idx<tasks.length){
-    const task=tasks[idx++];
-    updateUI(task.label);
-    if(task.type==='audio') await loadAudioTask(task);
-    else await loadImgTask(task);
-   }
-  }
-  const workers=[];
-  for(let i=0;i<Math.min(CONCURRENCY,tasks.length);i++) workers.push(worker());
-  await Promise.all(workers);
-  updateUI('完成');
-  if(onComplete) onComplete();
-  const scr=$('loadingScreen');
-  if(scr){
-   setTimeout(()=>{
-    scr.classList.add('fade-out');
-    const menu=$('menu');
-    if(menu) menu.classList.remove('hidden');
-    setTimeout(()=>{scr.classList.add('hidden')},480);
-   },260);
-  }else{
-   const menu=$('menu');
-   if(menu) menu.classList.remove('hidden');
-  }
- }
-
- return {regImg,regAudio,start};
-})();
-const regImg=ASSET_LOADER.regImg, regAudio=ASSET_LOADER.regAudio;
-
 /* ============ 存档 ============ */
 let SAVE;try{SAVE=JSON.parse(localStorage.hfwdl||'null')}catch(e){}
 SAVE=SAVE||{stones:0,meta:{},bestT:0};
@@ -373,7 +160,7 @@ const CHARS={
  ngw:{name:'南宫婉',title:'法术型',weapon:'frost',col:'#5a95c0',hp:100,spd:185,ult:'冰凤领域',ex:'hanti',spName:'寒气凝神：冰魄伤害',
   desc:'专属法宝：冰魄神柱，初始周身环绕5颗寒冰柱自动索敌发射并随时间补充。大招：冰凤领域，召唤冰凤凰并持续5秒高频齐射寒冰柱。',unlock:300},
  lzp:{name:'李志鹏',title:'近战型',weapon:'blade',col:'#e05a6a',hp:170,spd:190,ult:'杀神领域',ex:'shaqi',spName:'血煞：血刃伤害',
-  desc:'初始法宝：血刃，近战挥砍，生命更高，自带【血影闪避】(Shift/E)。大招：杀神领域——10秒(每升一级+0.5秒)，改为向前连射穿透弯月血色剑气，身后浮现杀神残影。',unlock:480},
+  desc:'初始法宝：血刃，近战挥砍，生命更高，自带【血影闪避】(Shift/E)。大招：杀神领域——固定持续10秒，改为向前连射穿透弯月血色剑气，身后浮现杀神残影。',unlock:480},
  yy:{name:'理睿',title:'灵兽召唤',weapon:'wolf',col:'#58c8a8',hp:115,spd:195,ult:'百犬围猎',ex:'shouhun',spName:'白菜灵威：灵犬伤害',
   desc:'专属法宝：灵犬·白菜（雪白萨摩耶灵犬）。Lv2 幻影+1，Lv3 击杀瞬移追击，Lv4 伤害×1.5且体型×2，Lv5 幻影再+1。大招：百犬围猎！',unlock:0},
  lkq:{name:'李坤祺',title:'喜剧仙侠',weapon:'kunkun',col:'#e8a832',hp:135,spd:195,ult:'天降神鸡爪',ex:'jianyi',spName:'鸡鸣天下：本命鸡伤害',
@@ -384,21 +171,21 @@ const LKQ_ART={};
 {
  const base='assets/characters/likunqi/';
  const files={
-  portrait:'LiKunqi_Character_Portrait.webp',
-  hen:'Kunkun_NatalHen.webp',
-  atk1:'LiKunqi_Atk1_Peck.webp',
-  atk2:'LiKunqi_Atk2_WingWave.webp',
-  atk3:'LiKunqi_Atk3_SpinStorm.webp',
-  ult1:'LiKunqi_Ult1_Summon.webp',
-  ult2:'LiKunqi_Ult2_GoldenHenDescent.webp',
-  ult3:'LiKunqi_Ult3_FeatherBarrage.webp',
-  ult4:'LiKunqi_Ult4_GoldenClawStomp.webp',
-  icPeck:'Icon_LiKunqi_Peck.webp',
-  icSpin:'Icon_LiKunqi_Spin.webp',
-  icEgg:'Icon_LiKunqi_EggBomb.webp',
-  icHen:'Icon_LiKunqi_GoldenHen.webp'
+  portrait:'LiKunqi_Character_Portrait.png',
+  hen:'Kunkun_NatalHen.png',
+  atk1:'LiKunqi_Atk1_Peck.png',
+  atk2:'LiKunqi_Atk2_WingWave.png',
+  atk3:'LiKunqi_Atk3_SpinStorm.png',
+  ult1:'LiKunqi_Ult1_Summon.png',
+  ult2:'LiKunqi_Ult2_GoldenHenDescent.png',
+  ult3:'LiKunqi_Ult3_FeatherBarrage.png',
+  ult4:'LiKunqi_Ult4_GoldenClawStomp.png',
+  icPeck:'Icon_LiKunqi_Peck.png',
+  icSpin:'Icon_LiKunqi_Spin.png',
+  icEgg:'Icon_LiKunqi_EggBomb.png',
+  icHen:'Icon_LiKunqi_GoldenHen.png'
  };
- for(const k in files){LKQ_ART[k]=regImg(base+files[k],null,'角色与专属法宝美术')}
+ for(const k in files){const im=new Image();im.src=base+files[k];LKQ_ART[k]=im}
 }
 const META=[
  {id:'hp',name:'金身诀',d:'最大生命 +15',max:5,base:25},
@@ -432,44 +219,47 @@ const WEAPONS={
  tiangongbox:{name:'天工机关匣',rar:2,d:'蓝色品质自动机关法宝：展开青铜机关弩台自动索敌连射灵力弩箭；Lv2 穿透，Lv3 双弩，Lv4 三台阵列，Lv5 天工万机五台环绕'}
 };
 const NEW_ART={
- brushMain:regImg('assets/artifacts/judge_brush/JudgeBrush_Main.webp',null,'法宝美术'),
- brushMark:regImg('assets/artifacts/judge_brush/JudgeBrush_Attack_Mark.webp',null,'法宝美术'),
- brushBird:regImg('assets/artifacts/judge_brush/JudgeBrush_InkBird.webp',null,'法宝美术'),
- brushHit:regImg('assets/artifacts/judge_brush/JudgeBrush_HitExplosion.webp',null,'法宝美术'),
- sealMain:regImg('assets/artifacts/sumeru_seal/SumeruSeal_Main.webp',null,'法宝美术'),
- sealManifest:regImg('assets/artifacts/sumeru_seal/SumeruSeal_Manifest.webp',null,'法宝美术'),
- sealSmash:regImg('assets/artifacts/sumeru_seal/SumeruSeal_Smash.webp',null,'法宝美术'),
- sealHit:regImg('assets/artifacts/sumeru_seal/SumeruSeal_HitExplosion.webp',null,'法宝美术'),
- tgMain:regImg('assets/artifacts/tiangong_box/TiangongBox_Main.webp',null,'法宝美术'),
- tgTurret:regImg('assets/artifacts/tiangong_box/TiangongBox_Turret.webp',null,'法宝美术'),
- tgTwin:regImg('assets/artifacts/tiangong_box/TiangongBox_Lv3_TwinCrossbow.webp',null,'法宝美术'),
- tgHit:regImg('assets/artifacts/tiangong_box/TiangongBox_HitExplosion.webp',null,'法宝美术')
+ brushMain:new Image(),brushMark:new Image(),brushBird:new Image(),brushHit:new Image(),
+ sealMain:new Image(),sealManifest:new Image(),sealSmash:new Image(),sealHit:new Image(),
+ tgMain:new Image(),tgTurret:new Image(),tgTwin:new Image(),tgHit:new Image()
 };
+NEW_ART.brushMain.src='assets/artifacts/judge_brush/JudgeBrush_Main.png';
+NEW_ART.brushMark.src='assets/artifacts/judge_brush/JudgeBrush_Attack_Mark.png';
+NEW_ART.brushBird.src='assets/artifacts/judge_brush/JudgeBrush_InkBird.png';
+NEW_ART.brushHit.src='assets/artifacts/judge_brush/JudgeBrush_HitExplosion.png';
+NEW_ART.sealMain.src='assets/artifacts/sumeru_seal/SumeruSeal_Main.png';
+NEW_ART.sealManifest.src='assets/artifacts/sumeru_seal/SumeruSeal_Manifest.png';
+NEW_ART.sealSmash.src='assets/artifacts/sumeru_seal/SumeruSeal_Smash.png';
+NEW_ART.sealHit.src='assets/artifacts/sumeru_seal/SumeruSeal_HitExplosion.png';
+NEW_ART.tgMain.src='assets/artifacts/tiangong_box/TiangongBox_Main.png';
+NEW_ART.tgTurret.src='assets/artifacts/tiangong_box/TiangongBox_Turret.png';
+NEW_ART.tgTwin.src='assets/artifacts/tiangong_box/TiangongBox_Lv3_TwinCrossbow.png';
+NEW_ART.tgHit.src='assets/artifacts/tiangong_box/TiangongBox_HitExplosion.png';
 const TIDE_ICONS={};
-for(let i=1;i<=5;i++){TIDE_ICONS[i]=regImg('assets/artifacts/tide_pearl/TidePearl_Lv'+i+'.webp',null,'法宝图标')}
+for(let i=1;i<=5;i++){const im=new Image();im.src='assets/artifacts/tide_pearl/TidePearl_Lv'+i+'.png';TIDE_ICONS[i]=im}
 const NETHER_ART={};
 {
  const b='assets/quests/nether_messenger/';
- const f={closed:'NetherScroll_Closed.webp',open:'NetherScroll_Open.webp',token:'NetherScroll_Token.webp',
-  altarOff:'NetherAltar_Inactive.webp',altarOn:'NetherAltar_Active.webp',prompt:'NetherAltar_Prompt.webp',
-  front:'SoulMessenger_Front.webp',side:'SoulMessenger_Side.webp',back:'SoulMessenger_Back.webp',
-  core:'SoulMessenger_DeathCore.webp',lantern:'Reward_NetherLantern.webp'};
- for(const k in f){NETHER_ART[k]=regImg(b+f[k],null,'奇遇与首领美术')}
+ const f={closed:'NetherScroll_Closed.png',open:'NetherScroll_Open.png',token:'NetherScroll_Token.png',
+  altarOff:'NetherAltar_Inactive.png',altarOn:'NetherAltar_Active.png',prompt:'NetherAltar_Prompt.png',
+  front:'SoulMessenger_Front.png',side:'SoulMessenger_Side.png',back:'SoulMessenger_Back.png',
+  core:'SoulMessenger_DeathCore.png',lantern:'Reward_NetherLantern.png'};
+ for(const k in f){const im=new Image();im.src=b+f[k];NETHER_ART[k]=im}
 }
 const QINGYUN_ICONS={}, QIANKUN_ICONS={}, RABBIT_ICONS={}, ICECOFFIN_ICONS={}, ICECOFFIN_ART={}, WEAPON_ICONS={};
 for(let i=1;i<=5;i++){
- QINGYUN_ICONS[i]=regImg('assets/artifacts/qingyun_boots/QingyunBoots_Lv'+i+'.webp',null,'法宝图标');
- QIANKUN_ICONS[i]=regImg('assets/artifacts/qiankun_bag/QiankunBag_Lv'+i+'.webp',null,'法宝图标');
- RABBIT_ICONS[i]=regImg('assets/artifacts/moon_rabbit/MoonRabbit_Lv'+i+'.webp',null,'法宝图标');
- ICECOFFIN_ICONS[i]=regImg('assets/artifacts/ice_coffin/IceCoffin_Lv'+i+'.webp',null,'法宝图标');
+ const i1=new Image();i1.src='assets/artifacts/qingyun_boots/QingyunBoots_Lv'+i+'.png';QINGYUN_ICONS[i]=i1;
+ const i2=new Image();i2.src='assets/artifacts/qiankun_bag/QiankunBag_Lv'+i+'.png';QIANKUN_ICONS[i]=i2;
+ const i3=new Image();i3.src='assets/artifacts/moon_rabbit/MoonRabbit_Lv'+i+'.png';RABBIT_ICONS[i]=i3;
+ const i4=new Image();i4.src='assets/artifacts/ice_coffin/IceCoffin_Lv'+i+'.png';ICECOFFIN_ICONS[i]=i4;
 }
 {
  const b='assets/artifacts/ice_coffin/';
- const f={main:'IceCoffin_Main.webp',idle:'IceCoffin_Idle.webp',charge:'IceCoffin_Charge.webp',rise:'IceCoffin_Rise.webp',freeze:'IceCoffin_Freeze.webp',shatter:'IceCoffin_Shatter.webp'};
- for(const k in f){ICECOFFIN_ART[k]=regImg(b+f[k],null,'法宝美术')}
+ const f={main:'IceCoffin_Main.png',idle:'IceCoffin_Idle.png',charge:'IceCoffin_Charge.png',rise:'IceCoffin_Rise.png',freeze:'IceCoffin_Freeze.png',shatter:'IceCoffin_Shatter.png'};
+ for(const k in f){const im=new Image();im.src=b+f[k];ICECOFFIN_ART[k]=im}
 }
 ['sword','blade','crystal','blackflag','bell','eye','chain','puppet','cloak','thunder','flame','frost','wolf'].forEach(id=>{
- WEAPON_ICONS[id]=regImg('assets/icons/'+id+'.webp',null,'法宝图标');
+ const im=new Image();im.src='assets/icons/'+id+'.png';WEAPON_ICONS[id]=im;
 });
 const EVOS=[
  {a:'sword',b:'thunder',tech:'qingyuan',name:'神雷剑阵',d:'青竹蜂云剑 → 飞剑+4、穿透3、伤害×1.8、攻速大增，命中引发雷链'},
@@ -513,8 +303,8 @@ const ET={
  ironZombie:{hp:95,spd:46,dmg:13,r:14,col:'#4c5652'},
  corpseLord:{hp:2200,spd:28,dmg:20,r:24,col:'#424d4a'},
  spiritFire:{hp:290,spd:95,dmg:20,r:21,col:'#58b8ff'},
- soulMessenger:{hp:20000,spd:85,dmg:25,r:32,col:'#38a8fc'},
- netherTurret:{hp:1500,spd:0,dmg:14,r:52,col:'#38a8fc'},
+ soulMessenger:{hp:12000,spd:72,dmg:25,r:32,col:'#38a8fc'},
+ netherTurret:{hp:450,spd:0,dmg:14,r:26,col:'#38a8fc'},
  vineImp:{hp:42,spd:66,dmg:12,r:13,col:'#48b868'},
  earthPangolin:{hp:630,spd:42,dmg:22,r:30,col:'#3c3428'},
  jiuyouMaster:{hp:460,spd:54,dmg:18,r:22,col:'#3a244c'},
@@ -527,27 +317,27 @@ const ET={
  archerGuard:{hp:75,spd:52,dmg:5,r:12,col:'#788e94'},
  runeGuard:{hp:85,spd:48,dmg:5,r:13,col:'#527082'}
 };
-const VINE_IMP_IMG=regImg('assets/enemies/VineImp.webp',null,'妖兽美术');
-const EARTH_PANGOLIN_IMG=regImg('assets/enemies/EarthPangolin.webp',null,'妖兽美术');
-const JIUYOU_IMG=regImg('assets/enemies/JiuyouMaster.webp',null,'妖兽美术');
-const IRON_KING_IMG=regImg('assets/enemies/IronCorpseKing.webp',null,'妖兽美术');
-const SPIRIT_MOTH_IMG=regImg('assets/enemies/SpiritMoth.webp',null,'妖兽美术');
-const STONE_GOLEM_IMG=regImg('assets/enemies/StoneGolem.webp',null,'妖兽美术');
-const TOAD_IMG=regImg('assets/enemies/SwampToad.webp',null,'妖兽美术');
-const SAC_IMG=regImg('assets/enemies/SwampToad_VenomSac.webp',null,'妖兽美术');
-const VINE_DEMON_IMG=regImg('assets/enemies/VineDemon.webp',null,'妖兽美术');
+const VINE_IMP_IMG=new Image();VINE_IMP_IMG.src='assets/enemies/VineImp.png';
+const EARTH_PANGOLIN_IMG=new Image();EARTH_PANGOLIN_IMG.src='assets/enemies/EarthPangolin.png';
+const JIUYOU_IMG=new Image();JIUYOU_IMG.src='assets/enemies/JiuyouMaster.png';
+const IRON_KING_IMG=new Image();IRON_KING_IMG.src='assets/enemies/IronCorpseKing.png';
+const SPIRIT_MOTH_IMG=new Image();SPIRIT_MOTH_IMG.src='assets/enemies/SpiritMoth.png';
+const STONE_GOLEM_IMG=new Image();STONE_GOLEM_IMG.src='assets/enemies/StoneGolem.png';
+const TOAD_IMG=new Image();TOAD_IMG.src='assets/enemies/SwampToad.png';
+const SAC_IMG=new Image();SAC_IMG.src='assets/enemies/SwampToad_VenomSac.png';
+const VINE_DEMON_IMG=new Image();VINE_DEMON_IMG.src='assets/enemies/VineDemon.png';
 const GUARD_ART={};
 {
  const b='assets/enemies/ruin_guards/';
  const f={
-  spearStand:'01_SpearGuard/SpearGuard_Stand.webp', spearAtk:'01_SpearGuard/SpearGuard_AttackPose.webp',
-  archerStand:'02_ArcherGuard/ArcherGuard_Stand.webp', archerAtk:'02_ArcherGuard/ArcherGuard_AttackPose.webp',
-  runeStand:'03_RuneGuard/RuneGuard_Stand.webp', runeAtk:'03_RuneGuard/RuneGuard_AttackPose.webp',
-  shield:'vfx/VFX_Rune_SpiritShield.webp', array:'vfx/VFX_Rune_GroundArray.webp'
+  spearStand:'01_SpearGuard/SpearGuard_Stand.png', spearAtk:'01_SpearGuard/SpearGuard_AttackPose.png',
+  archerStand:'02_ArcherGuard/ArcherGuard_Stand.png', archerAtk:'02_ArcherGuard/ArcherGuard_AttackPose.png',
+  runeStand:'03_RuneGuard/RuneGuard_Stand.png', runeAtk:'03_RuneGuard/RuneGuard_AttackPose.png',
+  shield:'vfx/VFX_Rune_SpiritShield.png', array:'vfx/VFX_Rune_GroundArray.png'
  };
- for(const k in f){GUARD_ART[k]=regImg(b+f[k],null,'妖兽美术')}
+ for(const k in f){const im=new Image();im.src=b+f[k];GUARD_ART[k]=im}
 }
-const SPIRIT_FIRE_IMG=regImg('assets/enemies/SpiritFire_Wisp.webp',null,'妖兽美术');
+const SPIRIT_FIRE_IMG=new Image();SPIRIT_FIRE_IMG.src='assets/enemies/SpiritFire_Wisp.png';
 const BOSSES={
  mojiao:{name:'墨蛟',hp:4200,r:44,spd:78,col:'#1c2a35',pat:['fan','charge','ring']},
  xuangu:{name:'玄骨上人',hp:3800,r:32,spd:70,col:'#d8d2c0',pat:['ring','summon','fan']},
@@ -568,7 +358,7 @@ function buildMenu(){
  $('stones').textContent='灵石：'+SAVE.stones;
  $('chars').innerHTML='';
  for(const k in CHARS){const c=CHARS[k],u=chUnlocked(k),d=document.createElement('div');d.className='card'+(k===selChar?' sel':'')+(u?'':' lock');
-  const av=k==='lkq'?'<img src="assets/characters/likunqi/LiKunqi_Character_Portrait.webp" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='yy'?'<img src="assets/characters/lirui/LiRui_Portrait.webp" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':'';
+  const av=k==='lkq'?'<img src="assets/characters/likunqi/LiKunqi_Character_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':k==='yy'?'<img src="assets/characters/lirui/LiRui_Portrait.png" style="height:66px;float:right;margin:-4px -4px 4px 6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))">':'';
   d.innerHTML=`${av}<b style="color:${c.col==='#2f6b4f'?'#7fd0a0':c.col}">${c.name}</b> <small>${c.title}</small><br>${c.desc}${u?'':'<br>🔒 未解锁'}`;
   d.onclick=()=>{if(u){selChar=k;buildMenu()}};$('chars').appendChild(d)}
  $('meta').innerHTML='';
@@ -585,99 +375,99 @@ $('again').onclick=()=>{$('over').classList.add('hidden');if(statsUI)statsUI.Hid
 /* ============ 首页 · 万宝图鉴（按品级分类、成长属性、攻击方式与古文题跋） ============ */
 const CODEX_ENTRIES=[
  // ===== 绿阶 · 下品灵器 =====
- {id:'sword',name:'青竹蜂云剑',rar:1,tag:'华峰本命',icon:'assets/icons/sword.webp',
+ {id:'sword',name:'青竹蜂云剑',rar:1,tag:'华峰本命',icon:'assets/icons/sword.png',
   poem:'「青竹含雷意，蜂云破长空。一剑既出鞘，群妖尽伏龙。」',src:'——《天南百器录·剑部》',
   atk:'自动索敌发射青翠飞剑，高速贯穿战场；境界突破亦可额外增益飞剑数量。',
   growth:['Lv1：基础飞剑齐射，自动锁定最近妖物','Lv2~3：飞剑数量与基础伤害稳步提升','Lv4：飞剑获得穿透特性，可连斩成列敌群','Lv5：剑阵圆满，最多同时御使 10 柄青竹蜂云剑']},
- {id:'blade',name:'血刃',rar:1,tag:'李志鹏专属',icon:'assets/icons/blade.webp',
+ {id:'blade',name:'血刃',rar:1,tag:'李志鹏专属',icon:'assets/icons/blade.png',
   poem:'「饮煞凝锋芒，挥斩裂苍黄。杀神临世日，万里尽血光。」',src:'——《煞道残篇》',
   atk:'近战大范围扇形劈砍；开启【杀神领域】后化为高速连射穿透弯月血色剑气。',
   growth:['Lv1：近身重斩扇形敌群，附带血煞冲击','Lv2~3：斩击范围与基础伤害大幅提高','Lv4：攻速加快，刀气外放距离延伸','Lv5：血煞圆满，杀神领域内剑气如瀑']},
- {id:'frost',name:'冰魄神柱',rar:1,tag:'南宫婉专属',icon:'assets/icons/frost.webp',
+ {id:'frost',name:'冰魄神柱',rar:1,tag:'南宫婉专属',icon:'assets/icons/frost.png',
   poem:'「寒魄凝玄冰，孤峰镇八荒。霜雾所及处，万灵皆滞行。」',src:'——《掩月寒经》',
   atk:'周身悬浮环绕寒冰柱，自动索敌齐射并附带冰晶拖尾与减速效果。',
   growth:['Lv1~5：每升一级额外增加 1 根环绕冰柱（4→8 柱），伤害与充能提速','Lv6 紫阶进化【极寒冰塔】：冰柱命中后在敌人周围炸开寒冰浓雾，造成 80% 强力减速']},
- {id:'wolf',name:'灵犬：白菜',rar:1,tag:'理睿专属',icon:'assets/characters/lirui/Baicai_SpiritDog.webp',
+ {id:'wolf',name:'灵犬：白菜',rar:1,tag:'理睿专属',icon:'assets/characters/lirui/Baicai_SpiritDog.png',
   poem:'「白雪衔玉佩，灵犬护仙途。骨影回旋处，百兽啸苍梧。」',src:'——《御灵异志》',
   atk:'初始召唤 2 只雪白灵犬【白菜】分散扑咬不同敌人，同时理睿掷出骨头回旋镖沿白虚线往返切割。',
   growth:['Lv1：2 只白菜分散扑咬 + 骨头回旋镖（基础 10 伤）','Lv2：增加 1 只灵犬幻影，回旋镖 +1、伤害 +10','Lv3：白菜击杀敌人后可瞬移至新目标继续撕咬','Lv4：灵犬伤害提升至 150%，体型增大至 200%','Lv5：再增 1 只灵犬幻影，解锁大招【百犬围猎】']},
- {id:'crystal',name:'水晶球',rar:1,tag:'通用灵器',icon:'assets/icons/crystal.webp',
+ {id:'crystal',name:'水晶球',rar:1,tag:'通用灵器',icon:'assets/icons/crystal.png',
   poem:'「玲珑映星河，流光转千折。一击穿百阵，清音震妖魔。」',src:'——《星澜器谱》',
   atk:'发射多面体旋转灵晶球，在敌群之间连续弹射并伴随递增清脆晶鸣。',
   growth:['Lv1：单球弹射多次，基础伤害 15','Lv2~4：每级伤害 +7，弹射次数与折射范围递增','Lv5：齐射双枚水晶球，敌群间高频连锁弹射']},
- {id:'flame',name:'地火环',rar:1,tag:'通用灵器',icon:'assets/icons/flame.webp',
+ {id:'flame',name:'地火环',rar:1,tag:'通用灵器',icon:'assets/icons/flame.png',
   poem:'「地肺生赤焰，环身御群邪。离火焚枯朽，步步绽红莲。」',src:'——《丹火秘录》',
   atk:'灼热地火球环绕修士周身持续旋转，自动灼烧靠近的妖物。',
   growth:['Lv1：初始环绕火球，半径 100px','Lv2~5：每级增加 1 颗地火球并扩大环绕半径与转速']},
- {id:'qingyun',name:'青云履',rar:1,tag:'身法灵器',icon:'assets/artifacts/qingyun_boots/QingyunBoots_Lv3.webp',
+ {id:'qingyun',name:'青云履',rar:1,tag:'身法灵器',icon:'assets/artifacts/qingyun_boots/QingyunBoots_Lv3.png',
   poem:'「踏雾生青云，缩地若惊鸿。逍遥游太虚，来去影无踪。」',src:'——《青云步法》',
   atk:'被动大幅提升修士移速，奔行时足下生出淡青祥云气流与灵气拖尾。',
   growth:['Lv1：移动速度 +20%','Lv2：移动速度 +40%','Lv3：移动速度 +60%','Lv4：移动速度 +80%','Lv5：移动速度 +90%，青云流光大盛']},
- {id:'qiankun',name:'乾坤袋',rar:1,tag:'聚怪灵器',icon:'assets/artifacts/qiankun_bag/QiankunBag_Lv3.webp',
+ {id:'qiankun',name:'乾坤袋',rar:1,tag:'聚怪灵器',icon:'assets/artifacts/qiankun_bag/QiankunBag_Lv3.png',
   poem:'「袖里藏乾坤，一袋纳风云。旋涡吞万象，罡气震八方。」',src:'——《乾坤宝鉴》',
   atk:'释放半透明青绿灵气旋风聚拢周围敌群，随后爆发圆形灵气冲击波（精英限控 1 次）。',
   growth:['Lv1~5：冷却由 10s 逐步缩至 5s，吸力与冲击波伤害递增','Lv6 紫阶进化【龙卷乾坤】：额外向四方释放 4 道青绿龙卷风横扫战场']},
- {id:'moonrabbit',name:'追月玉兔',rar:1,tag:'召唤灵器',icon:'assets/artifacts/moon_rabbit/MoonRabbit_Lv3.webp',
+ {id:'moonrabbit',name:'追月玉兔',rar:1,tag:'召唤灵器',icon:'assets/artifacts/moon_rabbit/MoonRabbit_Lv3.png',
   poem:'「广寒落玉兔，踏月逐清辉。弯弧穿云去，皎洁破阴霾。」',src:'——《月宫杂记》',
   atk:'召唤白玉灵兔随行蹦跳，自动发射追踪雕纹玉佩月牙灵气波。',
   growth:['Lv1~3：单只玉兔发射追踪月牙波，伤害与频率提升','Lv4：单次齐射双枚月牙灵气波','Lv5：召唤一大一小两只追月玉兔共同作战']},
- {id:'icecoffin',name:'寒魄冰棺',rar:1,tag:'单体控场灵器',icon:'assets/artifacts/ice_coffin/IceCoffin_Main.webp',
+ {id:'icecoffin',name:'寒魄冰棺',rar:1,tag:'单体控场灵器',icon:'assets/artifacts/ice_coffin/IceCoffin_Main.png',
   poem:'「寒玉裁小匣，霜纹锁微灵。片刻凝清魄，碎冰散寒星。」',src:'——《玄冰器录》',
   atk:'每6秒自动锁定附近一名敌人升起迷你寒玉冰棺，短暂冻结普通敌人并在碎裂时造成伤害（精英仅短暂减速，首领免疫硬控）。',
   growth:['Lv1 寒玉：冻结 0.8s，碎裂造成 80% 攻击力单体伤害','Lv2 凝霜：冻结延长至 1.0s，碎裂伤害提升至 95%','Lv3 碎冰：碎裂向四周飞溅 3 枚小冰晶（每枚 20% 伤害）','Lv4 寒意：索敌与碎裂波及略微扩大，飞溅 5 枚小冰晶','Lv5 冰魄：碎裂触发小范围寒霜冲击波（60% 伤害 + 1.0s 减速）']},
- {id:'netherlantern',name:'幽冥灯',rar:1,tag:'隐藏支线奖励',icon:'assets/quests/nether_messenger/Reward_NetherLantern.webp',
+ {id:'netherlantern',name:'幽冥灯',rar:1,tag:'隐藏支线奖励',icon:'assets/quests/nether_messenger/Reward_NetherLantern.png',
   poem:'「幽火照黄泉，古灯镇孤魂。一盏青冥焰，焚尽世间尘。」',src:'——《幽冥残卷》',
   atk:'击败隐藏 Boss【游魂使者】获得；古铜魂灯环绕身旁，持续释放幽蓝冥火灼烧周围敌人。',
   growth:['Lv1~5：魂灯灼烧范围、冥火伤害与旋转速度随等级稳步提升']},
 
  // ===== 蓝阶 · 中品法宝 =====
- {id:'kunkun',name:'坤坤本命鸡',rar:2,tag:'李坤祺专属',icon:'assets/characters/likunqi/Kunkun_NatalHen.webp',
+ {id:'kunkun',name:'坤坤本命鸡',rar:2,tag:'李坤祺专属',icon:'assets/characters/likunqi/Kunkun_NatalHen.png',
   poem:'「金羽耀九霄，神禽护道心。啄风起狂澜，旋翼扫千军。」',src:'——《灵禽宝典》',
   atk:'三段连击自动循环：①凶猛啄击 ②双翅金色月牙冲击波 ③高速旋风清场。',
   growth:['Lv1~5：三段连击伤害、月牙波宽度与旋风范围逐级强化']},
- {id:'blackflag',name:'黑雾旗',rar:2,tag:'魔道法宝',icon:'assets/icons/blackflag.webp',
+ {id:'blackflag',name:'黑雾旗',rar:2,tag:'魔道法宝',icon:'assets/icons/blackflag.png',
   poem:'「玄旗摇黑雾，阴风起九幽。鬼手缠枯骨，寸步难自由。」',src:'——《玄阴幡志》',
   atk:'击杀敌人概率化生毒雾持续灼伤；高阶额外唤出鬼手追踪缠绕敌人。',
   growth:['Lv1~2：击杀生雾概率 10% / 20%','Lv3：概率 30%，释放 1 根追踪鬼手缠绕扣血','Lv4：概率 35%，释放 2 根鬼手','Lv5：概率 40%，同时释放 5 根鬼手']},
- {id:'bell',name:'遮天钟',rar:2,tag:'控场法宝',icon:'assets/icons/bell.webp',
+ {id:'bell',name:'遮天钟',rar:2,tag:'控场法宝',icon:'assets/icons/bell.png',
   poem:'「洪钟镇太古，梵音彻九天。一罩山河定，碎响破万邪。」',src:'——《太古钟铭》',
   atk:'古金钟环绕护体，周期性天降大钟罩住敌群聚拢定身并持续音波震伤（精英限控 1 次）。',
   growth:['Lv1~4：落钟数量、定身时长与音波伤害逐级提升','Lv5：大钟消散时轰然碎裂，引发大范围金光爆炸']},
- {id:'puppet',name:'傀儡符',rar:2,tag:'召唤法宝',icon:'assets/icons/puppet.webp',
+ {id:'puppet',name:'傀儡符',rar:2,tag:'召唤法宝',icon:'assets/icons/puppet.png',
   poem:'「黄符点枯骨，灵线牵机枢。百步穿杨箭，鬼火冷如霜。」',src:'——《千机傀儡录》',
   atk:'召唤骷髅弓箭傀儡随行护道，自动向周围妖物射箭。',
   growth:['Lv1：召唤 1 名骷髅弓手','Lv2~4：依次解锁伤害提升、穿透箭、多重箭与减速鬼火箭','Lv5：同时召唤 2 名精锐骷髅弓手并肩作战']},
- {id:'thunder',name:'辟邪神雷',rar:2,tag:'雷系法宝',icon:'assets/icons/thunder.webp',
+ {id:'thunder',name:'辟邪神雷',rar:2,tag:'雷系法宝',icon:'assets/icons/thunder.png',
   poem:'「九霄降紫电，正气斩邪魔。轰鸣惊百里，灰飞不留痕。」',src:'——《天雷正法》',
   atk:'周期性召唤天雷劈落随机妖物，造成高额范围雷击伤害。',
   growth:['Lv1~5：落雷道数、雷暴范围与单次雷击伤害逐级增强']},
- {id:'judgebrush',name:'判官墨笔',rar:2,tag:'灵墨追魂',icon:'assets/artifacts/judge_brush/JudgeBrush_Main.webp',
+ {id:'judgebrush',name:'判官墨笔',rar:2,tag:'灵墨追魂',icon:'assets/artifacts/judge_brush/JudgeBrush_Main.png',
   poem:'「铁笔判生死，灵墨化玄禽。一字定幽冥，万里追魂音。」',src:'——《幽冥判官录》',
   atk:'落墨标记最近敌人，周围墨迹凝聚为水墨灵鸟高速追魂撞击，炸开蓝黑墨雾与溅射伤害。',
   growth:['Lv1 初墨：射出灵墨留判官印记并延迟爆发','Lv2 灵墨：灵玉生辉，墨痕扩大并生墨雾','Lv3 墨鸟：墨迹凝为水墨灵鸟主动追魂','Lv4 双判：连续标记双敌，双鸟齐飞溅射','Lv5 万墨追魂：凌空书巨符，三只墨鸟连环爆破']},
- {id:'tiangongbox',name:'天工机关匣',rar:2,tag:'机关炮台',icon:'assets/artifacts/tiangong_box/TiangongBox_Main.webp',
+ {id:'tiangongbox',name:'天工机关匣',rar:2,tag:'机关炮台',icon:'assets/artifacts/tiangong_box/TiangongBox_Main.png',
   poem:'「巧夺天工术，玄机藏玉匣。连弩惊飞电，万机镇烟霞。」',src:'——《鲁班仙机谱》',
   atk:'周期性展开青铜机关宝匣，在玩家身旁部署自动索敌的古代连弩机关台，持续连射蓝色灵力弩箭。',
   growth:['Lv1 初级机关匣：部署 1 座小型机关弩台自动射击','Lv2 精巧机关：攻速提升，灵力弩箭可穿透 1 名敌人','Lv3 双弩机关：展开为左右并列双弩，每次齐射两支弩箭','Lv4 双虎机关阵：同时部署 3 座机关弩台形成交叉火力','Lv5 天工万机：1 座主双弩台 + 4 座辅助弩台五阵齐发']},
 
  // ===== 紫阶 · 上古至宝 =====
- {id:'eye',name:'破灭法目',rar:3,tag:'上古至宝',icon:'assets/icons/eye.webp',
+ {id:'eye',name:'破灭法目',rar:3,tag:'上古至宝',icon:'assets/icons/eye.png',
   poem:'「金瞳悬碧落，一睨破苍穹。神光贯长夜，万法皆成空。」',src:'——《太虚神目志》',
   atk:'悬浮头顶的金光竖瞳周期性发射贯穿敌群的金色死瞳激光。',
   growth:['Lv1~3：激光宽度、贯穿伤害与充能速度大幅提升','Lv4~5：齐射双束金色破灭神光，横扫全场']},
- {id:'chain',name:'尸傀链',rar:3,tag:'首领专属掉落',icon:'assets/icons/chain.webp',
+ {id:'chain',name:'尸傀链',rar:3,tag:'首领专属掉落',icon:'assets/icons/chain.png',
   poem:'「玄铁锁幽，重链犁荒原。一甩风雷动，百骸化微尘。」',src:'——《炼尸古卷》',
   atk:'尸傀链固定每 5 秒朝鼠标方向射出玄铁锁链（链宽 5~20px、链长 165~250px），贯穿、拖拽沿途敌群并砸地爆发；首次击杀尸傀首领解锁，此后每斩杀 10 只尸傀首领升一级。',
   growth:['Lv1 锁魂：单条玄铁锁链穿透拖拽并砸地范围爆发','Lv2 双链：同时向双角度甩出两条铁链，扩大覆盖','Lv3 地锁：砸地处钻出多条地面锁链定身敌群，结束时煞气爆破','Lv4 四方锁狱：四向交叉锁网将周围敌群拉向中心绞杀','Lv5 万魂锁狱：脚下浮现巨大暗红锁魂法阵，八条巨链贯穿交汇成牢笼收紧爆破']},
- {id:'cloak',name:'血色披风',rar:3,tag:'保命至宝',icon:'assets/icons/cloak.webp',
+ {id:'cloak',name:'血色披风',rar:3,tag:'保命至宝',icon:'assets/icons/cloak.png',
   poem:'「血衣化流影，瞬息越重围。身轻如鬼魅，所过尽崩摧。」',src:'——《血影遁天诀》',
   atk:'赋予主动秘术【血影遁】：按 Shift / E 化为无敌血影位移，并撕裂沿途所有敌人。',
   growth:['Lv1~2：获得 1 层血影遁充能，缩短冷却并提升撕裂伤害','Lv3~4：最大充能增至 2 层','Lv5：最大充能增至 3 层，穿梭如入无人之境']},
- {id:'tidepearl',name:'碧海潮音珠',rar:3,tag:'水系至宝',icon:'assets/artifacts/tide_pearl/TidePearl_Lv3.webp',
+ {id:'tidepearl',name:'碧海潮音珠',rar:3,tag:'水系至宝',icon:'assets/artifacts/tide_pearl/TidePearl_Lv3.png',
   poem:'「沧海凝明珠，潮音动四极。浪涌千重雪，余波荡妖氛。」',src:'——《四海灵珠谱》',
   atk:'每 8 秒释放 360° 翻涌海水潮汐巨浪（扩散 2 秒），携拍打浪花与余波强力击退敌群并造成高额水系伤害（精英限控 1 次）。',
   growth:['Lv1~3：潮汐波浪厚度、伤害与推力逐级增强','Lv4 连潮：单次触发二连海浪','Lv5 碧海狂澜：三连惊涛骇浪席卷全场']},
- {id:'sumeruseal',name:'须弥山印',rar:3,tag:'上古镇岳',icon:'assets/artifacts/sumeru_seal/SumeruSeal_Main.webp',
+ {id:'sumeruseal',name:'须弥山印',rar:3,tag:'上古镇岳',icon:'assets/artifacts/sumeru_seal/SumeruSeal_Main.png',
   poem:'「方寸藏须弥，举印镇八荒。群峰云外落，大地裂苍茫。」',src:'——《上古镇岳真经》',
   atk:'古玉方印蓄力旋转，上方显现巍峨仙山虚影，随后巨峰轰然砸落镇压敌群并震裂大地。',
   growth:['Lv1 镇山印：召唤小型仙山虚影砸落造成范围伤害','Lv2 灵峰印：山体增大，落地伴随碎石飞溅与紫气','Lv3 千重岳：层叠群峰显现，落地额外二次震荡压制','Lv4 万岳临：主峰携双副峰三连镇压','Lv5 须弥镇世：紫金山岳法阵大开，群峰接连镇压全场']}
@@ -743,6 +533,7 @@ class PlayerStats{
   if(P){
    if(P.arrBuff>0)sp*=1.22;
    if(P.auraSlow>0)sp*=Math.max(.25,1-(P.auraStr||.35));
+   if(P.domain>0)sp*=1.45;
   }
   return Math.max(.1,sp);
  }
@@ -995,33 +786,25 @@ function burst(x,y,col,n,sp,grav){for(let i=0;i<n;i++){const a=rnd(0,PI2),v=rnd(
 /* ============ 轻量合成音效 ============ */
 let actx=null,muted=false;const sfxCd={};
 // 双 BGM 系统：主菜单《华峰问道 · 九霄仙韵》 / 局内激昂战斗曲《破阵问道 · 战意凌霄》
-const BGM_MENU=regAudio(new Audio(),'assets/audio/Huafeng_MainTheme.mp3','仙侠配乐 · 主旋律');
-const BGM_BATTLE=regAudio(new Audio(),'assets/audio/Huafeng_BattleTheme.mp3','仙侠配乐 · 战斗曲');
-const BGM_SM=regAudio(new Audio(),'assets/audio/SoulMessenger_BossTheme.mp3','仙侠配乐 · 首领曲');
+const BGM_MENU=new Audio('assets/audio/Huafeng_MainTheme.wav');
+const BGM_BATTLE=new Audio('assets/audio/Huafeng_BattleTheme.wav');
+const BGM_SM=new Audio('assets/audio/SoulMessenger_BossTheme.wav');
+BGM_MENU.preload='none';BGM_BATTLE.preload='none';BGM_SM.preload='none';
 BGM_MENU.loop=true;BGM_MENU.volume=0.45;
 BGM_BATTLE.loop=true;BGM_BATTLE.volume=0.42;
 BGM_SM.loop=true;BGM_SM.volume=0.52;
-let bgmMode='menu', bgmReady=false;
+let bgmMode='menu';
 function setBgmMode(mode){
  bgmMode=mode;
  BGM_MENU.pause();BGM_BATTLE.pause();BGM_SM.pause();
- if(muted||!bgmReady)return;
+ if(muted)return;
  const cur=mode==='soulBoss'?BGM_SM:mode==='battle'?BGM_BATTLE:BGM_MENU;
  if(mode!=='menu')cur.currentTime=0;
  cur.play().catch(()=>{});
 }
-function startBGM(){
- if(muted||!bgmReady)return;
- const cur=bgmMode==='soulBoss'?BGM_SM:bgmMode==='battle'?BGM_BATTLE:BGM_MENU;
- if(cur.paused){
-  const p=cur.play();
-  if(p&&p.then) p.then(()=>{removeEventListener('pointerdown',startBGM);removeEventListener('keydown',startBGM)}).catch(()=>{});
- }else{
-  removeEventListener('pointerdown',startBGM);removeEventListener('keydown',startBGM);
- }
-}
-addEventListener('pointerdown',startBGM);
-addEventListener('keydown',startBGM);
+function startBGM(){if(!muted){const cur=bgmMode==='soulBoss'?BGM_SM:bgmMode==='battle'?BGM_BATTLE:BGM_MENU;if(cur.paused)cur.play().catch(()=>{})}}
+addEventListener('pointerdown',startBGM,{once:true});
+addEventListener('keydown',startBGM,{once:true});
 function sfx(tp,pitch){
  if(muted)return;
  const now=performance.now(),gap=tp==='hurt'||tp==='elite'?80:tp==='crystalBounce'?35:tp==='crit'||tp==='shield'?55:65;
@@ -1108,16 +891,6 @@ function spawnHitFx(e,col,ang,c){
 }
 function rawDmg(e,d,c,col,ang,kb){
  if(e.dead||(e.t==='pangolin'&&e.st===1))return;
- if(e.invulnT>0){
-  e.goldFlash=0.28;
-  if(!e._goldTxtCd||G.t>=e._goldTxtCd){
-   e._goldTxtCd=G.t+0.42;
-   addTxt(e.x+rnd(-14,14),e.y-e.r-18,'金身无敌','#ffe066',{sz:15,pop:1,prio:1,vy:-64,stroke:'#5a3200'});
-   sfx('shield',1.25);
-  }
-  if(G.fx.length<420)burst(e.x+rnd(-12,12),e.y-14,'#ffd858',4,120);
-  return;
- }
  if(ang===undefined)ang=Math.atan2(e.y-P.y,e.x-P.x);
  const hadSh=e.sh>0;
  if(hadSh){
@@ -1283,16 +1056,15 @@ function killE(e,ang,col){
   }});
  }
  if(e.t==='soulMessenger'){
-  // 游魂使者击败：切回常规战斗曲、解除幽冥结界、清除残留祭坛与召怪、永久停刷游魂灵火与野鬼，奖励【幽冥灯】
+  // 游魂使者击败：切回常规战斗曲、清除残留祭坛、永久停刷游魂灵火与野鬼，奖励【幽冥灯】
   setBgmMode('battle');
-  G.smArena=null;G.smGrids=[];G.smRings=[];
-  for(const o of G.E)if(o.t==='netherTurret'||o.smMinion)o.dead=true;
+  for(const o of G.E)if(o.t==='netherTurret')o.dead=true;
   if(G.netherQ){G.netherQ.bossAlive=false;G.netherQ.bossDead=true}
   burst(e.x,e.y-12,'#58d8ff',32,260);G.flash=.85;G.flashCol='#58c8ff';G.shake=.55;
   const nl=P.weapons.find(w=>w.id==='netherlantern');
   if(nl)nl.lv=Math.min(5,nl.lv+1);else P.weapons.push({id:'netherlantern',lv:1,cd:0,evo:false,ang:0});
   SAVE.stones+=120;save();
-  banner('游魂使者已伏诛！','获得【幽冥灯】【游魂使者魂核】【冥火残卷】 · 幽冥结界已破');
+  banner('游魂使者已伏诛！','获得【幽冥灯】【游魂使者魂核】【冥火残卷】 · 游魂灵火与野鬼已绝迹');
  }
  if(e.elite||R()<.012){const r=R();G.items.push({x:e.x,y:e.y,t:r<.35?'zhuji':r<.65?'jieying':'huiqi',life:60})}
 }
@@ -1403,23 +1175,15 @@ function updEnemies(dt){
     burst(e.x,e.y-10,'#58e8ff',6,90);
    }
   }else if(e.t==='soulMessenger'){
-   // 游魂使者 20000HP 移速85 三阶段 BOSS + 施法金身无敌 + 每15s百魂夜行(12只蓝火野鬼/游魂) + 三角形3座1500HP祭坛 + 5x5冥火地裂 + 5道50伤幽冥风暴
-   if(e.invulnT>0)e.invulnT-=dt;
-   if(e.goldFlash>0)e.goldFlash-=dt;
+   // 游魂使者 12000HP 三阶段 BOSS + 每 15s 百魂夜行（16 只极速冲刺野鬼）+ 全技能立绘
    e.soulCd=(e.soulCd!==undefined?e.soulCd:10)-dt;
    if(e.soulCd<=0&&f>0){
     e.soulCd=15;
-    e.invulnT=Math.max(e.invulnT||0,1.35);
-    showCutin('sm_souls','百魂夜行','十二只蓝火幽鬼突袭 · 金身护体！','#a8f8ff','#3898c8');
-    for(let k=0;k<12;k++){
-     const aa=k/12*PI2, sx=e.x+Math.cos(aa)*130, sy=e.y+Math.sin(aa)*130;
-     const g=spawnE('splitling',sx,sy,false);
-     g.hp=200;g.mhp=200;g.spd=185;g.dmg=10;g.blueFire=1;g.smMinion=1;g.r=12;
-     const mod=k%3;
-     if(mod===0){g.v='ghost';g.ghostKind='rush';g.col='#2d4a7a'}
-     else if(mod===1){g.v='wraith';g.ghostKind='blueFlame';g.col='#1f78e8'}
-     else{g.v='spirit';g.ghostKind='wispSoul';g.col='#4ae2ff'}
-     burst(sx,sy,'#58d8ff',7,115);
+    showCutin('sm_souls','百魂夜行','十六只疾行野鬼突袭！','#a8f8ff','#3898c8');
+    for(let k=0;k<16;k++){
+     const aa=k/16*PI2, sx=e.x+Math.cos(aa)*130, sy=e.y+Math.sin(aa)*130;
+     const g=spawnE('splitling',sx,sy,false);g.hp=36;g.mhp=36;g.spd=185;g.dmg=10;
+     burst(sx,sy,'#88eeff',6,100);
     }
    }
    const hpPct=e.hp/e.mhp;
@@ -1427,52 +1191,37 @@ function updEnemies(dt){
    if(e.castT>0){e.castT-=dt;sp=0}
    else if(e.tm<=0&&f>0){
     if(hpPct<=0.30&&(e.p3Cd||0)<=0){
-     e.p3Cd=9.0;e.tm=5.6;e.invulnT=Math.max(e.invulnT||0,4.6);G.shake=.48;
-     showCutin('sm_storm','幽冥风暴','五道360°缺口冲击波 · 金身护体！','#78c8ff','#3858e8');
+     e.p3Cd=9.0;e.tm=4.2;G.shake=.42;
+     showCutin('sm_storm','幽冥风暴','360°缺口冲击波 · 穿梭断口闪避！','#78c8ff','#3858e8');
      G.smRings=G.smRings||[];
-     for(let w=0;w<5;w++){
-      const g1=rnd(0,PI2), g2=g1+Math.PI+rnd(-.45,.45);
-      G.sched.push({t:w*1.0,f:()=>{if(!e.dead){G.shake=Math.max(G.shake,.22);G.smRings.push({x:e.x,y:e.y,r:24,maxR:920,spd:235,g1,g2,gw:.40,dmg:50,hitT:0})}}});
+     for(let w=0;w<4;w++){
+      const g1=rnd(0,PI2), g2=g1+Math.PI+rnd(-.5,.5);
+      G.sched.push({t:w*.65,f:()=>{if(!e.dead)G.smRings.push({x:e.x,y:e.y,r:24,maxR:920,spd:235,g1,g2,gw:.40,dmg:18,hitT:0})}});
      }
     }else if(hpPct<=0.60&&(e.p2Cd||0)<=0){
-     e.p2Cd=8.5;e.castT=2.0;e.invulnT=Math.max(e.invulnT||0,2.2);e.tm=5.0;
-     showCutin('sm_grid','冥火地裂','5×5 蓝紫冥火阵 · 速寻安全格！','#9b78ff','#38d8ff');
+     e.p2Cd=8.5;e.castT=2.0;e.tm=5.0;
+     showCutin('sm_grid','冥火地裂','2秒蓄力 · 速寻田字格安全区！','#58f0d8','#1e8a78');
      G.smGrids=G.smGrids||[];
-     const N=5, total=N*N, cells=[];
-     for(let i=0;i<total;i++)cells.push(true);
-     const safeIdx=Array.from({length:total},(_,i)=>i).sort(()=>R()-.5).slice(0,7);
+     const cells=[];for(let i=0;i<9;i++)cells.push(true);
+     const safeIdx=[0,1,2,3,4,5,6,7,8].sort(()=>R()-.5).slice(0,3);
      for(const si of safeIdx)cells[si]=false;
-     const acx=G.smArena?G.smArena.cx:P.x, acy=G.smArena?G.smArena.cy:P.y;
-     const gsz=G.smArena?Math.floor(Math.min((G.smArena.hw*1.9)/N,(G.smArena.hh*1.9)/N)):118;
-     G.smGrids.push({cx:acx,cy:acy,n:N,sz:Math.max(92,gsz),cells,t:0,charge:2.0,burn:1.9,tick:0});
+     G.smGrids.push({cx:P.x,cy:P.y,sz:124,cells,t:0,charge:2.0,burn:1.8,tick:0});
     }else{
      e.tm=7.5;
-     const liveTurrets=G.E.filter(o=>o.t==='netherTurret'&&!o.dead);
-     if(liveTurrets.length<3){
-      e.invulnT=Math.max(e.invulnT||0,1.45);
-      showCutin('sm_altar','幽火追魂','三角冥火祭坛降临 · 速速击毁！','#48e8ff','#6a48e8');
-      const acx=G.smArena?G.smArena.cx:e.x, acy=G.smArena?G.smArena.cy:e.y;
-      const rx=G.smArena?G.smArena.hw*0.66:240, ry=G.smArena?G.smArena.hh*0.66:210;
-      const used=new Set(liveTurrets.map(o=>o.triSlot));
-      for(let slot=0;slot<3;slot++){
-       if(used.has(slot))continue;
-       const aa=-Math.PI/2+slot*(PI2/3);
-       const tx=acx+Math.cos(aa)*rx, ty=acy+Math.sin(aa)*ry;
-       const tr=spawnE('netherTurret',tx,ty,true);
-       tr.hp=1500;tr.mhp=1500;tr.r=52;tr.triSlot=slot;tr.tm=1.2+slot*.45;
-       burst(tx,ty,'#7868ff',18,190);burst(tx,ty,'#48e8ff',14,160);
+     const curTurrets=G.E.filter(o=>o.t==='netherTurret'&&!o.dead).length;
+     if(curTurrets<3){
+      showCutin('sm_altar','幽火追魂','召唤三座冥火祭坛 · 速速击毁！','#48e8ff','#2878c8');
+      for(let k=0;k<3-curTurrets;k++){
+       const aa=rnd(0,PI2), tx=P.x+Math.cos(aa)*240, ty=P.y+Math.sin(aa)*210;
+       const tr=spawnE('netherTurret',tx,ty,true);tr.hp=450;tr.mhp=450;tr.tm=1.2+k*.5;
+       burst(tx,ty,'#48d8ff',14,160);
       }
      }else{
-      e.invulnT=Math.max(e.invulnT||0,0.8);
-      for(let k=-1;k<=1;k++){const aa=Math.atan2(dy,dx)+k*.2;G.ep.push({x:e.x,y:e.y-14,vx:Math.cos(aa)*235,vy:Math.sin(aa)*235,r:8,dmg:14,life:3.2,col:'#58d8ff'})}
+      for(let k=-1;k<=1;k++){const aa=Math.atan2(dy,dx)+k*.2;G.ep.push({x:e.x,y:e.y-14,vx:Math.cos(aa)*235,vy:Math.sin(aa)*235,r:8,dmg:12,life:3.2,col:'#58d8ff'})}
      }
     }
    }
    if(e.p2Cd>0)e.p2Cd-=dt;if(e.p3Cd>0)e.p3Cd-=dt;
-   if(G.smArena){
-    e.x=cl(e.x,G.smArena.cx-G.smArena.hw+e.r+12,G.smArena.cx+G.smArena.hw-e.r-12);
-    e.y=cl(e.y,G.smArena.cy-G.smArena.hh+e.r+12,G.smArena.cy+G.smArena.hh-e.r-12);
-   }
   }else if(e.t==='ironZombie'&&G.E.some(m=>m.t==='jiuyouMaster'&&!m.dead)&&R()<.45){
   addFx({k:'ring',x:e.x,y:e.y,r:95,t:.32,max:.32,col:'#68f098',lw:5});
   burst(e.x,e.y,'#68f098',12,160);
@@ -2075,52 +1824,20 @@ function createWeaponInstance(w){
   }
  }
  class BladeWpn extends WeaponBase{
-  PassiveUpdate(dt){
-   if(P.domain>0){
-    this.data.domCd=(this.data.domCd||0)-dt;
-    if(this.data.domCd<=0){
-     // 杀神领域：攻速为此前大招攻速的 150%（即基础攻速的 0.75×），释放全屏 5 倍巨型穿透血色月牙波，伤害倍率 2.5×
-     this.data.domCd=P.stats.GetAttackInterval()/0.75;
-     const L=this.data.lv,sp0=1+.1*mlv(selChar,'sp'),mul=sp0*(1+.2*(P.tech.shaqi||0));
-     let dx=P.ldx,dy=P.ldy;if(dx===undefined){dx=P.face;dy=0}
-     const base=Math.atan2(dy,dx),n=L>=5?3:L>=3?2:1,spd=520;
-     const fullLife=Math.max(2.6,Math.hypot(W,H/TILT)/spd);
-     sfx('blade',0.68);G.shake=Math.max(G.shake,0.14);
-     for(let k=0;k<n;k++){const a=base+(k-(n-1)/2)*.38;
-      G.pj.push({x:P.x+Math.cos(a)*24,y:P.y-4+Math.sin(a)*24,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,dmg:(22+9*L)*mul*2.5,pierce:9999,life:fullLife,r:120,hit:[],a,moon:1,megaMoon:1})}
-     P.swing=.28;
-    }
-   }else{
-    this.data.domCd=0;
-   }
-  }
   Attack(){
    const L=this.data.lv,sp0=1+.1*mlv(selChar,'sp'),mul=sp0*(1+.2*(P.tech.shaqi||0));
-   if(P.domain>0)return;
-   {
-    const R0=(85+7*L)*P.area,t=nearest(P.x,P.y,1,R0+40)[0];
-    let aim=t;
-    if(!aim&&G.ep.length){
-     let bd=R0+36;
-     for(const ep of G.ep){const dd=Math.hypot(ep.x-P.x,ep.y-P.y);if(dd<bd){bd=dd;aim=ep}}
-    }
-    if(!aim)return;
-    const a=Math.atan2(aim.y-P.y,aim.x-P.x),half=L>=4?1.6:1.1;let hits=0,cut=0;
+   if(P.domain>0){
+    let dx=P.ldx,dy=P.ldy;if(dx===undefined){dx=P.face;dy=0}
+    const base=Math.atan2(dy,dx),n=L>=5?3:L>=3?2:1;
+    for(let k=0;k<n;k++){const a=base+(k-(n-1)/2)*.22;
+     G.pj.push({x:P.x,y:P.y-4,vx:Math.cos(a)*540,vy:Math.sin(a)*540,dmg:(22+9*L)*mul*1.3,pierce:9999,life:1.15,r:24,hit:[],a,moon:1})}
+    P.swing=.2;
+   }else{
+    const R0=(85+7*L)*P.area,t=nearest(P.x,P.y,1,R0+40)[0];if(!t)return;
+    const a=Math.atan2(t.y-P.y,t.x-P.x),half=L>=4?1.6:1.1;let hits=0;
     for(const e of G.E){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);
      if(d>R0+e.r)continue;let df=Math.abs(Math.atan2(dy,dx)-a);if(df>Math.PI)df=PI2-df;
      if(df<=half){hurtE(e,(24+10*L)*mul,false,'#ff3048',Math.atan2(dy,dx),115);hits++}}
-    // 血刃近战挥砍可劈碎攻击范围内的敌方弹幕
-    for(let i=G.ep.length-1;i>=0;i--){
-     const ep=G.ep[i],dx=ep.x-P.x,dy=ep.y-P.y,d=Math.hypot(dx,dy);
-     if(d>R0+(ep.r||6)+12)continue;
-     let df=Math.abs(Math.atan2(dy,dx)-a);if(df>Math.PI)df=PI2-df;
-     if(df<=half+0.15){
-      addFx({k:'spark',x:ep.x,y:ep.y,r:13,col:'#ffd0d8',t:.18,max:.18});
-      burst(ep.x,ep.y,'#ff4860',5,135);
-      G.ep.splice(i,1);cut++;
-     }
-    }
-    if(cut)sfx('shield',1.35);
     if(hits){P.hp=Math.min(P.maxHp,P.hp+Math.min(6,.6*hits));if(hits>=3)G.hitstop=Math.max(G.hitstop,.02)}
     P.swing=.22;addFx({k:'slash',x:P.x,y:P.y-4,a,r:R0,w:half,t:.26,max:.26});
     // 普通攻击同时向前释放一道穿透【血月牙波】，强化中距离清怪与输出
@@ -2415,94 +2132,42 @@ function createWeaponInstance(w){
  class JudgeBrushWpn extends WeaponBase{
   PassiveUpdate(dt){
    if(!G.inkBirds)G.inkBirds=[];
-   if(!G.inkBrushes)G.inkBrushes=[];
-   if(!G.inkSplats)G.inkSplats=[];
    this.data.jbCd=(this.data.jbCd===undefined?0.9:this.data.jbCd)-dt;
    const L=this.data.lv;
    if(this.data.jbCd<=0){
-    this.data.jbCd=Math.max(1.35,2.5-L*0.2);
+    this.data.jbCd=Math.max(1.35,2.5-L*0.2)*1.25;
     const cnt=L>=5?3:L>=4?2:1, tgs=nearest(P.x,P.y,cnt,560);
     if(tgs.length){
-     sfx('sword',0.82);
+     sfx('sword',0.85);
      for(let k=0;k<tgs.length;k++){
       const tg=tgs[k];
-      G.inkBrushes.push({
-       tx:tg.x,ty:tg.y,tg,L,
-       t:0.78,max:0.78,struck:false,tilt:rnd(-0.22,0.22),
-       dmg:(22+12*L)*P.dmg,splashR:(L>=5?105:L>=2?76:54)*P.area
+      G.inkBirds.push({
+       x:P.x+rnd(-26,26),y:P.y-18,tx:tg.x,ty:tg.y,tg,L,
+       t:L>=3?1.65:0.75,max:L>=3?1.65:0.75,isBird:L>=3,
+       dmg:(22+12*L)*P.dmg,splashR:(L>=5?95:L>=2?68:46)*P.area,hit:false
       });
      }
     }
    }
-   // 1) 从天而降的判官毛笔更新
-   for(let i=G.inkBrushes.length-1;i>=0;i--){
-    const br=G.inkBrushes[i];br.t-=dt;
-    const p=1-br.t/br.max;
-    if(!br.struck&&br.tg&&!br.tg.dead){br.tx=br.tg.x;br.ty=br.tg.y}
-    if(p>=0.42&&!br.struck){
-     br.struck=true;
-     G.shake=Math.max(G.shake,0.16);
-     sfx('crystal',0.72);
-     // 地面大面积泼墨水墨痕迹（带不规则墨瓣与飞溅墨点）
-     const drops=[];
-     for(let d=0;d<10;d++){
-      const da=d/10*PI2+rnd(-0.25,0.25), dr=br.splashR*(0.35+rnd(0.18,0.62));
-      drops.push({ox:Math.cos(da)*dr,oy:Math.sin(da)*dr,r:rnd(5,14)});
-     }
-     G.inkSplats.push({x:br.tx,y:br.ty,r:br.splashR,t:1.8,max:1.8,rot:rnd(0,PI2),drops});
-     // 笔墨泼溅特效：浓墨 + 靛蓝灵墨飞溅弧线粒子
-     addFx({k:'ring',x:br.tx,y:br.ty,r:br.splashR*1.08,t:.42,max:.42,col:'#1a3c6e',lw:9,prio:1});
-     addFx({k:'ring',x:br.tx,y:br.ty,r:br.splashR*0.72,t:.34,max:.34,col:'#58b8ff',lw:4,prio:1});
-     for(let q=0;q<22;q++){
-      const qa=rnd(0,PI2), qsp=rnd(95,260);
-      addFx({k:'part',x:br.tx+rnd(-12,12),y:br.ty-8+rnd(-10,10),vx:Math.cos(qa)*qsp,vy:Math.sin(qa)*qsp-rnd(45,115),grav:280,t:rnd(.35,.65),col:q%4===0?'#6cc8ff':q%3===0?'#1b4488':'#0b111c',s:rnd(3.2,7.2),prio:1});
-     }
-     // 对范围内敌人造成伤害，并在敌人身上留下持久笔墨印记
-     for(const e of G.E){
-      if(!e.dead&&Math.hypot(e.x-br.tx,e.y-br.ty)<br.splashR+e.r){
-       hurtE(e,br.dmg,false,'#68c8ff');
-       e.inkStainUntil=G.t+3.5;
-       e.inkSeed=e.inkSeed||rnd(0,PI2);
-      }
-     }
-     // Lv3+ 落墨后墨迹凝聚水墨灵鸟追魂补伤
-     if(br.L>=3){
-      const nextTg=nearest(br.tx,br.ty,2,420).find(q=>q!==br.tg&&!q.dead)||br.tg;
-      if(nextTg&&!nextTg.dead){
-       G.inkBirds.push({
-        x:br.tx,y:br.ty-16,tx:nextTg.x,ty:nextTg.y,tg:nextTg,L:br.L,
-        t:1.35,max:1.35,isBird:true,
-        dmg:br.dmg*0.65,splashR:br.splashR*0.8,hit:false
-       });
-      }
-     }
-    }
-    if(br.t<=0)G.inkBrushes.splice(i,1);
-   }
-   // 2) 地面泼墨痕迹衰减
-   for(let i=G.inkSplats.length-1;i>=0;i--){
-    G.inkSplats[i].t-=dt;
-    if(G.inkSplats[i].t<=0)G.inkSplats.splice(i,1);
-   }
-   // 3) 水墨灵鸟追魂更新
    for(let i=G.inkBirds.length-1;i>=0;i--){
     const b=G.inkBirds[i];b.t-=dt;
     if(b.tg&&!b.tg.dead){b.tx=b.tg.x;b.ty=b.tg.y}
-    const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy)||1,sp=430+b.L*28;
-    b.ang=Math.atan2(dy,dx);
-    b.x+=dx/d*sp*dt;b.y+=dy/d*sp*dt;
-    if(R()<.55)addFx({k:'part',x:b.x,y:b.y-10,vx:rnd(-24,24),vy:rnd(-24,24),t:.28,col:R()<.55?'#0e1828':'#4ca8ff',s:rnd(2.8,5.2)});
-    if(d<28||b.t<=0)b.hit=true;
+    if(b.isBird){
+     const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy)||1,sp=410+b.L*28;
+     b.ang=Math.atan2(dy,dx);
+     b.x+=dx/d*sp*dt;b.y+=dy/d*sp*dt;
+     if(R()<.45)addFx({k:'part',x:b.x,y:b.y-10,vx:rnd(-24,24),vy:rnd(-24,24),t:.28,col:R()<.5?'#2878d8':'#88d8ff',s:rnd(2.5,4.5)});
+     if(d<28||b.t<=0)b.hit=true;
+    }else{
+     b.x=b.tx;b.y=b.ty;
+     if(b.t<=0)b.hit=true;
+    }
     if(b.hit){
-     sfx('crystal',0.85);
-     addFx({k:'ring',x:b.tx,y:b.ty,r:b.splashR,t:.36,max:.36,col:'#3a92f0',lw:5,prio:1});
-     burst(b.tx,b.ty,'#0c1424',12,170,220);burst(b.tx,b.ty,'#68c4ff',8,145,160);
+     sfx('crystal',0.8);
+     addFx({k:'ring',x:b.tx,y:b.ty,r:b.splashR,t:.38,max:.38,col:'#4aa8ff',lw:6,prio:1});
+     burst(b.tx,b.ty,'#2a68c8',14,175);burst(b.tx,b.ty,'#98e0ff',8,140);
      for(const e of G.E){
-      if(!e.dead&&Math.hypot(e.x-b.tx,e.y-b.ty)<b.splashR+e.r){
-       hurtE(e,b.dmg,false,'#68c8ff');
-       e.inkStainUntil=G.t+3.0;
-       e.inkSeed=e.inkSeed||rnd(0,PI2);
-      }
+      if(!e.dead&&Math.hypot(e.x-b.tx,e.y-b.ty)<b.splashR+e.r)hurtE(e,b.dmg,false,'#68c8ff');
      }
      G.inkBirds.splice(i,1);
     }
@@ -2516,18 +2181,18 @@ function createWeaponInstance(w){
    this.data.ssCd=(this.data.ssCd===undefined?1.4:this.data.ssCd)-dt;
    const L=this.data.lv;
    if(this.data.ssCd<=0){
-    this.data.ssCd=Math.max(3.6,6.0-L*0.42)*1.5;
+    this.data.ssCd=Math.max(3.6,6.0-L*0.42);
     const tgs=nearest(P.x,P.y,1,540);
     const bx=tgs.length?tgs[0].x:P.x+rnd(-180,180), by=tgs.length?tgs[0].y:P.y+rnd(-140,140);
-    const baseR=(145+26*L)*0.5*P.area, dmg=(48+26*L)*P.dmg;
+    const baseR=(145+26*L)*P.area, dmg=(48+26*L)*P.dmg;
     const drops=[{x:bx,y:by,r:baseR,delay:0,main:1}];
     if(L===4){
-     drops.push({x:bx-78,y:by+23,r:baseR*.78,delay:0.28,main:0});
-     drops.push({x:bx+78,y:by-23,r:baseR*.78,delay:0.56,main:0});
+     drops.push({x:bx-155,y:by+45,r:baseR*.78,delay:0.28,main:0});
+     drops.push({x:bx+155,y:by-45,r:baseR*.78,delay:0.56,main:0});
     }else if(L>=5){
      for(let k=0;k<4;k++){
       const a=k*Math.PI*.5+0.4;
-      drops.push({x:bx+Math.cos(a)*93,y:by+Math.sin(a)*73,r:baseR*.80,delay:0.22*(k+1),main:0});
+      drops.push({x:bx+Math.cos(a)*185,y:by+Math.sin(a)*145,r:baseR*.80,delay:0.22*(k+1),main:0});
      }
     }
     for(const dp of drops){
@@ -2597,13 +2262,10 @@ function createWeaponInstance(w){
       const tg=tgs[0], a=Math.atan2(tg.y-tu.y,tg.x-tu.x);
       tu.ang=a;
       const shots=tu.twin?2:1, pierce=tu.L>=2?2:1, dmg=(12+5*tu.L)*P.dmg;
-      sfx('sword',1.5);
       for(let s=0;s<shots;s++){
        const off=shots===2?(s===0?-0.07:0.07):0;
-       const bx=tu.x+Math.cos(a)*24, by=tu.y-16+Math.sin(a)*16;
-       G.pj.push({tgBolt:1,x:bx,y:by,vx:Math.cos(a+off)*680,vy:Math.sin(a+off)*680,dmg,r:8,pierce,hit:[],life:1.05,col:'#f2c868',a:a+off});
+       G.proj.push({k:'tgBolt',x:tu.x+Math.cos(a)*20,y:tu.y-16+Math.sin(a)*14,vx:Math.cos(a+off)*680,vy:Math.sin(a+off)*680,dmg,r:7,pierce,hit:new Set(),life:1.0,col:'#f2c868',a:a+off});
       }
-      addFx({k:'part',x:tu.x+Math.cos(a)*26,y:tu.y-16+Math.sin(a)*16,vx:Math.cos(a)*120,vy:Math.sin(a)*120,t:.14,col:'#fff0a8',s:4.2});
      }
     }
     if(tu.t<=0)G.tgTurrets.splice(i,1);
@@ -2735,7 +2397,7 @@ function updProj(dt){
   if(!dead)for(const e of G.E){
    if(e.dead||p.hit.includes(e.id))continue;const dx=e.x-p.x,dy=e.y-p.y,rr=e.r+p.r;
    if(dx*dx+dy*dy<rr*rr){
-    const pc=p.frostPillar?'#9be8ff':p.tgBolt?'#f6d068':p.moon?'#ff3855':p.crystal?'#c4a8ff':p.arrow?(p.fire?'#7aff9e':'#f0e2b8'):p.evo?'#d89eff':p.clone?'#9ff0d0':'#7ff0b0';
+    const pc=p.frostPillar?'#9be8ff':p.moon?'#ff3855':p.crystal?'#c4a8ff':p.arrow?(p.fire?'#7aff9e':'#f0e2b8'):p.evo?'#d89eff':p.clone?'#9ff0d0':'#7ff0b0';
     p.hit.push(e.id);hurtE(e,p.dmg,false,pc,p.a,p.moon?85:58);
     if(p.frostPillar){
      e.slow=Math.max(e.slow||0,2.5);
@@ -2828,7 +2490,7 @@ function updAllies(dt){
 /* ============ 大招 ============ */
 function ult(){
  if(!G||P.spirit<100||G.over||G.choosing||G.paused)return;
- if(selChar==='lzp'){if(P.domain>0)return;P.spirit=0;P.dmax=10+.5*(P.lv-1);P.domain=P.dmax;G.flash=1;G.flashCol='#c01020';G.shake=.5;
+ if(selChar==='lzp'){if(P.domain>0)return;P.spirit=0;P.dmax=10;P.domain=10;G.flash=1;G.flashCol='#c01020';G.shake=.5;
   addFx({k:'ring',x:P.x,y:P.y,r:420,t:.7,max:.7,col:'#d01830'});banner('杀神领域','持续 '+P.dmax.toFixed(1)+' 秒 · 血色剑气连发');return}
  if(selChar==='ngw'){if(P.phoenix>0)return;P.spirit=0;P.phMax=5;P.phoenix=5;P.phCd=0;G.flash=.9;G.flashCol='#9be8ff';G.shake=.42;
   const fw=P.weapons.find(w=>w.id==='frost');if(fw){fw.pillars=4+fw.lv;fw.rech=0}
@@ -2988,8 +2650,8 @@ function showLevelUp(){
   else{const p=PILLS[o.id];nm=p.name;tag='丹药';desc=p.d;lvt='灵丹妙药';imgId=o.id}
   const rc=RARC[o.rar];
   d.style.borderColor=rc;d.style.boxShadow=`0 0 18px ${rc}66`;
-  const customArt={qingyun:'assets/artifacts/qingyun_boots/QingyunBoots.webp',qiankun:'assets/artifacts/qiankun_bag/QiankunBag.webp',moonrabbit:'assets/artifacts/moon_rabbit/MoonRabbit.webp',icecoffin:'assets/artifacts/ice_coffin/IceCoffin_Main.webp',kunkun:'assets/characters/likunqi/Icon_LiKunqi_Peck.webp',tidepearl:'assets/artifacts/tide_pearl/TidePearl.webp',wolf:'assets/characters/lirui/Baicai_SpiritDog.webp',judgebrush:'assets/artifacts/judge_brush/JudgeBrush_Main.webp',sumeruseal:'assets/artifacts/sumeru_seal/SumeruSeal_Main.webp',tiangongbox:'assets/artifacts/tiangong_box/TiangongBox_Main.webp'};
-  const artSrc=customArt[imgId]||(WEAPON_ICONS[imgId]?`assets/icons/${imgId}.webp`:`assets/icons/${imgId}.jpg`);
+  const customArt={qingyun:'assets/artifacts/qingyun_boots/QingyunBoots.png',qiankun:'assets/artifacts/qiankun_bag/QiankunBag.png',moonrabbit:'assets/artifacts/moon_rabbit/MoonRabbit.png',icecoffin:'assets/artifacts/ice_coffin/IceCoffin_Main.png',kunkun:'assets/characters/likunqi/Icon_LiKunqi_Peck.png',tidepearl:'assets/artifacts/tide_pearl/TidePearl.png',wolf:'assets/characters/lirui/Baicai_SpiritDog.png',judgebrush:'assets/artifacts/judge_brush/JudgeBrush_Main.png',sumeruseal:'assets/artifacts/sumeru_seal/SumeruSeal_Main.png',tiangongbox:'assets/artifacts/tiangong_box/TiangongBox_Main.png'};
+  const artSrc=customArt[imgId]||(WEAPON_ICONS[imgId]?`assets/icons/${imgId}.png`:`assets/icons/${imgId}.jpg`);
   const artHtml=imgId?`<div class="art-wrap" style="border-color:${rc}88;box-shadow:0 0 16px ${rc}44,inset 0 0 18px rgba(0,0,0,.65)"><img class="art" src="${artSrc}" alt="${nm}"></div>`:'';
   d.innerHTML=`<div class="tag" style="color:${rc}">[${RARN[o.rar]}] ${tag}</div>${artHtml}<div class="nm" style="color:${rc}">${i+1}. ${nm}</div><div class="lvt">${lvt}</div><div class="desc">${desc}</div><div class="karma">${karma}</div>`;
   d.onclick=()=>pickOpt(i);box.appendChild(d);
@@ -3126,10 +2788,6 @@ function update(dt){
   if(P.hp<=0)endGame(false);
   if(dr.t<=0||dd<=10)P.drag=null;
  }else{P.x+=mx*sp*dt;P.y+=my*sp*dt;resolveObstacles(P,P.r)}
- if(G.smArena){
-  P.x=cl(P.x,G.smArena.cx-G.smArena.hw+P.r+10,G.smArena.cx+G.smArena.hw-P.r-10);
-  P.y=cl(P.y,G.smArena.cy-G.smArena.hh+P.r+10,G.smArena.cy+G.smArena.hh-P.r-10);
- }
  // 狂暴·锁链牢笼：限制玩家无法离开 300px 圆形区域（血色披风位移可撞破）
  for(let i=G.cages.length-1;i>=0;i--){
   const cg=G.cages[i];cg.t-=dt;
@@ -3176,32 +2834,22 @@ function update(dt){
   if(Math.hypot(P.x-G.netherQ.altarX,P.y-G.netherQ.altarY)<110){
    G.netherQ.active=true;G.netherQ.bossAlive=true;
    setBgmMode('soulBoss');
-   // 清除场上所有其他敌怪与弹幕，展开幽冥鬼火结界（以游魂使者为中心的当前屏幕区域）
-   for(const o of G.E)o.dead=true;
-   G.ep.length=0;G.walls.length=0;G.smGrids=[];G.smRings=[];
    const bm=spawnE('soulMessenger',G.netherQ.altarX,G.netherQ.altarY-60,true);
-   bm.hp=20000;bm.mhp=20000;bm.spd=85;bm.isNetherBoss=true;bm.name='游魂使者';bm.tm=1.8;bm.soulCd=12;bm.invulnT=1.5;bm.goldFlash=0;
-   const hw=Math.max(360,W*0.45), hh=Math.max(250,(H/TILT)*0.43);
-   const wisps=[];
-   for(let i=0;i<30;i++)wisps.push({ox:rnd(-hw*1.05,hw*1.05),oy:rnd(-hh*1.05,hh*1.05),ph:rnd(0,PI2),sp:rnd(0.6,1.5),sz:rnd(6,14),purple:i%3===0});
-   G.smArena={cx:bm.x,cy:bm.y,hw,hh,t:0,wisps};
-   P.x=cl(P.x,bm.x-hw+P.r+18,bm.x+hw-P.r-18);
-   P.y=cl(P.y,bm.y-hh+P.r+18,bm.y+hh-P.r-18);
-   G.flash=.95;G.flashCol='#5878ff';G.shake=.6;
-   banner('幽冥结界降临 · 游魂使者现世！','万鬼退散 · 结界封锁 · 迎战 20000HP 幽冥魂使');
+   bm.hp=12000;bm.mhp=12000;bm.isNetherBoss=true;bm.name='游魂使者';bm.tm=1.5;bm.soulCd=12;
+   G.flash=.9;G.flashCol='#48c8ff';G.shake=.55;
+   banner('祭坛已开 · 游魂使者降临！','战火蔓延 · 其他妖物退散 · 击败魂使可断绝冥火之患');
   }
  }
- // 更新幽冥结界时钟与游魂使者 5x5 田字格冥火 + 360° 缺口冲击波判定
- if(G.smArena)G.smArena.t+=dt;
+ // 更新游魂使者田字格冥火与 360° 缺口冲击波判定
  if(G.smGrids&&G.smGrids.length){
   for(let i=G.smGrids.length-1;i>=0;i--){
-   const gr=G.smGrids[i], N=gr.n||5;gr.t+=dt;
+   const gr=G.smGrids[i];gr.t+=dt;
    if(gr.t>=gr.charge&&gr.t<gr.charge+gr.burn){
     gr.tick-=dt;
     if(gr.tick<=0){
      gr.tick=.35;
-     const gx=Math.floor((P.x-(gr.cx-gr.sz*N*0.5))/gr.sz), gy=Math.floor((P.y-(gr.cy-gr.sz*N*0.5))/gr.sz);
-     if(gx>=0&&gx<N&&gy>=0&&gy<N&&gr.cells[gy*N+gx])hurtP(20,gr.cx,gr.cy);
+     const gx=Math.floor((P.x-(gr.cx-gr.sz*1.5))/gr.sz), gy=Math.floor((P.y-(gr.cy-gr.sz*1.5))/gr.sz);
+     if(gx>=0&&gx<3&&gy>=0&&gy<3&&gr.cells[gy*3+gx])hurtP(20,gr.cx,gr.cy);
     }
    }
    if(gr.t>=gr.charge+gr.burn)G.smGrids.splice(i,1);
@@ -3375,7 +3023,7 @@ function drawWolf(t,col,belly,eye,blood){
  if(blood){ctx.fillStyle='#b81218';ctx.fillRect(-3,-4,3.2,6);ctx.fillRect(19.5,0,2.2,5.2)}
  ctx.restore();
 }
-const BAICAI_IMG=regImg('assets/characters/lirui/Baicai_SpiritDog.webp',null,'角色与灵兽美术');
+const BAICAI_IMG=new Image();BAICAI_IMG.src='assets/characters/lirui/Baicai_SpiritDog.png';
 function drawSpiritWolf(t,temp){
  // 灵犬：白菜（雪白萨摩耶灵犬，幻影状态带白金半透明灵光）
  const hop=Math.abs(Math.sin(t*13))*4.5;
@@ -3625,22 +3273,12 @@ function drawGhost(v,r,t){
 }
 function drawE(e){
  const x=e.x,y=e.y*TILT;
- const camX=G.smArena?G.smArena.cx:P.x, camY=G.smArena?G.smArena.cy:P.y;
- if(e.x<camX-W/2-140||e.x>camX+W/2+140||e.y<camY-H/2/TILT-140||e.y>camY+H/2/TILT+140)return;
+ if(e.x<P.x-W/2-110||e.x>P.x+W/2+110||e.y<P.y-H/2/TILT-110||e.y>P.y+H/2/TILT+110)return;
  if(e.t==='pangolin'&&e.st===1)return; // 钻地预警带已在地面透视层绘制
  if(e.boss){drawBoss(e);return}
  ctx.save();ctx.translate(x,y);
  const r=e.r,v=e.v,dirx=Math.cos(e.ang)>=0?1:-1,t=G.t+e.id*.37,k=r/12;
  const sq=e.hitT>0?Math.sin((e.hitT/.14)*Math.PI):0;
- if(e.blueFire){
-  // 幽冥蓝火鬼魅光晕（冲刺野鬼 / 蓝色鬼火野鬼 / 游魂）
-  glow(0,-10,r*2.4,e.ghostKind==='wispSoul'?'rgba(90,238,255,.55)':'rgba(46,158,255,.52)');
-  for(let f=0;f<4;f++){
-   const fa=t*6+f*1.57, fx=Math.cos(fa)*r*.7, fy=-8-Math.abs(Math.sin(t*9+f))*14;
-   ctx.fillStyle=f&1?'rgba(140,240,255,.82)':'rgba(40,140,255,.78)';
-   ctx.beginPath();ctx.moveTo(fx-3.5,fy+4);ctx.quadraticCurveTo(fx,fy-10,fx+3.5,fy+4);ctx.closePath();ctx.fill();
-  }
- }
  if(e.elite){
   ctx.save();ctx.scale(1,TILT);
   ctx.strokeStyle='#f0b830';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(0,0,r+8,0,PI2);ctx.stroke();
@@ -3664,82 +3302,18 @@ function drawE(e){
    case 'wood':drawWood(e,t);break;case 'coral':drawCoral(e,t);break;case 'skel':drawSkel(e,t);break;
    case 'pangolin':drawPangolin(t);break;case 'ironZombie':drawIronZombie(t);break;case 'corpseLord':drawCorpseLord(e,t);break;
    case 'netherTurret':{
-    // 2倍尺寸恐怖惊悚幽冥骷髅祭坛（暗黑骸骨方碑 + 哀嚎鬼面骷髅 + 诅咒符箓 + 蓝紫冥火盆）
-    ctx.save();ctx.scale(1/k,1/k);ctx.translate(0,13*k);
-    const pulse=0.85+0.15*Math.sin(t*5+e.id);
-    // 底部阴森蓝紫咒阵
-    ctx.save();ctx.scale(1,TILT);
-    ctx.strokeStyle='rgba(148,78,255,.72)';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,58,0,PI2);ctx.stroke();
-    ctx.strokeStyle='rgba(72,228,255,.65)';ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.arc(0,0,46,t,t+PI2);ctx.stroke();ctx.setLineDash([]);
-    ctx.restore();
-    glow(0,-44,74*pulse,'rgba(116,58,240,.52)');
-    glow(0,-72,54*pulse,'rgba(56,220,255,.58)');
-    // 叠加原祭坛贴图作为底层纹理（2倍尺寸 136x136）
     const im=NETHER_ART.altarOn;
-    if(im&&im.complete&&im.naturalWidth>0){ctx.save();ctx.globalAlpha=.45;ctx.drawImage(im,-68,-112,136,136);ctx.restore()}
-    // 阶梯状黑曜石骸骨基座
-    ctx.fillStyle='#14101e';ctx.strokeStyle='#5a3c8c';ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.moveTo(-46,8);ctx.lineTo(-36,-14);ctx.lineTo(36,-14);ctx.lineTo(46,8);ctx.closePath();ctx.fill();ctx.stroke();
-    // 扭曲尖角祭坛碑身 + 发光裂纹
-    ctx.fillStyle='#1a1428';ctx.strokeStyle='#7a4ed0';ctx.lineWidth=2.4;
-    ctx.beginPath();ctx.moveTo(-30,-12);ctx.lineTo(-38,-74);ctx.lineTo(-20,-104);ctx.lineTo(0,-92);ctx.lineTo(20,-104);ctx.lineTo(38,-74);ctx.lineTo(30,-12);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.strokeStyle='rgba(92,232,255,.78)';ctx.lineWidth=1.8;
-    ctx.beginPath();ctx.moveTo(-18,-18);ctx.lineTo(-10,-42);ctx.lineTo(-22,-64);ctx.moveTo(16,-16);ctx.lineTo(12,-46);ctx.lineTo(22,-68);ctx.stroke();
-    // 恐怖哀嚎鬼面骷髅浮雕（空洞蓝紫鬼火眼眶 + 锯齿裂口）
-    ctx.fillStyle='#cfc8dc';ctx.strokeStyle='#221832';ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(0,-54,19,Math.PI,PI2);ctx.lineTo(16,-36);ctx.lineTo(9,-26);ctx.lineTo(-9,-26);ctx.lineTo(-16,-36);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#08060e';
-    ctx.beginPath();ctx.ellipse(-7,-54,5.2,6.5,-.18,0,PI2);ctx.ellipse(7,-54,5.2,6.5,.18,0,PI2);ctx.fill();
-    ctx.fillStyle='#58f4ff';glow(-7,-54,14,'rgba(88,244,255,.9)');glow(7,-54,14,'rgba(88,244,255,.9)');
-    ctx.beginPath();ctx.arc(-7,-54,2.8,0,PI2);ctx.arc(7,-54,2.8,0,PI2);ctx.fill();
-    // 鼻腔与狰狞牙列
-    ctx.fillStyle='#100a18';ctx.beginPath();ctx.moveTo(0,-48);ctx.lineTo(-3,-42);ctx.lineTo(3,-42);ctx.closePath();ctx.fill();
-    ctx.fillRect(-9,-36,18,7);
-    ctx.fillStyle='#dcd6e8';for(let z=-7;z<=5;z+=4)ctx.fillRect(z,-36,2.2,6.5);
-    // 两侧飘荡诅咒黄符与锁链
-    const sw=Math.sin(t*7+e.id)*4;
-    for(const sgn of [-1,1]){
-     ctx.fillStyle='#d8be6e';ctx.strokeStyle='#4a1c1c';ctx.lineWidth=1.2;
-     ctx.fillRect(sgn*32-4+sw*0.4,-68,8,24);ctx.strokeRect(sgn*32-4+sw*0.4,-68,8,24);
-     ctx.strokeStyle='#b82828';ctx.beginPath();ctx.moveTo(sgn*32+sw*0.4,-64);ctx.lineTo(sgn*32+sw*0.4,-48);ctx.stroke();
-    }
-    // 顶部熊熊燃烧的蓝紫幽冥鬼火簇
-    for(let f=0;f<6;f++){
-     const fx=(f-2.5)*11, fh=24+Math.sin(t*14+f*1.7)*11;
-     ctx.fillStyle=f&1?'rgba(154,78,255,.86)':'rgba(64,232,255,.88)';
-     ctx.beginPath();ctx.moveTo(fx-9,-88);ctx.quadraticCurveTo(fx+Math.sin(t*11+f)*5,-88-fh,fx+9,-88);ctx.closePath();ctx.fill();
-    }
-    ctx.restore();
+    if(im&&im.complete&&im.naturalWidth>0)ctx.drawImage(im,-34,-38,68,68);
+    else{ctx.fillStyle='#38a8fc';ctx.beginPath();ctx.arc(0,-6,22,0,PI2);ctx.fill()}
     break;
    }
    case 'soulMessenger':{
-    const hover=Math.sin(t*4)*5, p2=e.hp<e.mhp*.5, inv=e.invulnT>0, gf=e.goldFlash>0;
+    const hover=Math.sin(t*4)*5, p2=e.hp<e.mhp*.5;
     ctx.save();ctx.translate(0,-22+hover);
-    if(inv){
-     // 施法期间金身无敌护体光环 + 旋转金色法轮
-     glow(0,0,gf?84:68,gf?'rgba(255,240,140,.95)':'rgba(255,204,64,.72)');
-     ctx.save();ctx.rotate(t*1.8);
-     ctx.strokeStyle=gf?'#fff8c0':'rgba(255,216,84,.92)';ctx.lineWidth=gf?4.5:3;
-     ctx.beginPath();ctx.arc(0,0,54,0,PI2);ctx.stroke();
-     ctx.setLineDash([12,8]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,64,0,PI2);ctx.stroke();ctx.setLineDash([]);
-     for(let j=0;j<6;j++){const ja=j*PI2/6;ctx.fillStyle='#ffe680';ctx.beginPath();ctx.arc(Math.cos(ja)*54,Math.sin(ja)*54,3.5,0,PI2);ctx.fill()}
-     ctx.restore();
-    }else{
-     glow(0,0,p2?58:42,p2?'rgba(138,88,255,.72)':'rgba(56,168,252,.52)');
-    }
+    glow(0,0,p2?58:42,p2?'rgba(72,240,224,.72)':'rgba(56,168,252,.52)');
     const bmIm=NETHER_ART.front;
     if(bmIm&&bmIm.complete&&bmIm.naturalWidth>0)ctx.drawImage(bmIm,-56,-64,112,112);
     else{ctx.fillStyle='#243044';ctx.beginPath();ctx.arc(0,0,28,0,PI2);ctx.fill()}
-    if(inv){
-     // 金身罩覆盖（受击时炽烈金光闪烁）
-     const jg=ctx.createRadialGradient(0,-8,8,0,-8,54);
-     jg.addColorStop(0,gf?'rgba(255,250,190,.75)':'rgba(255,222,102,.38)');
-     jg.addColorStop(0.7,gf?'rgba(255,196,42,.52)':'rgba(245,176,32,.22)');
-     jg.addColorStop(1,'rgba(255,196,42,0)');
-     ctx.fillStyle=jg;ctx.beginPath();ctx.arc(0,-8,54,0,PI2);ctx.fill();
-     ctx.font='bold 12px '+FONT;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#3a2000';
-     ctx.strokeText('✦ 金身无敌 ✦',0,-66);ctx.fillStyle='#ffe878';ctx.fillText('✦ 金身无敌 ✦',0,-66);
-    }
     ctx.restore();
     break;
    }
@@ -3830,7 +3404,7 @@ function drawE(e){
     break;
    }
    case 'swampToad':{
-    // 泥沼蛤蟆精（使用 SwampToad.webp，喷吐蓄力鼓胀 + 毒舌抽击弹性长舌）
+    // 泥沼蛤蟆精（使用 SwampToad.png，喷吐蓄力鼓胀 + 毒舌抽击弹性长舌）
     const hop=e.st===0?Math.abs(Math.sin(t*7+e.id))*3.2:0;
     const puff=e.st===3?(1+0.18*(1-cl(e.tm/.45,0,1))):1;
     ctx.save();ctx.translate(0,-10-hop);ctx.scale(puff,puff);
@@ -3994,46 +3568,22 @@ function drawGroundPass(){
   const aIm=G.netherQ.active?NETHER_ART.altarOn:NETHER_ART.altarOff;
   if(aIm&&aIm.complete&&aIm.naturalWidth>0)ctx.drawImage(aIm,ax-115,ay-115,230,230);
  }
- // 游魂使者 5x5 田字格冥火阵（蓝紫诅咒地板 + 炽烈冥火火焰 + 恐怖鬼火特效）与 360° 缺口冲击波绘制
+ // 游魂使者 3x3 田字格冥火预警与燃烧绘制 + 360° 缺口冲击波绘制
  if(G.smGrids&&G.smGrids.length){
   for(const gr of G.smGrids){
-   const N=gr.n||5, x0=gr.cx-gr.sz*N*0.5, y0=gr.cy-gr.sz*N*0.5, burning=gr.t>=gr.charge;
-   for(let gy=0;gy<N;gy++)for(let gx=0;gx<N;gx++){
-    const idx=gy*N+gx, isFire=gr.cells[idx], rx=x0+gx*gr.sz, ry=y0+gy*gr.sz, cx=rx+gr.sz*.5, cy=ry+gr.sz*.5;
+   const x0=gr.cx-gr.sz*1.5, y0=gr.cy-gr.sz*1.5, burning=gr.t>=gr.charge;
+   for(let gy=0;gy<3;gy++)for(let gx=0;gx<3;gx++){
+    const isFire=gr.cells[gy*3+gx], rx=x0+gx*gr.sz, ry=y0+gy*gr.sz;
     if(!isFire){
-     // 安全区：翠青护阵微光
-     ctx.fillStyle='rgba(66,232,164,.16)';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
-     ctx.strokeStyle='rgba(128,255,198,.75)';ctx.lineWidth=2;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
+     ctx.fillStyle='rgba(88,238,148,.16)';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
+     ctx.strokeStyle='rgba(128,255,178,.65)';ctx.lineWidth=2;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
     }else if(burning){
-     // 燃烧期：深邃蓝紫诅咒地板 + 炽烈火焰舌 + 恐怖飘荡鬼火
-     const fg=ctx.createRadialGradient(cx,cy,gr.sz*.06,cx,cy,gr.sz*.65);
-     fg.addColorStop(0,'rgba(168,86,255,.85)');
-     fg.addColorStop(0.55,'rgba(76,32,168,.78)');
-     fg.addColorStop(1,'rgba(28,14,72,.82)');
-     ctx.fillStyle=fg;ctx.fillRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
-     ctx.strokeStyle='#9cf4ff';ctx.lineWidth=3;ctx.strokeRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
-     // 地板发光咒纹十字
-     ctx.strokeStyle='rgba(110,224,255,.45)';ctx.lineWidth=1.6;
-     ctx.beginPath();ctx.moveTo(rx+12,ry+12);ctx.lineTo(rx+gr.sz-12,ry+gr.sz-12);ctx.moveTo(rx+gr.sz-12,ry+12);ctx.lineTo(rx+12,ry+gr.sz-12);ctx.stroke();
-     // 炽烈蓝紫火焰特效（多簇跃动火舌）
-     for(let fl=0;fl<4;fl++){
-      const fx=rx+gr.sz*(0.2+fl*0.2), fy=ry+gr.sz*0.72, fh=gr.sz*(0.38+0.18*Math.sin(t*16+idx+fl*2.1));
-      ctx.fillStyle=fl&1?'rgba(92,232,255,.82)':'rgba(176,88,255,.84)';
-      ctx.beginPath();ctx.moveTo(fx-10,fy);ctx.quadraticCurveTo(fx+Math.sin(t*12+fl)*8,fy-fh,fx+10,fy);ctx.closePath();ctx.fill();
-     }
-     // 恐怖幽冥鬼火（带鬼面双瞳的漂浮蓝紫鬼火球）
-     const wx=cx+Math.sin(t*5+idx)*gr.sz*.18, wy=cy-gr.sz*.08+Math.cos(t*7+idx)*gr.sz*.12;
-     ctx.fillStyle='rgba(120,244,255,.92)';
-     ctx.beginPath();ctx.arc(wx,wy,9,0,PI2);ctx.fill();
-     ctx.beginPath();ctx.moveTo(wx-8,wy);ctx.quadraticCurveTo(wx,wy-20,wx+8,wy);ctx.fill();
-     ctx.fillStyle='#160828';ctx.beginPath();ctx.arc(wx-3,wy-1,2,0,PI2);ctx.arc(wx+3,wy-1,2,0,PI2);ctx.fill();
+     ctx.fillStyle='rgba(48,188,255,.52)';ctx.fillRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
+     ctx.strokeStyle='#b8ffff';ctx.lineWidth=3;ctx.strokeRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
     }else{
-     // 2秒蓄力预警期：蓝紫暗纹地板渐亮 + 收缩警告法环
      const p=cl(gr.t/gr.charge,0,1);
-     ctx.fillStyle='rgba(88,42,188,'+(.18+p*.42)+')';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
-     ctx.strokeStyle='rgba(148,118,255,'+(.5+p*.5)+')';ctx.lineWidth=2.5;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
-     ctx.strokeStyle='rgba(88,232,255,'+(.35+p*.6)+')';ctx.lineWidth=2;
-     ctx.beginPath();ctx.arc(cx,cy,Math.max(4,gr.sz*0.42*(1-p*0.75)),0,PI2);ctx.stroke();
+     ctx.fillStyle='rgba(56,168,255,'+(.12+p*.28)+')';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
+     ctx.strokeStyle='rgba(96,228,255,'+(.45+p*.5)+')';ctx.lineWidth=2.5;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
     }
    }
   }
@@ -4309,8 +3859,7 @@ function drawGroundPass(){
  }
 }
 function drawWorld(){
- const t=G.t,camX=G.smArena?G.smArena.cx:P.x,camY=G.smArena?G.smArena.cy:P.y;
- const vx0=camX-W/2-140,vx1=camX+W/2+140,vy0=camY-H/2/TILT-140,vy1=camY+H/2/TILT+140;
+ const t=G.t,vx0=P.x-W/2-120,vx1=P.x+W/2+120,vy0=P.y-H/2/TILT-120,vy1=P.y+H/2/TILT+120;
  // === Pass A: 统一 2.5D 脚底接触影 + 斜向投射影 + 地平面微光承接盘 ===
  for(const g of G.gems){if(g.x<vx0||g.x>vx1||g.y<vy0||g.y>vy1)continue;drawShadow25D(g.x,g.y,6,10,8+Math.sin(t*5+g.x)*2,g.v>=5?'rgba(240,190,60,.2)':'rgba(70,220,150,.18)')}
  for(const it of G.items)drawShadow25D(it.x,it.y,it.t==='lordChest'?20:11,it.t==='lordChest'?22:16,it.t==='lordChest'?0:10,'rgba(255,215,100,.24)');
@@ -4334,12 +3883,10 @@ function drawWorld(){
  if(selChar!=='lkq')drawShadow25D(P.x,P.y,18,38,0,'rgba(150,225,195,.26)');
 
  // === Pass B: 严格 Y 轴深度排序队列（所有立面角色/妖物/Boss/土墙/宝箱/火球/植被/岩石/地标按脚底 y 前后遮挡）===
- if(!G.smArena){
-  PingchuanEcology.drawSorted(vx0,vx1,vy0,vy1);
-  PingchuanLandforms.drawSorted(vx0,vx1,vy0,vy1);
-  PingchuanLandmarksAndVista.drawSorted(vx0,vx1,vy0,vy1);
-  WuyinMarshWorld.drawSorted(vx0,vx1,vy0,vy1);
- }
+ PingchuanEcology.drawSorted(vx0,vx1,vy0,vy1);
+ PingchuanLandforms.drawSorted(vx0,vx1,vy0,vy1);
+ PingchuanLandmarksAndVista.drawSorted(vx0,vx1,vy0,vy1);
+ WuyinMarshWorld.drawSorted(vx0,vx1,vy0,vy1);
  for(const g of G.gems){
   if(g.x<vx0||g.x>vx1||g.y<vy0||g.y>vy1)continue;
   pushSort(g.y,0,()=>{
@@ -4752,16 +4299,16 @@ const PingchuanTerrain=(()=>{
  const imgs={}, cache=new Map();
  let readyCount=0;
  const paths={
-  a01:'assets/environment/pingchuan/A01_Pingchuan_Grass_Tile.webp',
-  a02:'assets/environment/pingchuan/A02_Pingchuan_DenseGrass_Tile.webp',
-  a03:'assets/environment/pingchuan/A03_Pingchuan_Dirt_Tile.webp',
-  a04:'assets/environment/pingchuan/A04_Pingchuan_Gravel_Tile.webp',
-  m01:'assets/environment/wuyin_marsh/A01_Marsh_WetGrass.webp',
-  m02:'assets/environment/wuyin_marsh/A02_Marsh_Mud.webp',
-  m03:'assets/environment/wuyin_marsh/A03_Marsh_ShallowWater.webp',
-  m04:'assets/environment/wuyin_marsh/A04_Marsh_DeepWater.webp',
-  m05:'assets/environment/wuyin_marsh/A05_Marsh_MossGround.webp',
-  m06:'assets/environment/wuyin_marsh/A06_Marsh_WetlandGrass.webp'
+  a01:'assets/environment/pingchuan/A01_Pingchuan_Grass_Tile.png',
+  a02:'assets/environment/pingchuan/A02_Pingchuan_DenseGrass_Tile.png',
+  a03:'assets/environment/pingchuan/A03_Pingchuan_Dirt_Tile.png',
+  a04:'assets/environment/pingchuan/A04_Pingchuan_Gravel_Tile.png',
+  m01:'assets/environment/wuyin_marsh/A01_Marsh_WetGrass.png',
+  m02:'assets/environment/wuyin_marsh/A02_Marsh_Mud.png',
+  m03:'assets/environment/wuyin_marsh/A03_Marsh_ShallowWater.png',
+  m04:'assets/environment/wuyin_marsh/A04_Marsh_DeepWater.png',
+  m05:'assets/environment/wuyin_marsh/A05_Marsh_MossGround.png',
+  m06:'assets/environment/wuyin_marsh/A06_Marsh_WetlandGrass.png'
  };
  // 雾隐泽地不规则自然边界（位于平川草原东侧，自然曲线过渡）
  function marshDepth(wx,wy){
@@ -4769,7 +4316,10 @@ const PingchuanTerrain=(()=>{
   return wx - boundary;
  }
  for(const k in paths){
-  imgs[k]=regImg(paths[k],()=>{readyCount++;cache.clear()},'地形地表美术');
+  const im=new Image();
+  im.onload=()=>{readyCount++;cache.clear()};
+  im.src=paths[k];
+  imgs[k]=im;
  }
  function hash2(ix,iy){
   let n=(ix*374761393+iy*668265263)|0;
@@ -4975,7 +4525,9 @@ const PingchuanEcology=(()=>{
  const pools={grass:[],flower:[],mush:[],pebble:[],bush:[],rock:[],pine:[],willow:[],peach:[],ancient:[]};
  function loadSeq(arr, dir, prefix, count){
   for(let i=1;i<=count;i++){
-   arr.push(regImg(dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.webp',null,'平川草原生态美术'));
+   const im=new Image();
+   im.src=dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.png';
+   arr.push(im);
   }
  }
  loadSeq(pools.grass,  'assets/environment/pingchuan/props/A05_Grass_Tufts',    'A05_Grass_Tuft', 6);
@@ -5133,14 +4685,14 @@ const PingchuanLandforms=(()=>{
  const pools={rock:[],trans:[],pebble:[],bush:[],grass:[],flower:[],pine:[],willow:[]};
  function loadSeq(arr, dir, prefix, count, feather){
   for(let i=1;i<=count;i++){
-   const src=dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.webp';
-   const entry={img:null, ready:null};
-   const im=regImg(src,loaded=>{
+   const im=new Image();
+   const entry={img:im, ready:null};
+   im.onload=()=>{
     if(feather){
      const sz=256, cv=document.createElement('canvas');
      cv.width=sz; cv.height=sz;
      const c=cv.getContext('2d');
-     c.drawImage(loaded,0,0,sz,sz);
+     c.drawImage(im,0,0,sz,sz);
      c.globalCompositeOperation='destination-in';
      const g=c.createRadialGradient(sz*0.5,sz*0.5,sz*0.12,sz*0.5,sz*0.5,sz*0.48);
      g.addColorStop(0,'rgba(255,255,255,1)');
@@ -5150,10 +4702,10 @@ const PingchuanLandforms=(()=>{
      c.fillRect(0,0,sz,sz);
      entry.ready=cv;
     }else{
-     entry.ready=loaded;
+     entry.ready=im;
     }
-   },'平川地貌美术');
-   entry.img=im;
+   };
+   im.src=dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.png';
    arr.push(feather ? entry : im);
   }
  }
@@ -5363,23 +4915,25 @@ const PingchuanLandforms=(()=>{
 const PingchuanLandmarksAndVista=(()=>{
  const imgs={};
  const files={
-  stele1: 'assets/environment/pingchuan/landmarks/E01_AncientSteles/E01_AncientStele_01.webp',
-  stele4: 'assets/environment/pingchuan/landmarks/E01_AncientSteles/E01_AncientStele_04.webp',
-  altar1: 'assets/environment/pingchuan/landmarks/E02_AncientAltars/E02_AncientAltar_01.webp',
-  wall3:  'assets/environment/pingchuan/landmarks/E03_AncientRuins/E03_AncientRuins_03.webp',
-  pav1:   'assets/environment/pingchuan/landmarks/E03_AncientRuins/E03_AncientRuins_01.webp',
-  circle1:'assets/environment/pingchuan/landmarks/E04_StoneCircles/E04_StoneCircle_01.webp',
-  rock1:  'assets/environment/pingchuan/landforms/C02_Rocks/C02_Rock_01.webp',
-  rock4:  'assets/environment/pingchuan/landforms/C02_Rocks/C02_Rock_04.webp',
-  pine1:  'assets/environment/pingchuan/vegetation/B01_Pine/B01_Pine_01.webp',
-  pine3:  'assets/environment/pingchuan/vegetation/B01_Pine/B01_Pine_03.webp',
-  anc1:   'assets/environment/pingchuan/vegetation/B04_AncientTree/B04_AncientTree_01.webp',
-  bush2:  'assets/environment/pingchuan/vegetation/B05_Bush/B05_Bush_02.webp',
-  grass2: 'assets/environment/pingchuan/props/A05_Grass_Tufts/A05_Grass_Tuft_02.webp',
-  flower3:'assets/environment/pingchuan/props/A06_Wildflowers/A06_Wildflower_03.webp'
+  stele1: 'assets/environment/pingchuan/landmarks/E01_AncientSteles/E01_AncientStele_01.png',
+  stele4: 'assets/environment/pingchuan/landmarks/E01_AncientSteles/E01_AncientStele_04.png',
+  altar1: 'assets/environment/pingchuan/landmarks/E02_AncientAltars/E02_AncientAltar_01.png',
+  wall3:  'assets/environment/pingchuan/landmarks/E03_AncientRuins/E03_AncientRuins_03.png',
+  pav1:   'assets/environment/pingchuan/landmarks/E03_AncientRuins/E03_AncientRuins_01.png',
+  circle1:'assets/environment/pingchuan/landmarks/E04_StoneCircles/E04_StoneCircle_01.png',
+  rock1:  'assets/environment/pingchuan/landforms/C02_Rocks/C02_Rock_01.png',
+  rock4:  'assets/environment/pingchuan/landforms/C02_Rocks/C02_Rock_04.png',
+  pine1:  'assets/environment/pingchuan/vegetation/B01_Pine/B01_Pine_01.png',
+  pine3:  'assets/environment/pingchuan/vegetation/B01_Pine/B01_Pine_03.png',
+  anc1:   'assets/environment/pingchuan/vegetation/B04_AncientTree/B04_AncientTree_01.png',
+  bush2:  'assets/environment/pingchuan/vegetation/B05_Bush/B05_Bush_02.png',
+  grass2: 'assets/environment/pingchuan/props/A05_Grass_Tufts/A05_Grass_Tuft_02.png',
+  flower3:'assets/environment/pingchuan/props/A06_Wildflowers/A06_Wildflower_03.png'
  };
  for(const k in files){
-  imgs[k]=regImg(files[k],null,'古迹地标美术');
+  const im=new Image();
+  im.src=files[k];
+  imgs[k]=im;
  }
 
  // 精选地标坐标（避开出生点与主干道，分布于草原深处供探索）
@@ -5511,7 +5065,9 @@ const PingchuanDetails=(()=>{
  const pools={log:[],vine:[],leaf:[],pebble:[],mush:[],flower:[],grass:[]};
  function loadSeq(arr, dir, prefix, count){
   for(let i=1;i<=count;i++){
-   arr.push(regImg(dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.webp',null,'平川草原生态美术'));
+   const im=new Image();
+   im.src=dir+'/'+prefix+'_'+(i<10?'0'+i:i)+'.png';
+   arr.push(im);
   }
  }
  loadSeq(pools.log,    'assets/environment/pingchuan/landforms/C03_FallenLogs',    'C03_FallenLog',  6);
@@ -5744,7 +5300,7 @@ const WuyinMarshWorld=(()=>{
   'F07_01_MarshAtmosphere_Light','F07_02_MarshAtmosphere_Deep'
  ];
  const IMGS={};
- for(const n of NAMES){IMGS[n]=regImg(BASE+n+'.webp',null,'雾隐泽地场景美术');}
+ for(const n of NAMES){const im=new Image();im.src=BASE+n+'.png';IMGS[n]=im;}
 
  function hash(ix,iy,s){
   let n=(ix*374761393+iy*668265263+s*1442695041)|0;
@@ -6120,113 +5676,19 @@ const WuyinMarshWorld=(()=>{
  return {drawGround, drawSorted, drawAtmosphere};
 })();
 
-function drawNetherArenaGround(){
- const ar=G.smArena;if(!ar)return;
- const t=G.t, cx=ar.cx, cy=ar.cy, hw=ar.hw, hh=ar.hh;
- // 1) 深渊幽冥黑曜石地砖（覆盖整个屏幕）
- const bg=ctx.createRadialGradient(cx,cy,40,cx,cy,Math.max(hw,hh)*1.35);
- bg.addColorStop(0,'#13112a');
- bg.addColorStop(0.55,'#0a0918');
- bg.addColorStop(1,'#04040a');
- ctx.fillStyle=bg;ctx.fillRect(cx-hw*1.6,cy-hh*1.6,hw*3.2,hh*3.2);
- // 2) 暗紫石板裂纹网格与发光灵脉
- ctx.save();
- ctx.strokeStyle='rgba(78,52,158,.22)';ctx.lineWidth=1.5;
- const step=96, x0=Math.floor((cx-hw)/step)*step, y0=Math.floor((cy-hh)/step)*step;
- for(let x=x0;x<=cx+hw;x+=step){ctx.beginPath();ctx.moveTo(x,cy-hh);ctx.lineTo(x,cy+hh);ctx.stroke()}
- for(let y=y0;y<=cy+hh;y+=step){ctx.beginPath();ctx.moveTo(cx-hw,y);ctx.lineTo(cx+hw,y);ctx.stroke()}
- // 3) 结界中央巨大旋转幽冥镇魂法阵
- const rr=Math.min(hw,hh)*0.72;
- ctx.translate(cx,cy);
- ctx.save();ctx.rotate(t*0.18);
- ctx.strokeStyle='rgba(92,66,220,.46)';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,rr,0,PI2);ctx.stroke();
- ctx.strokeStyle='rgba(66,220,255,.38)';ctx.lineWidth=2;ctx.setLineDash([16,12]);ctx.beginPath();ctx.arc(0,0,rr*0.86,0,PI2);ctx.stroke();ctx.setLineDash([]);
- // 六芒星镇魂阵纹
- ctx.strokeStyle='rgba(128,88,255,.32)';ctx.lineWidth=2.2;
- for(let tri=0;tri<2;tri++){
-  ctx.beginPath();
-  for(let k=0;k<3;k++){
-   const a=tri*Math.PI/3+k*PI2/3;
-   if(k===0)ctx.moveTo(Math.cos(a)*rr*0.84,Math.sin(a)*rr*0.84);
-   else ctx.lineTo(Math.cos(a)*rr*0.84,Math.sin(a)*rr*0.84);
-  }
-  ctx.closePath();ctx.stroke();
- }
- ctx.restore();
- // 8道辐射幽冥裂隙灵脉
- for(let k=0;k<8;k++){
-  const a=k*PI2/8+0.2, pulse=0.22+0.16*Math.sin(t*3+k);
-  ctx.strokeStyle=`rgba(72,224,255,${pulse.toFixed(2)})`;ctx.lineWidth=2.4;
-  ctx.beginPath();ctx.moveTo(Math.cos(a)*40,Math.sin(a)*40);ctx.lineTo(Math.cos(a)*rr*1.18,Math.sin(a)*rr*1.18);ctx.stroke();
- }
- ctx.restore();
- // 4) 幽冥鬼火结界光墙边框 + 四角镇魂锁链石柱
- ctx.save();
- ctx.strokeStyle='rgba(142,84,255,.85)';ctx.lineWidth=6;ctx.strokeRect(cx-hw,cy-hh,hw*2,hh*2);
- ctx.strokeStyle='rgba(84,236,255,.9)';ctx.lineWidth=2.2;ctx.strokeRect(cx-hw+5,cy-hh+5,hw*2-10,hh*2-10);
- // 沿结界四边跳动的蓝紫鬼火墙
- const segs=18;
- for(let i=0;i<=segs;i++){
-  const f=i/segs, px=cx-hw+f*hw*2, py=cy-hh+f*hh*2;
-  const h1=16+Math.sin(t*11+i*1.3)*7, h2=16+Math.cos(t*10+i*1.7)*7;
-  ctx.fillStyle=i&1?'rgba(72,232,255,.68)':'rgba(156,82,255,.68)';
-  ctx.beginPath();ctx.arc(px,cy-hh,h1*.45,0,PI2);ctx.arc(px,cy+hh,h2*.45,0,PI2);ctx.fill();
-  ctx.beginPath();ctx.arc(cx-hw,py,h2*.45,0,PI2);ctx.arc(cx+hw,py,h1*.45,0,PI2);ctx.fill();
- }
- // 四角镇魂柱高亮
- for(const [kx,ky] of [[cx-hw,cy-hh],[cx+hw,cy-hh],[cx-hw,cy+hh],[cx+hw,cy+hh]]){
-  ctx.fillStyle='#241840';ctx.strokeStyle='#78e8ff';ctx.lineWidth=3;
-  ctx.beginPath();ctx.arc(kx,ky,18,0,PI2);ctx.fill();ctx.stroke();
- }
- ctx.restore();
-}
-
-function drawNetherArenaAtmosphere(){
- const ar=G.smArena;if(!ar)return;
- const t=G.t;
- // 1) 四周深幽紫黑暗角氛围
- const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.28,W/2,H/2,Math.max(W,H)*0.72);
- vg.addColorStop(0,'rgba(24,18,52,0)');
- vg.addColorStop(0.7,'rgba(18,12,42,0.28)');
- vg.addColorStop(1,'rgba(6,4,16,0.72)');
- ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
- // 2) 漂浮的幽冥鬼火群（全屏悠然游荡，带尾焰与青紫光晕）
- ctx.save();
- for(const w of ar.wisps){
-  const wx=W/2+w.ox+Math.sin(t*w.sp+w.ph)*42;
-  const wy=H/2+w.oy*TILT-(((t*22*w.sp+w.ph*40)%(H+80))-H*0.5)*0.35+Math.cos(t*w.sp*1.3+w.ph)*18;
-  const s=w.sz*(0.85+0.2*Math.sin(t*8+w.ph));
-  const rg=ctx.createRadialGradient(wx,wy,1,wx,wy,s*2.6);
-  if(w.purple){
-   rg.addColorStop(0,'rgba(220,180,255,.9)');rg.addColorStop(.4,'rgba(148,68,255,.55)');rg.addColorStop(1,'rgba(90,28,180,0)');
-  }else{
-   rg.addColorStop(0,'rgba(200,255,255,.92)');rg.addColorStop(.4,'rgba(56,216,255,.58)');rg.addColorStop(1,'rgba(20,110,200,0)');
-  }
-  ctx.fillStyle=rg;ctx.beginPath();ctx.arc(wx,wy,s*2.6,0,PI2);ctx.fill();
-  ctx.fillStyle=w.purple?'#e8c4ff':'#d8ffff';
-  ctx.beginPath();ctx.moveTo(wx-s*.42,wy+s*.2);ctx.quadraticCurveTo(wx,wy-s*1.25,wx+s*.42,wy+s*.2);ctx.arc(wx,wy+s*.2,s*.42,0,Math.PI);ctx.fill();
- }
- ctx.restore();
-}
-
 function render(){
  ctx.setTransform(1,0,0,1,0,0);
- const inArena=!!G.smArena;
- const camX=inArena?G.smArena.cx:P.x, camY=inArena?G.smArena.cy:P.y;
- // 底色清屏（幽冥结界采用深渊暗夜底色，常规场景采用草原底色）
- ctx.fillStyle=inArena?'#05050d':'#8bb07d';ctx.fillRect(0,0,W,H);
+ // 草原底色清屏（防止贴图加载瞬间出现黑色空白）
+ ctx.fillStyle='#8bb07d';ctx.fillRect(0,0,W,H);
  let sx=0,sy=0;
  if(G.shake>0&&!G.paused&&!G.choosing){const m=Math.min(5,G.shake*12),ph=Math.sin(G.t*54);sx=Math.cos(G.shakeA||0)*m*ph;sy=Math.sin(G.shakeA||.8)*m*ph}
- // 1) 2.5D 倾斜地面层
- ctx.save();ctx.translate(W/2+sx,H/2+sy);ctx.scale(1,TILT);ctx.translate(-camX,-camY);
- if(inArena){drawNetherArenaGround();drawGroundPass()}
- else{PingchuanTerrain.draw();MistySwamp.drawGround();PingchuanLandforms.drawGround();PingchuanLandmarksAndVista.drawGround();PingchuanEcology.drawLow();PingchuanDetails.drawGround();WuyinMarshWorld.drawGround();drawGroundPass()}
- ctx.restore();
+ // 1) 2.5D 倾斜地面层（压缩 Y 轴：平川草原 A01-A04 + 雾隐泽地 A01-A06 连续混合地表 + 丘陵地貌过渡 + 地标基座 + 低矮植被 + 自然细节 + 地面技能/预警）
+ ctx.save();ctx.translate(W/2+sx,H/2+sy);ctx.scale(1,TILT);ctx.translate(-P.x,-P.y);PingchuanTerrain.draw();MistySwamp.drawGround();PingchuanLandforms.drawGround();PingchuanLandmarksAndVista.drawGround();PingchuanEcology.drawLow();PingchuanDetails.drawGround();WuyinMarshWorld.drawGround();drawGroundPass();ctx.restore();
  // 2) 2.5D 立面与阴影排序层（角色/妖物/Boss 保持垂直高度，脚底对齐 y*TILT）
- ctx.save();ctx.translate(W/2-camX+sx,H/2-camY*TILT+sy);drawWorld();ctx.restore();
- // 3) 氛围层（幽冥鬼火结界氛围 / 常规草原与泽地昼间氛围）
- if(inArena){drawNetherArenaAtmosphere()}
- else{PingchuanLandmarksAndVista.drawAtmosphere();WuyinMarshWorld.drawAtmosphere()}
+ ctx.save();ctx.translate(W/2-P.x+sx,H/2-P.y*TILT+sy);drawWorld();ctx.restore();
+ // 3) 轻量化仙侠微光尘与雾隐泽地昼间灵雾氛围（已移除上帝视角不需要的天空层）
+ PingchuanLandmarksAndVista.drawAtmosphere();
+ WuyinMarshWorld.drawAtmosphere();
  drawHUD();
 }
 
@@ -6476,10 +5938,6 @@ function dash(){
 }
 function stepDash(dt){
  const d=P.dash;d.t-=dt;P.x+=d.dx*d.spd*dt;P.y+=d.dy*d.spd*dt;P.inv=Math.max(P.inv,.2);
- if(G.smArena){
-  P.x=cl(P.x,G.smArena.cx-G.smArena.hw+P.r+10,G.smArena.cx+G.smArena.hw-P.r-10);
-  P.y=cl(P.y,G.smArena.cy-G.smArena.hh+P.r+10,G.smArena.cy+G.smArena.hh-P.r-10);
- }
  // 血色披风撞破【锁链牢笼】逃生（承受一定撞击伤害）
  for(let i=G.cages.length-1;i>=0;i--){
   const cg=G.cages[i],cd=Math.hypot(P.x-cg.x,P.y-cg.y);
@@ -6742,7 +6200,7 @@ function drawPlayer(){
   if(selChar==='lzp')drawBlade();
  }
  ctx.restore();
- // 李坤祺终极技能：从天而降的多个金色鸡脚（使用 LiKunqi_Ult4_GoldenClawStomp.webp）
+ // 李坤祺终极技能：从天而降的多个金色鸡脚（使用 LiKunqi_Ult4_GoldenClawStomp.png）
  if(selChar==='lkq'&&P.lkqClaws&&P.lkqClaws.length&&LKQ_ART.ult4&&LKQ_ART.ult4.complete){
   ctx.save();
   for(const c of P.lkqClaws){
@@ -6765,7 +6223,7 @@ function drawPlayer(){
  }
  // 前半圈环绕法宝（从角色胸前掠过）
  drawAuras(1);drawAuras2(1);
- // 追月玉兔伴飞伙伴渲染（使用对应等级 MoonRabbit_Lv1..5.webp）
+ // 追月玉兔伴飞伙伴渲染（使用对应等级 MoonRabbit_Lv1..5.png）
  if(P.rabbits&&P.rabbits.length){
   const rw=P.weapons.find(w=>w.id==='moonrabbit'), rLv=rw?rw.lv:1, rIm=RABBIT_ICONS[rLv];
   if(rIm&&rIm.complete&&rIm.naturalWidth>0){
@@ -6826,7 +6284,6 @@ function drawIcePhoenix(t){
 function drawProjectiles(){
  for(const p of G.pj){
   if(p.frostPillar){drawFrostPillar(p);continue}
-  if(p.tgBolt){drawTgBolt(p);continue}
   if(p.moon){drawMoon(p);continue}if(p.crystal){drawCrystal(p);continue}if(p.arrow){drawArrow(p);continue}
   const sy=p.y*TILT-14,vx=p.vx,vy=p.vy*TILT,sp=Math.hypot(vx,vy)||1,tx=vx/sp,ty=vy/sp,a25=Math.atan2(vy,vx);
   const col=p.evo?'rgba(190,140,255,':p.clone?'rgba(150,230,200,':'rgba(110,235,170,';
@@ -7058,40 +6515,10 @@ function drawMoon(p){
   ctx.beginPath();ctx.arc(R*.28,-R*.36,R*.11,0,Math.PI*1.35);ctx.stroke();
   ctx.beginPath();ctx.arc(R*.28,R*.36,R*.11,-Math.PI*1.35,0);ctx.stroke();
  }else{
-  const step=p.megaMoon?28:14;
-  for(let k=1;k<=4;k++){ctx.globalAlpha=(p.megaMoon?.34:.3)-k*.06;ctx.fillStyle=k===1?'#e01838':'#9a0c22';ctx.beginPath();ctx.moveTo(-k*step,-R);ctx.quadraticCurveTo(R*.9-k*step,0,-k*step,R);ctx.quadraticCurveTo(R*.3-k*step,0,-k*step,-R);ctx.fill()}
-  ctx.globalAlpha=1;glow(0,0,R*(p.megaMoon?1.15:1.3),'rgba(230,20,50,.55)');
-  if(p.megaMoon){
-   const bg=ctx.createLinearGradient(-R*.1,-R,R*.9,R);
-   bg.addColorStop(0,'#ff667e');bg.addColorStop(.5,'#ff1c3e');bg.addColorStop(1,'#8c081c');
-   ctx.fillStyle=bg;ctx.strokeStyle='#fff0f4';ctx.lineWidth=4.2;
-  }else{
-   ctx.fillStyle='#ff2a48';ctx.strokeStyle='#ffe0e6';ctx.lineWidth=1.5;
-  }
-  ctx.beginPath();ctx.moveTo(0,-R);ctx.quadraticCurveTo(R*.9,0,0,R);ctx.quadraticCurveTo(R*.3,0,0,-R);ctx.closePath();ctx.fill();ctx.stroke();
-  if(p.megaMoon){
-   ctx.strokeStyle='rgba(255,230,236,.75)';ctx.lineWidth=2.4;
-   ctx.beginPath();ctx.moveTo(R*.12,-R*.78);ctx.quadraticCurveTo(R*.72,0,R*.12,R*.78);ctx.stroke();
-  }
+  for(let k=1;k<=4;k++){ctx.globalAlpha=.3-k*.06;ctx.fillStyle='#c01830';ctx.beginPath();ctx.moveTo(-k*14,-R);ctx.quadraticCurveTo(R*.9-k*14,0,-k*14,R);ctx.quadraticCurveTo(R*.3-k*14,0,-k*14,-R);ctx.fill()}
+  ctx.globalAlpha=1;glow(0,0,R*1.3,'rgba(230,20,50,.55)');
+  ctx.fillStyle='#ff2a48';ctx.strokeStyle='#ffe0e6';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-R);ctx.quadraticCurveTo(R*.9,0,0,R);ctx.quadraticCurveTo(R*.3,0,0,-R);ctx.closePath();ctx.fill();ctx.stroke();
  }
- ctx.restore();
-}
-function drawTgBolt(p){
- const a25=Math.atan2(p.vy*TILT,p.vx);
- ctx.save();ctx.translate(p.x,p.y*TILT-14);ctx.rotate(a25);
- // 金青灵力弩箭拖尾
- const tg=ctx.createLinearGradient(-34,0,10,0);
- tg.addColorStop(0,'rgba(242,200,104,0)');tg.addColorStop(.55,'rgba(255,216,112,.55)');tg.addColorStop(1,'rgba(160,235,255,.9)');
- ctx.strokeStyle=tg;ctx.lineWidth=5;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(-34,0);ctx.lineTo(8,0);ctx.stroke();
- // 木质箭杆 + 尾羽
- ctx.strokeStyle='#c98e42';ctx.lineWidth=2.6;
- ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(10,0);ctx.stroke();
- ctx.strokeStyle='#fff2c2';ctx.lineWidth=1.5;
- ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(-19,-4.5);ctx.moveTo(-14,0);ctx.lineTo(-19,4.5);ctx.stroke();
- // 寒光精铁弩箭头
- ctx.fillStyle='#e8f6ff';ctx.strokeStyle='#f5cf68';ctx.lineWidth=1.2;
- ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(6,-4.2);ctx.lineTo(9,0);ctx.lineTo(6,4.2);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.restore();
 }
 function drawCrystal(p){
@@ -7304,103 +6731,19 @@ function drawLasersChains(){
    ctx.setLineDash([]);ctx.restore();
   }
  }
- // 3. 判官墨笔（从天而降巨型毛笔 + 敌人身上笔墨印记 + 笔墨泼溅特效 + 水墨灵鸟）、须弥山印、天工机关匣
- // 3a) 地面泼墨水墨痕迹
- if(G.inkSplats&&G.inkSplats.length){
-  for(const sp of G.inkSplats){
-   const al=cl(sp.t/sp.max,0,1);
-   ctx.save();ctx.translate(sp.x,sp.y*TILT);ctx.globalAlpha=0.82*al;
-   // 浓墨主墨团
-   const ig=ctx.createRadialGradient(0,0,sp.r*0.08,0,0,sp.r*0.95);
-   ig.addColorStop(0,'rgba(8,12,22,0.94)');
-   ig.addColorStop(0.58,'rgba(18,34,62,0.72)');
-   ig.addColorStop(0.84,'rgba(48,126,220,0.34)');
-   ig.addColorStop(1,'rgba(12,22,40,0)');
-   ctx.fillStyle=ig;
-   ctx.beginPath();ctx.ellipse(0,0,sp.r*0.95,sp.r*0.95*TILT,0,0,PI2);ctx.fill();
-   // 泼溅墨滴
-   ctx.fillStyle='rgba(10,16,28,0.88)';
-   for(const d of sp.drops){
-    ctx.beginPath();ctx.ellipse(d.ox,d.oy*TILT,d.r,d.r*0.72,sp.rot,0,PI2);ctx.fill();
-   }
-   // 命中爆墨贴图叠加（前 0.35s 闪现）
-   if(sp.t>sp.max-0.38&&NEW_ART.brushHit.complete&&NEW_ART.brushHit.naturalWidth){
-    ctx.globalAlpha=cl((sp.t-(sp.max-0.38))/0.38,0,1)*0.95;
-    const hsz=sp.r*2.1;
-    ctx.drawImage(NEW_ART.brushHit,-hsz*0.5,-hsz*0.5*TILT,hsz,hsz*TILT);
-   }
-   ctx.restore();
-  }
- }
- // 3b) 敌人身上的笔墨印记（墨迹斑块 + 判官墨划 + 下淌墨滴）
- for(const e of G.E){
-  if(e.dead||!e.inkStainUntil||e.inkStainUntil<=G.t)continue;
-  const rem=cl((e.inkStainUntil-G.t)/3.5,0,1), sy=e.y*TILT-e.r*0.55;
-  ctx.save();ctx.translate(e.x,sy);ctx.globalAlpha=Math.min(0.92,rem*1.4);
-  const s=Math.max(12,e.r*1.05), sd=e.inkSeed||0;
-  // 浓墨晕染底渍
-  ctx.fillStyle='rgba(10,16,28,0.86)';
-  ctx.beginPath();ctx.ellipse(-s*0.18,0,s*0.52,s*0.36,sd,0,PI2);ctx.fill();
-  ctx.beginPath();ctx.ellipse(s*0.26,-s*0.12,s*0.32,s*0.24,-sd,0,PI2);ctx.fill();
-  // 判官墨笔勾画红蓝墨纹与下淌墨泪
-  ctx.strokeStyle='#58b8ff';ctx.lineWidth=2.2;ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(-s*0.48,-s*0.32);ctx.quadraticCurveTo(0,s*0.08,s*0.52,-s*0.18);ctx.stroke();
-  ctx.strokeStyle='#0c1422';ctx.lineWidth=3.2;
-  ctx.beginPath();ctx.moveTo(-s*0.35,s*0.18);ctx.lineTo(s*0.42,-s*0.38);ctx.stroke();
-  const drip=((G.t*28+sd*10)%14);
-  ctx.fillStyle='rgba(12,20,34,0.9)';
-  ctx.beginPath();ctx.arc(-s*0.22,s*0.25+drip*0.6,2.8,0,PI2);ctx.arc(s*0.24,s*0.15+drip*0.45,2.2,0,PI2);ctx.fill();
-  ctx.restore();
- }
- // 3c) 从天而降的巨型判官毛笔
- if(G.inkBrushes&&G.inkBrushes.length){
-  for(const br of G.inkBrushes){
-   const p=cl(1-br.t/br.max,0,1);
-   const dropP=cl(p/0.42,0,1);
-   const dropH=p<0.42?Math.pow(1-dropP,1.8)*340:0;
-   const al=p>0.74?cl((1-p)/0.26,0,1):0.98;
-   ctx.save();ctx.translate(br.tx,br.ty*TILT);ctx.globalAlpha=al;
-   // 落笔前地面水墨锁敌符阵
-   if(NEW_ART.brushMark.complete&&NEW_ART.brushMark.naturalWidth){
-    const msz=br.splashR*1.55;
-    ctx.save();ctx.globalAlpha=al*(p<0.42?0.55+dropP*0.4:0.45);
-    ctx.drawImage(NEW_ART.brushMark,-msz*0.5,-msz*0.5*TILT,msz,msz*TILT);
-    ctx.restore();
-   }
-   // 天降墨光柱（垂直水墨气劲）
-   if(p<0.55){
-    const lg=ctx.createLinearGradient(0,-380,0,10);
-    lg.addColorStop(0,'rgba(16,32,64,0)');
-    lg.addColorStop(0.55,'rgba(32,96,196,0.34)');
-    lg.addColorStop(1,'rgba(10,18,34,0.68)');
-    ctx.fillStyle=lg;ctx.fillRect(-16,-380,32,390);
-   }
-   // 巨型毛笔本体（挥毫落判倾斜角 + 笔锋墨光）
-   ctx.save();
-   const flick=p>=0.42?Math.sin((p-0.42)/0.58*Math.PI)*0.32:0;
-   ctx.translate(0,-dropH);
-   ctx.rotate(br.tilt+flick);
-   // 笔锋落点蓝黑灵墨光晕
-   glow(0,-8,42,'rgba(56,148,255,0.62)');
-   if(NEW_ART.brushMain.complete&&NEW_ART.brushMain.naturalWidth){
-    ctx.drawImage(NEW_ART.brushMain,-58,-156,116,158);
-   }else{
-    // 矢量兜底巨型毛笔
-    ctx.fillStyle='#2a1c12';ctx.fillRect(-7,-148,14,104);
-    ctx.fillStyle='#d8b664';ctx.fillRect(-9,-48,18,12);
-    ctx.fillStyle='#0c1424';ctx.beginPath();ctx.moveTo(-10,-36);ctx.quadraticCurveTo(-12,-14,0,2);ctx.quadraticCurveTo(12,-14,10,-36);ctx.closePath();ctx.fill();
-   }
-   ctx.restore();
-   ctx.restore();
-  }
- }
- // 3d) 水墨灵鸟高速追魂
+ // 3. 判官墨笔（判官印记 + 水墨灵鸟追魂）、须弥山印（山岳法阵 + 仙山虚影镇压）、天工机关匣（机关弩台阵列）
  if(G.inkBirds&&G.inkBirds.length){
   for(const b of G.inkBirds){
    const al=Math.min(1,b.t*3+0.3);
-   if(NEW_ART.brushBird.complete&&NEW_ART.brushBird.naturalWidth){
-    ctx.save();ctx.translate(b.x,b.y*TILT-18);ctx.rotate(b.ang||0);ctx.globalAlpha=al;
-    ctx.drawImage(NEW_ART.brushBird,-38,-38,76,76);ctx.restore();
+   // 目标脚下判官印记
+   if(NEW_ART.brushMark.complete&&NEW_ART.brushMark.naturalWidth){
+    ctx.save();ctx.translate(b.tx,b.ty*TILT);ctx.globalAlpha=0.85*al;
+    ctx.drawImage(NEW_ART.brushMark,-38,-38,76,76);ctx.restore();
+   }
+   // 水墨灵鸟高速追魂
+   if(b.isBird&&NEW_ART.brushBird.complete&&NEW_ART.brushBird.naturalWidth){
+    ctx.save();ctx.translate(b.x,b.y*TILT-18);ctx.rotate(b.ang||0);
+    ctx.drawImage(NEW_ART.brushBird,-36,-36,72,72);ctx.restore();
    }
   }
  }
@@ -7571,7 +6914,8 @@ function drawLordAura(e,t){
  }
 }
 const BOSS_ART={};
-{const sm={sm_altar:'NetherAltar_Active.webp',sm_grid:'Skill2_NetherEruption.webp',sm_storm:'Skill4_NetherStorm.webp',sm_souls:'Skill3_HundredSouls.webp'};for(const k in sm){BOSS_ART[k]=regImg('assets/quests/nether_messenger/'+sm[k],null,'首领技能美术')}}
+['lord_sweep','lord_hook','lord_array','lord_cage'].forEach(k=>{const im=new Image();im.src='assets/boss/'+k+'.jpg';BOSS_ART[k]=im});
+{const sm={sm_altar:'NetherAltar_Active.png',sm_grid:'Skill2_NetherEruption.png',sm_storm:'Skill4_NetherStorm.png',sm_souls:'Skill3_HundredSouls.png'};for(const k in sm){const im=new Image();im.src='assets/quests/nether_messenger/'+sm[k];BOSS_ART[k]=im}}
 function showCutin(key,title,sub,col1,col2){
  if(G.cutin&&G.cutin.t>1.05&&G.cutin.key===key)return;
  G.cutin={key,title,sub,col1,col2,t:1.65,max:1.65};
@@ -7670,18 +7014,10 @@ function loop(now){
  }else if(G.ended&&!G.over){}
  render();
 }
+buildMenu();
 $('acceptNetherBook').onclick=()=>{
  $('netherBookModal').classList.add('hidden');
  if(G){G.netherBookOpen=false;banner('已收下 · 幽冥残卷','任务目标：收集游魂灵火 × 50')}
 };
-// 补充预加载角色立绘与万宝图鉴图标（自动去重）
-regImg('assets/characters/lirui/LiRui_Portrait.webp',null,'角色立绘');
-regImg('assets/quests/nether_messenger/NetherScroll_Open.webp',null,'奇遇与首领美术');
-for(const it of CODEX_ENTRIES){if(it.icon) regImg(it.icon,null,'法宝图鉴图标')}
-// 等待全部美术与音乐资源加载完成后，再进入角色选择界面
-ASSET_LOADER.start(()=>{
- bgmReady=true;
- buildMenu();
- requestAnimationFrame(loop);
-});
+requestAnimationFrame(loop);
 </script></body></html>
