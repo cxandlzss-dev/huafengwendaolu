@@ -513,8 +513,8 @@ const ET={
  ironZombie:{hp:95,spd:46,dmg:13,r:14,col:'#4c5652'},
  corpseLord:{hp:2200,spd:28,dmg:20,r:24,col:'#424d4a'},
  spiritFire:{hp:290,spd:95,dmg:20,r:21,col:'#58b8ff'},
- soulMessenger:{hp:20000,spd:85,dmg:25,r:32,col:'#38a8fc'},
- netherTurret:{hp:1500,spd:0,dmg:14,r:52,col:'#38a8fc'},
+ soulMessenger:{hp:30000,spd:85,dmg:25,r:32,col:'#38a8fc'},
+ netherTurret:{hp:3000,spd:0,dmg:14,r:52,col:'#38a8fc'},
  vineImp:{hp:42,spd:66,dmg:12,r:13,col:'#48b868'},
  earthPangolin:{hp:630,spd:42,dmg:22,r:30,col:'#3c3428'},
  jiuyouMaster:{hp:460,spd:54,dmg:18,r:22,col:'#3a244c'},
@@ -1403,18 +1403,18 @@ function updEnemies(dt){
     burst(e.x,e.y-10,'#58e8ff',6,90);
    }
   }else if(e.t==='soulMessenger'){
-   // 游魂使者 20000HP 移速85 三阶段 BOSS + 施法金身无敌 + 每15s百魂夜行(12只蓝火野鬼/游魂) + 三角形3座1500HP祭坛 + 5x5冥火地裂 + 5道50伤幽冥风暴
+   // 游魂使者 30000HP 移速85 三阶段 BOSS + 施法金身无敌 + 每15s百魂夜行(20只500HP蓝火野鬼/游魂) + 三角形3座3000HP祭坛 + 全屏5x5冥火地裂 + 5道50伤幽冥风暴
    if(e.invulnT>0)e.invulnT-=dt;
    if(e.goldFlash>0)e.goldFlash-=dt;
    e.soulCd=(e.soulCd!==undefined?e.soulCd:10)-dt;
    if(e.soulCd<=0&&f>0){
     e.soulCd=15;
     e.invulnT=Math.max(e.invulnT||0,1.35);
-    showCutin('sm_souls','百魂夜行','十二只蓝火幽鬼突袭 · 金身护体！','#a8f8ff','#3898c8');
-    for(let k=0;k<12;k++){
-     const aa=k/12*PI2, sx=e.x+Math.cos(aa)*130, sy=e.y+Math.sin(aa)*130;
+    showCutin('sm_souls','百魂夜行','二十只蓝火幽鬼突袭 · 金身护体！','#a8f8ff','#3898c8');
+    for(let k=0;k<20;k++){
+     const aa=k/20*PI2, sx=e.x+Math.cos(aa)*130, sy=e.y+Math.sin(aa)*130;
      const g=spawnE('splitling',sx,sy,false);
-     g.hp=200;g.mhp=200;g.spd=185;g.dmg=10;g.blueFire=1;g.smMinion=1;g.r=12;
+     g.hp=500;g.mhp=500;g.spd=185;g.dmg=10;g.blueFire=1;g.smMinion=1;g.r=12;
      const mod=k%3;
      if(mod===0){g.v='ghost';g.ghostKind='rush';g.col='#2d4a7a'}
      else if(mod===1){g.v='wraith';g.ghostKind='blueFlame';g.col='#1f78e8'}
@@ -1436,15 +1436,16 @@ function updEnemies(dt){
      }
     }else if(hpPct<=0.60&&(e.p2Cd||0)<=0){
      e.p2Cd=8.5;e.castT=2.0;e.invulnT=Math.max(e.invulnT||0,2.2);e.tm=5.0;
-     showCutin('sm_grid','冥火地裂','5×5 蓝紫冥火阵 · 速寻安全格！','#9b78ff','#38d8ff');
+     showCutin('sm_grid','冥火地裂','全屏 5×5 蓝紫冥火阵 · 速寻安全格！','#9b78ff','#38d8ff');
      G.smGrids=G.smGrids||[];
      const N=5, total=N*N, cells=[];
      for(let i=0;i<total;i++)cells.push(true);
      const safeIdx=Array.from({length:total},(_,i)=>i).sort(()=>R()-.5).slice(0,7);
      for(const si of safeIdx)cells[si]=false;
      const acx=G.smArena?G.smArena.cx:P.x, acy=G.smArena?G.smArena.cy:P.y;
-     const gsz=G.smArena?Math.floor(Math.min((G.smArena.hw*1.9)/N,(G.smArena.hh*1.9)/N)):118;
-     G.smGrids.push({cx:acx,cy:acy,n:N,sz:Math.max(92,gsz),cells,t:0,charge:2.0,burn:1.9,tick:0});
+     const spanW=Math.max(W,G.smArena?G.smArena.hw*2:W), spanH=Math.max(H/TILT,G.smArena?G.smArena.hh*2:H/TILT);
+     const szX=spanW/N, szY=spanH/N;
+     G.smGrids.push({cx:acx,cy:acy,n:N,sz:Math.min(szX,szY),szX,szY,cells,t:0,charge:2.0,burn:1.9,tick:0});
     }else{
      e.tm=7.5;
      const liveTurrets=G.E.filter(o=>o.t==='netherTurret'&&!o.dead);
@@ -1459,7 +1460,7 @@ function updEnemies(dt){
        const aa=-Math.PI/2+slot*(PI2/3);
        const tx=acx+Math.cos(aa)*rx, ty=acy+Math.sin(aa)*ry;
        const tr=spawnE('netherTurret',tx,ty,true);
-       tr.hp=1500;tr.mhp=1500;tr.r=52;tr.triSlot=slot;tr.tm=1.2+slot*.45;
+       tr.hp=3000;tr.mhp=3000;tr.r=52;tr.triSlot=slot;tr.tm=1.2+slot*.45;
        burst(tx,ty,'#7868ff',18,190);burst(tx,ty,'#48e8ff',14,160);
       }
      }else{
@@ -3180,7 +3181,7 @@ function update(dt){
    for(const o of G.E)o.dead=true;
    G.ep.length=0;G.walls.length=0;G.smGrids=[];G.smRings=[];
    const bm=spawnE('soulMessenger',G.netherQ.altarX,G.netherQ.altarY-60,true);
-   bm.hp=20000;bm.mhp=20000;bm.spd=85;bm.isNetherBoss=true;bm.name='游魂使者';bm.tm=1.8;bm.soulCd=12;bm.invulnT=1.5;bm.goldFlash=0;
+   bm.hp=30000;bm.mhp=30000;bm.spd=85;bm.isNetherBoss=true;bm.name='游魂使者';bm.tm=1.8;bm.soulCd=12;bm.invulnT=1.5;bm.goldFlash=0;
    const hw=Math.max(360,W*0.45), hh=Math.max(250,(H/TILT)*0.43);
    const wisps=[];
    for(let i=0;i<30;i++)wisps.push({ox:rnd(-hw*1.05,hw*1.05),oy:rnd(-hh*1.05,hh*1.05),ph:rnd(0,PI2),sp:rnd(0.6,1.5),sz:rnd(6,14),purple:i%3===0});
@@ -3188,19 +3189,19 @@ function update(dt){
    P.x=cl(P.x,bm.x-hw+P.r+18,bm.x+hw-P.r-18);
    P.y=cl(P.y,bm.y-hh+P.r+18,bm.y+hh-P.r-18);
    G.flash=.95;G.flashCol='#5878ff';G.shake=.6;
-   banner('幽冥结界降临 · 游魂使者现世！','万鬼退散 · 结界封锁 · 迎战 20000HP 幽冥魂使');
+   banner('幽冥结界降临 · 游魂使者现世！','万鬼退散 · 结界封锁 · 迎战 30000HP 幽冥魂使');
   }
  }
- // 更新幽冥结界时钟与游魂使者 5x5 田字格冥火 + 360° 缺口冲击波判定
+ // 更新幽冥结界时钟与游魂使者全屏 5x5 田字格冥火 + 360° 缺口冲击波判定
  if(G.smArena)G.smArena.t+=dt;
  if(G.smGrids&&G.smGrids.length){
   for(let i=G.smGrids.length-1;i>=0;i--){
-   const gr=G.smGrids[i], N=gr.n||5;gr.t+=dt;
+   const gr=G.smGrids[i], N=gr.n||5, sx=gr.szX||gr.sz, sy=gr.szY||gr.sz;gr.t+=dt;
    if(gr.t>=gr.charge&&gr.t<gr.charge+gr.burn){
     gr.tick-=dt;
     if(gr.tick<=0){
      gr.tick=.35;
-     const gx=Math.floor((P.x-(gr.cx-gr.sz*N*0.5))/gr.sz), gy=Math.floor((P.y-(gr.cy-gr.sz*N*0.5))/gr.sz);
+     const gx=Math.floor((P.x-(gr.cx-sx*N*0.5))/sx), gy=Math.floor((P.y-(gr.cy-sy*N*0.5))/sy);
      if(gx>=0&&gx<N&&gy>=0&&gy<N&&gr.cells[gy*N+gx])hurtP(20,gr.cx,gr.cy);
     }
    }
@@ -3994,35 +3995,36 @@ function drawGroundPass(){
   const aIm=G.netherQ.active?NETHER_ART.altarOn:NETHER_ART.altarOff;
   if(aIm&&aIm.complete&&aIm.naturalWidth>0)ctx.drawImage(aIm,ax-115,ay-115,230,230);
  }
- // 游魂使者 5x5 田字格冥火阵（蓝紫诅咒地板 + 炽烈冥火火焰 + 恐怖鬼火特效）与 360° 缺口冲击波绘制
+ // 游魂使者全屏 5x5 田字格冥火阵（蓝紫诅咒地板 + 炽烈冥火火焰 + 恐怖鬼火特效）与 360° 缺口冲击波绘制
  if(G.smGrids&&G.smGrids.length){
   for(const gr of G.smGrids){
-   const N=gr.n||5, x0=gr.cx-gr.sz*N*0.5, y0=gr.cy-gr.sz*N*0.5, burning=gr.t>=gr.charge;
+   const N=gr.n||5, sx=gr.szX||gr.sz, sy=gr.szY||gr.sz, smin=Math.min(sx,sy);
+   const x0=gr.cx-sx*N*0.5, y0=gr.cy-sy*N*0.5, burning=gr.t>=gr.charge;
    for(let gy=0;gy<N;gy++)for(let gx=0;gx<N;gx++){
-    const idx=gy*N+gx, isFire=gr.cells[idx], rx=x0+gx*gr.sz, ry=y0+gy*gr.sz, cx=rx+gr.sz*.5, cy=ry+gr.sz*.5;
+    const idx=gy*N+gx, isFire=gr.cells[idx], rx=x0+gx*sx, ry=y0+gy*sy, cx=rx+sx*.5, cy=ry+sy*.5;
     if(!isFire){
      // 安全区：翠青护阵微光
-     ctx.fillStyle='rgba(66,232,164,.16)';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
-     ctx.strokeStyle='rgba(128,255,198,.75)';ctx.lineWidth=2;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
+     ctx.fillStyle='rgba(66,232,164,.16)';ctx.fillRect(rx+3,ry+3,sx-6,sy-6);
+     ctx.strokeStyle='rgba(128,255,198,.75)';ctx.lineWidth=2;ctx.strokeRect(rx+3,ry+3,sx-6,sy-6);
     }else if(burning){
      // 燃烧期：深邃蓝紫诅咒地板 + 炽烈火焰舌 + 恐怖飘荡鬼火
-     const fg=ctx.createRadialGradient(cx,cy,gr.sz*.06,cx,cy,gr.sz*.65);
+     const fg=ctx.createRadialGradient(cx,cy,smin*.06,cx,cy,Math.max(sx,sy)*.65);
      fg.addColorStop(0,'rgba(168,86,255,.85)');
      fg.addColorStop(0.55,'rgba(76,32,168,.78)');
      fg.addColorStop(1,'rgba(28,14,72,.82)');
-     ctx.fillStyle=fg;ctx.fillRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
-     ctx.strokeStyle='#9cf4ff';ctx.lineWidth=3;ctx.strokeRect(rx+2,ry+2,gr.sz-4,gr.sz-4);
+     ctx.fillStyle=fg;ctx.fillRect(rx+2,ry+2,sx-4,sy-4);
+     ctx.strokeStyle='#9cf4ff';ctx.lineWidth=3;ctx.strokeRect(rx+2,ry+2,sx-4,sy-4);
      // 地板发光咒纹十字
      ctx.strokeStyle='rgba(110,224,255,.45)';ctx.lineWidth=1.6;
-     ctx.beginPath();ctx.moveTo(rx+12,ry+12);ctx.lineTo(rx+gr.sz-12,ry+gr.sz-12);ctx.moveTo(rx+gr.sz-12,ry+12);ctx.lineTo(rx+12,ry+gr.sz-12);ctx.stroke();
+     ctx.beginPath();ctx.moveTo(rx+12,ry+12);ctx.lineTo(rx+sx-12,ry+sy-12);ctx.moveTo(rx+sx-12,ry+12);ctx.lineTo(rx+12,ry+sy-12);ctx.stroke();
      // 炽烈蓝紫火焰特效（多簇跃动火舌）
      for(let fl=0;fl<4;fl++){
-      const fx=rx+gr.sz*(0.2+fl*0.2), fy=ry+gr.sz*0.72, fh=gr.sz*(0.38+0.18*Math.sin(t*16+idx+fl*2.1));
+      const fx=rx+sx*(0.2+fl*0.2), fy=ry+sy*0.74, fh=sy*(0.40+0.18*Math.sin(t*16+idx+fl*2.1));
       ctx.fillStyle=fl&1?'rgba(92,232,255,.82)':'rgba(176,88,255,.84)';
-      ctx.beginPath();ctx.moveTo(fx-10,fy);ctx.quadraticCurveTo(fx+Math.sin(t*12+fl)*8,fy-fh,fx+10,fy);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(fx-11,fy);ctx.quadraticCurveTo(fx+Math.sin(t*12+fl)*8,fy-fh,fx+11,fy);ctx.closePath();ctx.fill();
      }
      // 恐怖幽冥鬼火（带鬼面双瞳的漂浮蓝紫鬼火球）
-     const wx=cx+Math.sin(t*5+idx)*gr.sz*.18, wy=cy-gr.sz*.08+Math.cos(t*7+idx)*gr.sz*.12;
+     const wx=cx+Math.sin(t*5+idx)*sx*.18, wy=cy-sy*.08+Math.cos(t*7+idx)*sy*.12;
      ctx.fillStyle='rgba(120,244,255,.92)';
      ctx.beginPath();ctx.arc(wx,wy,9,0,PI2);ctx.fill();
      ctx.beginPath();ctx.moveTo(wx-8,wy);ctx.quadraticCurveTo(wx,wy-20,wx+8,wy);ctx.fill();
@@ -4030,10 +4032,10 @@ function drawGroundPass(){
     }else{
      // 2秒蓄力预警期：蓝紫暗纹地板渐亮 + 收缩警告法环
      const p=cl(gr.t/gr.charge,0,1);
-     ctx.fillStyle='rgba(88,42,188,'+(.18+p*.42)+')';ctx.fillRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
-     ctx.strokeStyle='rgba(148,118,255,'+(.5+p*.5)+')';ctx.lineWidth=2.5;ctx.strokeRect(rx+3,ry+3,gr.sz-6,gr.sz-6);
+     ctx.fillStyle='rgba(88,42,188,'+(.18+p*.42)+')';ctx.fillRect(rx+3,ry+3,sx-6,sy-6);
+     ctx.strokeStyle='rgba(148,118,255,'+(.5+p*.5)+')';ctx.lineWidth=2.5;ctx.strokeRect(rx+3,ry+3,sx-6,sy-6);
      ctx.strokeStyle='rgba(88,232,255,'+(.35+p*.6)+')';ctx.lineWidth=2;
-     ctx.beginPath();ctx.arc(cx,cy,Math.max(4,gr.sz*0.42*(1-p*0.75)),0,PI2);ctx.stroke();
+     ctx.beginPath();ctx.arc(cx,cy,Math.max(4,smin*0.42*(1-p*0.75)),0,PI2);ctx.stroke();
     }
    }
   }
