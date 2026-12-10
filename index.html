@@ -115,7 +115,7 @@ h2{margin:8px 0;color:#e0c98a;font-size:20px;letter-spacing:4px}
     <button class="btn" id="start">入 道</button>
     <button class="btn" id="openCodex" style="background:linear-gradient(180deg,#3b2f1c,#241c10);border-color:#d8b664;color:#f6e2a6">法宝图鉴</button>
   </div>
-  <div class="small">移动：WASD / 方向键　释放大招：空格（灵气满 100）　血影遁（需血色披风）：Shift / E　属性面板：Tab　暂停：Esc　选择升级：点击或按 1/2/3　音效：M　加速(调试)：F<br>
+  <div class="small">移动：WASD / 方向键　释放大招：空格（灵气满 100）　闪避 / 血影遁：Shift / E　属性面板：Tab　暂停：Esc　选择升级：点击或按 1/2/3　音效：M　加速(调试)：F<br>
   每 5 分钟精英潮，10 分钟 Boss，15 分钟终极 Boss，击败即通关；4 分钟后地图出现【洞府】，进入将触发隐藏 Boss。</div>
 </div>
 
@@ -373,7 +373,7 @@ const CHARS={
  ngw:{name:'南宫婉',title:'法术型',weapon:'frost',col:'#5a95c0',hp:100,spd:185,ult:'冰凤领域',ex:'hanti',spName:'寒气凝神：冰魄伤害',
   desc:'专属法宝：冰魄神柱，初始周身环绕5颗寒冰柱自动索敌发射并随时间补充。大招：冰凤领域，召唤冰凤凰并持续5秒高频齐射寒冰柱。',unlock:300},
  lzp:{name:'李志鹏',title:'近战型',weapon:'blade',col:'#e05a6a',hp:170,spd:190,ult:'杀神领域',ex:'shaqi',spName:'血煞：血刃伤害',
-  desc:'初始法宝：血刃，近战挥砍，生命更高，自带【血影闪避】(Shift/E)。大招：杀神领域——10秒(每升一级+0.5秒)，改为向前连射穿透弯月血色剑气，身后浮现杀神残影。',unlock:480},
+  desc:'初始法宝：血刃，近战挥砍可劈碎敌方弹幕并释放血月波（Lv2/4/5 增至 2/3/5 道），生命更高。大招：杀神领域——释放 5 倍全屏巨型血月牙波，身后浮现杀神残影。',unlock:480},
  yy:{name:'理睿',title:'灵兽召唤',weapon:'wolf',col:'#58c8a8',hp:115,spd:195,ult:'百犬围猎',ex:'shouhun',spName:'白菜灵威：灵犬伤害',
   desc:'专属法宝：灵犬·白菜（雪白萨摩耶灵犬）。Lv2 幻影+1，Lv3 击杀瞬移追击，Lv4 伤害×1.5且体型×2，Lv5 幻影再+1。大招：百犬围猎！',unlock:0},
  lkq:{name:'李坤祺',title:'喜剧仙侠',weapon:'kunkun',col:'#e8a832',hp:135,spd:195,ult:'天降神鸡爪',ex:'jianyi',spName:'鸡鸣天下：本命鸡伤害',
@@ -417,7 +417,7 @@ const WEAPONS={
  eye:{name:'破灭法目',rar:3,d:'悬浮于头顶的纯粹金光竖瞳，周身燃烧金色灵焰，每隔数秒发射穿透敌群的金色死瞳激光；Lv4~5 齐射双束'},
  chain:{name:'尸傀链',rar:3,dropOnly:1,d:'尸傀首领专属掉落紫阶控场法宝：玄铁锁链破空贯穿并拖拽敌群砸地爆发；依次解锁双链、地锁、四方锁狱与万魂锁狱'},
  puppet:{name:'傀儡符',rar:2,d:'召唤骷髅小兵随行并射箭；等级提升：伤害↑、穿透、多重箭、鬼火箭(减速)，Lv5 两名骷髅'},
- cloak:{name:'血色披风',rar:3,d:'获得【血影遁】：按 Shift / E 化为血影朝移动方向位移，期间无敌并撕裂沿途敌人；Lv3/Lv5 可储存 2/3 次'},
+ cloak:{name:'血影遁',rar:3,d:'紫色至宝：将闪避升级为【血影遁】（3倍位移、3s冷却可储存），路径留下 3s 宽幅血焰火造成百分比持续灼烧（Lv1: 5%/s持续5s，Lv2存2次，Lv3: 10%/s持续5s，Lv4存3次，Lv5存4次）'},
  thunder:{name:'辟邪神雷',rar:2,d:'召唤天雷劈击随机妖物，范围伤害'},
  flame:{name:'地火环',rar:1,d:'环绕身周的灼热火球，每升一级增加 1 颗，半径由 100px 起逐步扩大'},
  frost:{name:'冰魄神柱',rar:1,ex:'ngw',d:'周身环绕冰柱自动齐射（每级+1柱），附带寒冰拖尾与减速；Lv6 紫色进化【极寒冰塔】'},
@@ -477,7 +477,7 @@ for(let i=1;i<=5;i++){
 const EVOS=[
  {a:'sword',b:'thunder',tech:'qingyuan',name:'神雷剑阵',d:'青竹蜂云剑 → 飞剑+4、穿透3、伤害×1.8、攻速大增，命中引发雷链'},
  {a:'frost',b:'flame',tech:'changchun',name:'玄冰凤域',d:'冰魄神柱 → 充能大减、穿透与冰爆范围大增，并冻结敌人'},
- {a:'cloak',b:'flame',tech:'xuexue',name:'血海焚影',d:'血色披风 → 位移距离+40%、伤害×2、落点爆发血焰冲击波'},
+ {a:'cloak',b:'flame',tech:'xuexue',name:'血海焚影',d:'血影遁 → 位移距离+40%、伤害×2、落点爆发血焰冲击波'},
  {a:'wolf',b:'thunder',tech:'tuotian',name:'天狼雷魂',d:'狼妖令 → 狼群+2、伤害提升、体型暴涨'}
 ];
 const TECH={
@@ -677,10 +677,10 @@ const CODEX_ENTRIES=[
   poem:'「玄铁锁幽，重链犁荒原。一甩风雷动，百骸化微尘。」',src:'——《炼尸古卷》',
   atk:'尸傀链固定每 5 秒朝鼠标方向射出玄铁锁链（链宽 5~20px、链长 165~250px），贯穿、拖拽沿途敌群并砸地爆发；首次击杀尸傀首领解锁，此后每斩杀 10 只尸傀首领升一级。',
   growth:['Lv1 锁魂：单条玄铁锁链穿透拖拽并砸地范围爆发','Lv2 双链：同时向双角度甩出两条铁链，扩大覆盖','Lv3 地锁：砸地处钻出多条地面锁链定身敌群，结束时煞气爆破','Lv4 四方锁狱：四向交叉锁网将周围敌群拉向中心绞杀','Lv5 万魂锁狱：脚下浮现巨大暗红锁魂法阵，八条巨链贯穿交汇成牢笼收紧爆破']},
- {id:'cloak',name:'血色披风',rar:3,tag:'保命至宝',icon:'assets/icons/cloak.webp',
+ {id:'cloak',name:'血影遁',rar:3,tag:'保命至宝',icon:'assets/icons/cloak.webp',
   poem:'「血衣化流影，瞬息越重围。身轻如鬼魅，所过尽崩摧。」',src:'——《血影遁天诀》',
-  atk:'赋予主动秘术【血影遁】：按 Shift / E 化为无敌血影位移，并撕裂沿途所有敌人。',
-  growth:['Lv1~2：获得 1 层血影遁充能，缩短冷却并提升撕裂伤害','Lv3~4：最大充能增至 2 层','Lv5：最大充能增至 3 层，穿梭如入无人之境']},
+  atk:'将全英雄通用闪避升级为【血影遁】：保持 3 倍长距无敌血影位移，每 3s 恢复 1 次充能，并在路径上留下 3 秒宽幅血焰火持续百分比灼烧敌人。',
+  growth:['Lv1：路径血焰扩大，每秒灼烧敌人 5% 最大生命，持续 5 秒','Lv2：最多可储存 2 次血影遁连续施展','Lv3：血焰灼烧强化至每秒 10% 最大生命，持续 5 秒','Lv4：最多可储存 3 次血影遁','Lv5：最多可储存 4 次血影遁，血焰连天']},
  {id:'tidepearl',name:'碧海潮音珠',rar:3,tag:'水系至宝',icon:'assets/artifacts/tide_pearl/TidePearl_Lv3.webp',
   poem:'「沧海凝明珠，潮音动四极。浪涌千重雪，余波荡妖氛。」',src:'——《四海灵珠谱》',
   atk:'每 8 秒释放 360° 翻涌海水潮汐巨浪（扩散 2 秒），携拍打浪花与余波强力击退敌群并造成高额水系伤害（精英限控 1 次）。',
@@ -929,7 +929,7 @@ function newGame(){
   attackSpeed:{get(){return this.stats.attackSpeed},set(v){this.stats.attackSpeed=Math.max(.1,v)},enumerable:true}
  });
  recalc();P.hp=P.maxHp;P.hpLag=P.maxHp;P.hurtT=0;P.hurtAng=0;P.spirit=15*mlv(selChar,'ling');P.domain=0;P.swing=0;
- if(selChar==='lzp')P.idash={lv:4,evo:false,ch:2,rc:0,cd:0};
+ P.idash={lv:0,evo:false,ch:1,rc:0,cd:0,basic:1};
  const combat=new CombatResolver();
  const weaponMgr=new WeaponManager(initStats,combat);
  G={combat,weaponMgr,lsTxtCd:0,lsTxtAcc:0,cages:[],lasers:[],chains:[],scars:[],puddles:[],bells:[],hands:[],walls:[],banners:[],corpses:[],fogs:[],taken:{},t:0,E:[],pj:[],ep:[],gems:[],items:[],fx:[],txt:[],allies:[],haz:[],sched:[],pending:0,choosing:false,paused:false,acc:0,done:{},cave:null,caveDone:false,shake:0,shakeA:0,banner:null,fast:false,hazT:6,flash:0,flashCol:'#6f6',over:false,boost:false,bleedT:0,hitstop:0,combo:0,comboT:0,comboPop:0,hurtVig:0,dotTick:0};
@@ -4256,6 +4256,26 @@ function drawGroundPass(){
   }
   ctx.restore();
  }
+ // 2b. 血影遁路径血焰火（持续 3 秒，对踏入敌人施加 5% / 10% 最大生命持续 5 秒灼烧）
+ if(G.bloodFires&&G.bloodFires.length){
+  for(const bf of G.bloodFires){
+   const al=cl(bf.t/bf.max,0,1);
+   ctx.save();ctx.translate(bf.x,bf.y);ctx.globalAlpha=0.88*al;
+   const fg=ctx.createRadialGradient(0,0,bf.r*0.1,0,0,bf.r);
+   fg.addColorStop(0,'rgba(255,96,72,0.85)');
+   fg.addColorStop(0.55,'rgba(196,18,40,0.68)');
+   fg.addColorStop(1,'rgba(72,4,14,0)');
+   ctx.fillStyle=fg;ctx.beginPath();ctx.arc(0,0,bf.r,0,PI2);ctx.fill();
+   // 跃动血焰火舌
+   for(let f=0;f<4;f++){
+    const fa=t*5+f*1.57+bf.seed, fx=Math.cos(fa)*bf.r*0.42, fy=Math.sin(fa)*bf.r*0.42;
+    const fh=12+Math.sin(t*14+f+bf.seed)*6;
+    ctx.fillStyle=f&1?'rgba(255,156,76,0.86)':'rgba(235,28,58,0.88)';
+    ctx.beginPath();ctx.moveTo(fx-6,fy+4);ctx.quadraticCurveTo(fx,fy-fh,fx+6,fy+4);ctx.closePath();ctx.fill();
+   }
+   ctx.restore();
+  }
+ }
  // 3. 毒液洼、枯萎草地、蛤蟆毒囊与黑雾
  if(G.withers&&G.withers.length){
   for(const w of G.withers){
@@ -4882,7 +4902,11 @@ function drawHUD(){
  for(let i=0;i<nt;i++){const x=bx+nw*(sz+gap)+30+i*(sz+gap);
   if(i>=P.slots){slot(x,by,sz,'🔒',0,'#333');continue}
   const id=tk[i];slot(x,by,sz,id?TECH[id].name:'',id?P.tech[id]:0,id?RARC[TECH[id].rar]:'#777',false,0,id&&TECH[id].karma)}
- const cw=P.weapons.find(w=>w.id==='cloak')||P.idash;if(cw)txt('[Shift/E] 血影遁 ×'+(cw.ch||0)+(cw.cd>0?'  ('+cw.cd.toFixed(1)+'s)':''),W/2,by-16,15,cw.ch>0?'#ff8a98':'#999','center');
+ const cw=P.weapons.find(w=>w.id==='cloak')||P.idash;
+ if(cw){
+  if(cw.basic)txt('[Shift/E] 闪避 '+(cw.ch>=1?'就绪':'('+cw.cd.toFixed(1)+'s)'),W/2,by-16,15,cw.ch>=1?'#9be8ff':'#999','center');
+  else{const mxc=dashMaxCh(cw);txt('[Shift/E] 血影遁 ×'+(cw.ch||0)+'/'+mxc+(cw.cd>0?'  ('+cw.cd.toFixed(1)+'s)':''),W/2,by-16,15,cw.ch>0?'#ff8a98':'#999','center')}
+ }
  if(P.dot>0)txt('流血',16,146,13,'#e05050');
  if(P.auraSlow>0)txt('阴气缠身 · 移速/攻速↓',16,P.dot>0?164:146,13,'#88e0b8');
  if(P.chainSlow>0)txt('▼ 铁链重创 · 移速降低 '+P.chainSlow.toFixed(1)+'s',16,184,14,'#ff4858');
@@ -6692,15 +6716,30 @@ function drawCape(t,mv){
  ctx.fillStyle='#f4cf6a';ctx.beginPath();ctx.arc(-5,-8,2,0,PI2);ctx.arc(4,-8,2,0,PI2);ctx.fill();
  ctx.restore();
 }
+function dashMaxCh(w){
+ if(!w||w.basic)return 1;
+ return w.lv>=5?4:w.lv>=4?3:w.lv>=2?2:1;
+}
 function dash(){
  if(!G||G.over||G.choosing||G.paused||P.dash)return;
  const w=P.weapons.find(w=>w.id==='cloak')||P.idash;if(!w||!(w.ch>=1))return;
- const L=w.lv;let dx=P.ldx||0,dy=P.ldy||0;if(!dx&&!dy){dx=P.face;dy=0}
- const dist=(220+30*L)*(w.evo?1.4:1),mxc=L>=5?3:L>=3?2:1;
- if(w.ch>=mxc)w.rc=(9-.9*L)*P.cdm;
- w.ch--;P.dash={t:.22,dx,dy,spd:dist/.22,w,hit:new Set(),ft:0};
- P.inv=Math.max(P.inv,.45);G.flash=.2;G.flashCol='#a01020';
- burst(P.x,P.y,'#a01020',18,170);addTxt(P.x,P.y-34,'血影遁','#ff6070');
+ const isBasic=!!w.basic, L=w.lv||1;
+ let dx=P.ldx||0,dy=P.ldy||0;if(!dx&&!dy){dx=P.face;dy=0}
+ // 全英雄通用闪避：距离为血影遁的 1/3（约 84px），3s 冷却不可储存
+ // 紫色法宝【血影遁】：保持原长距位移，3s 冷却按等级最多储存 1/2/2/3/4 次，路径留 3s 宽幅血焰火
+ const dist=isBasic?84:(220+30*L)*(w.evo?1.4:1);
+ const dur=isBasic?0.14:0.22;
+ const mxc=dashMaxCh(w);
+ if(w.ch>=mxc)w.rc=3.0;
+ w.ch--;
+ P.dash={t:dur,dx,dy,spd:dist/dur,w,basic:isBasic,hit:new Set(),ft:0,fireT:0};
+ P.inv=Math.max(P.inv,isBasic?0.28:0.45);
+ if(isBasic){
+  burst(P.x,P.y,'#a8e4ff',10,130);addTxt(P.x,P.y-30,'闪避','#b8f0ff',{sz:13});
+ }else{
+  G.flash=.2;G.flashCol='#a01020';
+  burst(P.x,P.y,'#a01020',18,170);addTxt(P.x,P.y-34,'血影遁','#ff6070');
+ }
 }
 function stepDash(dt){
  const d=P.dash;d.t-=dt;P.x+=d.dx*d.spd*dt;P.y+=d.dy*d.spd*dt;P.inv=Math.max(P.inv,.2);
@@ -6708,29 +6747,70 @@ function stepDash(dt){
   P.x=cl(P.x,G.smArena.cx-G.smArena.hw+P.r+10,G.smArena.cx+G.smArena.hw-P.r-10);
   P.y=cl(P.y,G.smArena.cy-G.smArena.hh+P.r+10,G.smArena.cy+G.smArena.hh-P.r-10);
  }
- // 血色披风撞破【锁链牢笼】逃生（承受一定撞击伤害）
- for(let i=G.cages.length-1;i>=0;i--){
-  const cg=G.cages[i],cd=Math.hypot(P.x-cg.x,P.y-cg.y);
-  if(cd>=cg.r-14){
-   G.cages.splice(i,1);G.shake=Math.max(G.shake,.34);sfx('chainScrape');
-   const bd=Math.max(8,Math.round(P.maxHp*.08*(P.armorBreak>0?1.2:1)));
-   P.hp=Math.max(1,P.hp-bd);P.hurtT=.35;G.hurtVig=.45;
-   addTxt(P.x,P.y-36,'血影撞破牢笼! -'+bd,'#ff6880',{sz:16,pop:1,prio:1});
-   burst(P.x,P.y,'#7aff9a',14,190,120);burst(P.x,P.y,'#2a2830',12,170,140);
+ // 血影遁撞破【锁链牢笼】逃生（承受一定撞击伤害）
+ if(!d.basic){
+  for(let i=G.cages.length-1;i>=0;i--){
+   const cg=G.cages[i],cd=Math.hypot(P.x-cg.x,P.y-cg.y);
+   if(cd>=cg.r-14){
+    G.cages.splice(i,1);G.shake=Math.max(G.shake,.34);sfx('chainScrape');
+    const bd=Math.max(8,Math.round(P.maxHp*.08*(P.armorBreak>0?1.2:1)));
+    P.hp=Math.max(1,P.hp-bd);P.hurtT=.35;G.hurtVig=.45;
+    addTxt(P.x,P.y-36,'血影撞破牢笼! -'+bd,'#ff6880',{sz:16,pop:1,prio:1});
+    burst(P.x,P.y,'#7aff9a',14,190,120);burst(P.x,P.y,'#2a2830',12,170,140);
+   }
   }
  }
- d.ft-=dt;if(d.ft<=0){d.ft=.03;addFx({k:'shadow',x:P.x,y:P.y,t:.45,max:.45,face:d.dx>=0?1:-1});burst(P.x,P.y,'#c01830',2,60)}
- const L=d.w.lv,sp=d.w.evo?2:1;
- for(const e of G.E){if(d.hit.has(e.id))continue;const dx=e.x-P.x,dy=e.y-P.y,rr=e.r+26;
-  if(dx*dx+dy*dy<rr*rr){d.hit.add(e.id);hurtE(e,(30+14*L)*sp,false,'#ff3048',Math.atan2(d.dy,d.dx),95);burst(e.x,e.y,'#a01020',8,140);P.hp=Math.min(P.maxHp,P.hp+.5*L)}}
- if(d.t<=0){P.dash=null;P.inv=Math.max(P.inv,.25);
-  if(d.w.evo){for(const e of G.E){const dx=e.x-P.x,dy=e.y-P.y;if(dx*dx+dy*dy<(170+e.r)**2)hurtE(e,60+20*L,false,'#ff3855',Math.atan2(dy,dx),110)}addFx({k:'ring',x:P.x,y:P.y,r:170,t:.5,max:.5,col:'#d01830'});G.shake=.22}}
+ d.ft-=dt;if(d.ft<=0){d.ft=.03;addFx({k:'shadow',x:P.x,y:P.y,t:d.basic?.24:.45,max:d.basic?.24:.45,face:d.dx>=0?1:-1});burst(P.x,P.y,d.basic?'#88dcff':'#c01830',2,60)}
+ if(!d.basic){
+  const L=d.w.lv||1, sp=d.w.evo?2:1;
+  // 在血影遁路径上留下持续 3s 的宽幅血焰火（Lv1 起即大幅拓宽范围）
+  if(!G.bloodFires)G.bloodFires=[];
+  d.fireT-=dt;
+  if(d.fireT<=0){
+   d.fireT=0.032;
+   const br=(54+10*L)*P.area, pct=L>=3?0.10:0.05;
+   G.bloodFires.push({x:P.x,y:P.y,r:br,t:3.0,max:3.0,pct,seed:rnd(0,PI2)});
+  }
+  for(const e of G.E){if(d.hit.has(e.id))continue;const dx=e.x-P.x,dy=e.y-P.y,rr=e.r+28;
+   if(dx*dx+dy*dy<rr*rr){d.hit.add(e.id);hurtE(e,(30+14*L)*sp,false,'#ff3048',Math.atan2(d.dy,d.dx),95);burst(e.x,e.y,'#a01020',8,140);P.hp=Math.min(P.maxHp,P.hp+.5*L)}}
+ }
+ if(d.t<=0){P.dash=null;P.inv=Math.max(P.inv,d.basic?.12:.25);
+  if(!d.basic&&d.w.evo){const L=d.w.lv||1;for(const e of G.E){const dx=e.x-P.x,dy=e.y-P.y;if(dx*dx+dy*dy<(170+e.r)**2)hurtE(e,60+20*L,false,'#ff3855',Math.atan2(dy,dx),110)}addFx({k:'ring',x:P.x,y:P.y,r:170,t:.5,max:.5,col:'#d01830'});G.shake=.22}}
 }
 function updCloak(dt){
- const w=P.weapons.find(w=>w.id==='cloak')||P.idash;if(!w)return;
- const mxc=w.lv>=5?3:w.lv>=3?2:1;if(w.ch===undefined)w.ch=mxc;
- if(w.ch<mxc){w.rc=(w.rc||0)-dt;if(w.rc<=0){w.ch++;w.rc=(9-.9*w.lv)*P.cdm}}else w.rc=0;
- w.cd=w.rc>0?w.rc:0;
+ const w=P.weapons.find(w=>w.id==='cloak')||P.idash;
+ if(w){
+  const mxc=dashMaxCh(w);if(w.ch===undefined)w.ch=mxc;
+  if(w.ch>mxc)w.ch=mxc;
+  if(w.ch<mxc){w.rc=(w.rc||0)-dt;if(w.rc<=0){w.ch++;w.rc=w.ch<mxc?3.0:0}}else w.rc=0;
+  w.cd=w.rc>0?w.rc:0;
+ }
+ // 更新血影遁路径上的 3s 血焰火：触碰敌人施加 5s 百分比持续灼烧（Lv1~2: 5%/s，Lv3~5: 10%/s）
+ if(G.bloodFires&&G.bloodFires.length){
+  for(let i=G.bloodFires.length-1;i>=0;i--){
+   const bf=G.bloodFires[i];bf.t-=dt;
+   for(const e of G.E){
+    if(e.dead)continue;
+    if(Math.hypot(e.x-bf.x,e.y-bf.y)<=bf.r+e.r){
+     if(!e.bfBurn)e.bfBurn={t:5.0,pct:bf.pct,tick:0.25};
+     else{e.bfBurn.t=5.0;e.bfBurn.pct=Math.max(e.bfBurn.pct,bf.pct)}
+    }
+   }
+   if(bf.t<=0)G.bloodFires.splice(i,1);
+  }
+ }
+ // 结算敌人身上的血焰百分比灼烧（每 0.5s 跳一次伤害）
+ for(const e of G.E){
+  if(e.dead||!e.bfBurn)continue;
+  e.bfBurn.t-=dt;e.bfBurn.tick-=dt;
+  if(e.bfBurn.tick<=0){
+   e.bfBurn.tick=0.5;
+   const bd=Math.max(1,e.mhp*e.bfBurn.pct*0.5);
+   rawDmg(e,bd,false,'#ff4a38');
+   if(G.fx.length<400)addFx({k:'part',x:e.x+rnd(-8,8),y:e.y-10,vx:rnd(-22,22),vy:rnd(-45,-15),t:.3,col:'#ff3828',s:rnd(2.6,4.4)});
+  }
+  if(e.bfBurn.t<=0)e.bfBurn=null;
+ }
 }
 
 /* ============ 人物与法宝特效 ============ */
