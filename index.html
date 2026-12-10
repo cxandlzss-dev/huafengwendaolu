@@ -2668,7 +2668,8 @@ function createWeaponInstance(w){
      if(c.t<=0){
       c.st='rise';c.t=0.25;c.max=0.25;
       sfx('icecoffin',1.25);
-      addFx({k:'ring',x:c.x,y:c.y,r:34,t:.28,max:.28,col:'rgba(160,235,255,.78)',lw:2.5});
+      addFx({k:'ring',x:c.x,y:c.y,r:76,t:.34,max:.34,col:'rgba(160,238,255,.92)',lw:5,prio:1});
+      burst(c.x,c.y-10,'#98ecff',10,130);
      }
     }else if(c.st==='rise'){
      if(c.t<=0){
@@ -2687,12 +2688,16 @@ function createWeaponInstance(w){
       }
      }
     }else if(c.st==='freeze'){
+     if(R()<.35)addFx({k:'part',x:c.x+rnd(-32,32),y:c.y-rnd(10,64),vx:rnd(-24,24),vy:rnd(-45,-12),t:.36,col:R()<.5?'#e0fbff':'#78dcff',s:rnd(2.6,4.8)});
      if(c.t<=0||!c.tg||c.tg.dead){
       // 阶段4：碎冰爆发
-      c.st='shatter';c.t=0.35;c.max=0.35;
+      c.st='shatter';c.t=0.40;c.max=0.40;
       sfx('iceshatter',1.0);
-      burst(c.x,c.y-8,'#b6ecff',10,135);
-      burst(c.x,c.y-8,'#f0fbff',6,95);
+      G.shake=Math.max(G.shake,0.14);
+      addFx({k:'ring',x:c.x,y:c.y,r:88,t:.36,max:.36,col:'#c8f8ff',lw:6,prio:1});
+      addFx({k:'ring',x:c.x,y:c.y,r:56,t:.26,max:.26,col:'#68d4ff',lw:4,prio:1});
+      burst(c.x,c.y-18,'#9cecff',18,195);
+      burst(c.x,c.y-18,'#f4fdff',12,155);
       // 单体碎裂伤害（对冻结目标）
       if(c.tg&&!c.tg.dead){
        hurtE(c.tg,c.shatterDmg,false,'#a8e8ff');
@@ -4619,37 +4624,54 @@ function drawWorld(){
   }
  }
  for(const b of G.bells)pushSort(b.y+b.r*.25,3,()=>drawBell25D(b));
- // 寒魄冰棺：目标处四阶段渲染（寒气凝聚符文 → 冰棺升起 → 短暂冻结 → 碎冰爆发）
+ // 寒魄冰棺：目标处四阶段渲染（巨型寒霜六芒符阵 → 寒气光柱冰棺破土 → 极寒冰封光晕 → 碎冰炸裂）
  if(G.iceCoffins&&G.iceCoffins.length){
   for(const c of G.iceCoffins){
    pushSort(c.y+10,3,()=>{
     const sy=c.y*TILT;
     ctx.save();
     if(c.st==='charge'){
-     const p=1-c.t/c.max, r=20+p*10;
+     const p=1-c.t/c.max, r=38+p*22;
      ctx.translate(c.x,sy);ctx.scale(1,TILT);
-     ctx.strokeStyle=`rgba(165,236,255,${.45+.4*p})`;ctx.lineWidth=2;
+     ctx.fillStyle=`rgba(110,224,255,${.22+.18*p})`;ctx.beginPath();ctx.arc(0,0,r,0,PI2);ctx.fill();
+     ctx.strokeStyle=`rgba(190,248,255,${.6+.4*p})`;ctx.lineWidth=3.5;
      ctx.beginPath();ctx.arc(0,0,r,0,PI2);ctx.stroke();
-     ctx.beginPath();ctx.arc(0,0,r*.65,0,PI2);ctx.stroke();
-     ctx.fillStyle=`rgba(145,228,255,${.16+.12*p})`;ctx.beginPath();ctx.arc(0,0,r,0,PI2);ctx.fill();
+     ctx.strokeStyle=`rgba(120,220,255,${.5+.4*p})`;ctx.lineWidth=2;
+     ctx.beginPath();ctx.arc(0,0,r*.66,0,PI2);ctx.stroke();
+     // 旋转六芒雪花阵纹
+     ctx.rotate(t*2.4);
+     for(let k=0;k<6;k++){const a=k*PI2/6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r*.95,Math.sin(a)*r*.95);ctx.stroke()}
     }else if(c.st==='rise'){
-     const p=1-c.t/c.max, im=ICECOFFIN_ART.rise, sz=58;
-     ctx.globalAlpha=0.55+0.45*p;
+     const p=1-c.t/c.max, im=ICECOFFIN_ART.rise, sz=112;
+     // 破土瞬间冲天寒霜光柱 + 地面霜环
+     const bg=ctx.createLinearGradient(c.x,sy-160,c.x,sy+10);
+     bg.addColorStop(0,'rgba(160,240,255,0)');bg.addColorStop(0.6,'rgba(120,226,255,0.42)');bg.addColorStop(1,'rgba(216,252,255,0.62)');
+     ctx.fillStyle=bg;ctx.fillRect(c.x-34,sy-160,68,170);
+     glow(c.x,sy-24,62,'rgba(120,232,255,.55)');
+     ctx.globalAlpha=0.68+0.32*p;
      if(im&&im.complete&&im.naturalWidth>0){
-      ctx.drawImage(im,c.x-sz*.5,sy-sz*.78+(1-p)*18,sz,sz);
+      ctx.drawImage(im,c.x-sz*.5,sy-sz*.78+(1-p)*32,sz,sz);
      }
     }else if(c.st==='freeze'){
-     const im=ICECOFFIN_ART.freeze, sz=62;
-     const shake=c.t<0.22?Math.sin(c.t*65)*2.5:0;
-     ctx.globalAlpha=0.92;
+     const im=ICECOFFIN_ART.freeze, sz=122;
+     const shake=c.t<0.25?Math.sin(c.t*68)*4:0;
+     // 地面旋转寒冰法环 + 周身极寒光晕
+     ctx.save();ctx.translate(c.x,sy);ctx.scale(1,TILT);
+     ctx.fillStyle='rgba(110,224,255,.22)';ctx.beginPath();ctx.arc(0,0,54,0,PI2);ctx.fill();
+     ctx.strokeStyle='rgba(195,250,255,.88)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,54,0,PI2);ctx.stroke();
+     ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,42,t*2,t*2+PI2);ctx.stroke();ctx.setLineDash([]);
+     ctx.restore();
+     glow(c.x,sy-36,72,'rgba(130,236,255,.58)');
+     ctx.globalAlpha=0.98;
      if(im&&im.complete&&im.naturalWidth>0){
       ctx.drawImage(im,c.x-sz*.5+shake,sy-sz*.76,sz,sz);
      }
     }else if(c.st==='shatter'){
-     const p=1-c.t/c.max, im=ICECOFFIN_ART.shatter, sz=62+p*26;
-     ctx.globalAlpha=Math.max(0,1-p);
+     const p=1-c.t/c.max, im=ICECOFFIN_ART.shatter, sz=122+p*56;
+     glow(c.x,sy-34,78*(1-p*0.4),'rgba(200,250,255,'+(.82*(1-p))+')');
+     ctx.globalAlpha=Math.max(0,1-p*0.92);
      if(im&&im.complete&&im.naturalWidth>0){
-      ctx.drawImage(im,c.x-sz*.5,sy-sz*.58,sz,sz);
+      ctx.drawImage(im,c.x-sz*.5,sy-sz*.62,sz,sz);
      }
     }
     ctx.restore();
